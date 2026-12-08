@@ -1599,9 +1599,9 @@ Properties come from the `Button` component in the F2 Figma file and map to clas
 
 ## Tokens used
 
-Extracted automatically from `components.css` (22 variables). Change values in `tokens.css` and the component follows.
+Extracted automatically from `components.css` (24 variables). Change values in `tokens.css` and the component follows.
 
-`--accent`, `--border-strong-01`, `--button-danger-active`, `--button-danger-hover`, `--button-primary-active`, `--button-secondary-active`, `--control-h`, `--control-h-lg`, `--destructive`, `--destructive-foreground`, `--font-sans`, `--foreground`, `--interactive-hover`, `--layer-accent-active-01`, `--link-primary`, `--link-primary-hover`, `--primary`, `--primary-foreground`, `--radius-lg`, `--ring`, `--secondary`, `--secondary-foreground`
+`--accent`, `--background`, `--border`, `--border-strong-01`, `--button-danger-active`, `--button-danger-hover`, `--button-primary-active`, `--button-secondary-active`, `--control-h`, `--control-h-lg`, `--destructive`, `--destructive-foreground`, `--font-sans`, `--foreground`, `--interactive-hover`, `--layer-accent-active-01`, `--link-primary`, `--link-primary-hover`, `--primary`, `--primary-foreground`, `--radius-lg`, `--ring`, `--secondary`, `--secondary-foreground`
 
 ---
 
@@ -1678,9 +1678,9 @@ Properties come from the `Badge` component in the F2 Figma file and map to class
 
 ## Tokens used
 
-Extracted automatically from `components.css` (15 variables). Change values in `tokens.css` and the component follows.
+Extracted automatically from `components.css` (16 variables). Change values in `tokens.css` and the component follows.
 
-`--border-strong-01`, `--destructive`, `--destructive-foreground`, `--font-sans`, `--foreground`, `--link-primary`, `--primary`, `--primary-foreground`, `--radius-full`, `--secondary`, `--secondary-foreground`, `--support-success`, `--support-warning`, `--text-on-color`, `--text-on-support-warning`
+`--border`, `--border-strong-01`, `--destructive`, `--destructive-foreground`, `--font-sans`, `--foreground`, `--link-primary`, `--primary`, `--primary-foreground`, `--radius-full`, `--secondary`, `--secondary-foreground`, `--support-success`, `--support-warning`, `--text-on-color`, `--text-on-support-warning`
 
 ---
 
@@ -2149,9 +2149,9 @@ Properties come from the `Card` component in the F2 Figma file and map to classe
 
 ## Tokens used
 
-Extracted automatically from `components.css` (5 variables). Change values in `tokens.css` and the component follows.
+Extracted automatically from `components.css` (6 variables). Change values in `tokens.css` and the component follows.
 
-`--border`, `--card`, `--font-sans`, `--muted-foreground`, `--radius-2xl`
+`--border`, `--card`, `--font-sans`, `--foreground`, `--muted-foreground`, `--radius-2xl`
 
 ---
 
