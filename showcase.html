@@ -1486,7 +1486,7 @@ html,body{height:100%}body{overflow:hidden}
 .app.centered .content{max-width:760px;margin:0 auto;width:100%}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.hd h2{font:700 22px/28px var(--font-sans)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat .n{font:700 26px/32px var(--font-sans)}.muted{color:var(--muted-foreground)}
+.stat .n{font:700 26px/32px var(--font-sans)}.stat{gap:4px}.stat .st-sub{font-size:12px;line-height:16px;margin-top:4px}#appRoot .switch::before{content:"";position:absolute;inset:-4px -2px}.muted{color:var(--muted-foreground)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .list{display:grid;border:1px solid var(--border);border-radius:var(--radius-2xl);overflow:hidden}
 .list .it{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--border)}.list .it:last-child{border:0}.list .it:hover{background:var(--accent)}.list .grow{flex:1;min-width:0}
@@ -1667,6 +1667,15 @@ const SCR={
   [TL('Limits','Hạn mức'),'meters',{t:TL('Limits used','Hạn mức đã dùng'),items:[[TL('Transfers today','Chuyển tiền trong ngày'),TL('Up to $400','Tối đa 10.000.000đ'),30,0],[TL('Withdrawals today','Rút tiền trong ngày'),TL('Up to $200','Tối đa 5.000.000đ'),100,2],[TL('Payments this month','Thanh toán tháng này'),TL('Up to $2,000','Tối đa 50.000.000đ'),58,0]]}],
   [TL('Security','Bảo mật'),'form',{t:TL('Account security','Bảo mật tài khoản'),f:[[TL('Verified phone number','Số điện thoại xác thực'),'text','0912 *** 345',''],[TL('Recovery email','Email khôi phục'),'text','an***@mail.com','']],tg:[[TL('Two-factor authentication','Xác thực hai lớp'),1],[TL('Notify me of every transaction','Thông báo mỗi giao dịch'),1],[TL('Log in with fingerprint','Đăng nhập bằng vân tay'),0]]}]]
 };
+const SUB={
+ ledger:[['+12 vs yesterday','+12 so với hôm qua'],['−3 since Monday','−3 từ thứ Hai'],['Oldest: 2 days','Lâu nhất: 2 ngày'],['1 high priority','1 mức cao']],
+ bank:[['+8% vs yesterday','+8% so với hôm qua'],['Avg. 14 min','Trung bình 14 phút'],['5 over $50K','5 lệnh trên 1,2 tỷ'],['−2 vs last week','−2 so với tuần trước']],
+ payroll:[['+3 this month','+3 trong tháng'],['93% of employees','93% nhân viên'],['Run closes Dec 25','Kỳ chốt 25/12'],['Next due Dec 20','Hạn gần nhất 20/12']],
+ advisor:[['+6% vs yesterday','+6% so với hôm qua'],['+3 pts this week','+3 điểm tuần này'],['Avg. wait 2 min','Chờ trung bình 2 phút'],['18 scheduled today','18 cuộc hẹn hôm nay']],
+ invest:[['+1.8% this month','+1,8% tháng này'],['Benchmark +6.2%','Chỉ số tham chiếu +6,2%'],['$310K in total','7,8 tỷ tổng giá trị'],['Rebalance by Q1','Tái cân bằng trước Q1']],
+ billing:[['+15 vs yesterday','+15 so với hôm qua'],['$18.4K in total','460 triệu tổng giá trị'],['$9.1K outstanding','227 triệu chưa thu'],['74% of this month','Đạt 74% tháng này']],
+ fin:[['After pending holds','Sau khoản tạm giữ'],['+11 vs last month','+11 so với tháng trước'],['Clears within 1 day','Xong trong 1 ngày'],['Card ••7733 expired','Thẻ ••7733 hết hạn']]
+};
 const MO12=TL(['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'],['T12','T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11']);
 const TREND={
  ledger:[TL('Entries posted per month','Bút toán ghi sổ mỗi tháng'),'',[2140,2310,2260,2480,2420,2650,2590,2810,2760,2940,3080,3210]],
@@ -1726,7 +1735,7 @@ function appHTML(){const D=DATA[st.d];const b=(i)=>`<span class="badge${[ '',' s
  if(st.dview==='Danh sách')body=`<div class="list">${D.rows.map(r=>`<div class="it"><span class="avatar">${r[0].slice(0,2).toUpperCase()}</span><div class="grow"><b>${r[0]}</b><div class="muted">${r[1]} · ${r[2]}</div></div>${b(r[3])}<button class="btn ghost sm">Xem</button></div>`).join('')}</div>`;
  if(st.dview==='Kanban')body=`<div class="kan">${D.st.map((s,i)=>`<div class="col"><h4>${s}<span class="muted">${counts[i]}</span></h4>${D.rows.filter(r=>r[3]===i).map(r=>`<div class="card"><b>${r[0]}</b><div>${r[1]}</div><div class="muted">${r[2]}</div></div>`).join('')||'<span class="muted" style="font-size:12px">Trống</span>'}</div>`).join('')}</div>`;
  const head=`<div class="hd"><div><h2>${cur[1]==='overview'?OV:D.ent}</h2><span class="muted">${D.name}${TL(' · sample data',' · dữ liệu mẫu')}</span></div><div style="display:flex;gap:8px"><button class="btn outline">Lọc</button><button class="btn">Thêm mới</button></div></div>`;
- const stats=`<div class="stats">${D.stats.map(s=>`<div class="card stat"><span class="muted">${s[0]}</span><span class="n">${s[1]}</span></div>`).join('')}</div>`;
+ const SB=SUB[st.d]||[];const stats=`<div class="stats">${D.stats.map((s,i)=>`<div class="card stat"><span class="muted">${s[0]}</span><span class="n">${s[1]}</span>${SB[i]?`<span class="muted st-sub">${TL(SB[i][0],SB[i][1])}</span>`:''}</div>`).join('')}</div>`;
  const recent=`<div class="card"><h3>Gần đây</h3><div class="list">${D.rows.slice(0,4).map(r=>`<div class="it"><div class="grow"><b>${r[0]}</b><div class="muted">${r[1]} · ${r[2]}</div></div>${b(r[3])}</div>`).join('')}</div></div>`;
  const plain=`<div class="hd"><div><h2>${cur[0]}</h2><span class="muted">${D.name}${TL(' · sample data',' · dữ liệu mẫu')}</span></div></div>`;
  const extra=SC.filter(x=>!['overview','data'].includes(x[1]));const AGO=TL(['2 min ago','18 min ago','1 hour ago','3 hours ago','Yesterday','2 days ago'],['2 phút trước','18 phút trước','1 giờ trước','3 giờ trước','Hôm qua','2 ngày trước']);const WHO=TL(['Minh An','Thu Cuc','Hai Binh','Lan Anh','Quoc Huy','Bao Ngoc'],['Minh An','Thu Cúc','Hải Bình','Lan Anh','Quốc Huy','Bảo Ngọc']);const activity=`<div class="card"><h3>${TL('Activity','Hoạt động')}</h3><ol class="tl">${D.rows.map((r,i)=>`<li><span class="avatar">${WHO[i%6].split(' ').map(w=>w[0]).join('')}</span><div><b>${WHO[i%6]}</b> ${TL('updated','đã cập nhật')} <b>${r[0]}</b> → ${b(r[3])}<div class="muted" style="font-size:12px">${AGO[i%6]}</div></div></li>`).join('')}</ol></div>`;const pairs=[];const rest=[...extra.slice(2).map(x=>kindHTML(x[1],x[2],D)),activity];for(let i=0;i<rest.length;i+=2)pairs.push(rest[i+1]?`<div class="ov2 eq">${rest[i]}${rest[i+1]}</div>`:rest[i]);const viewAll=`<div class="card"><div class="hd"><h3>${D.ent}</h3><button class="btn ghost sm" data-scr="${SC.findIndex(x=>x[1]==='data')}">${TL('View all','Xem tất cả')}</button></div>${body}</div>`;
