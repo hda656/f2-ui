@@ -2,42 +2,42 @@
 
 > Bộ giao diện dựng trên F2 Design System: token đọc từ bảng biến Figma (sáng/tối), CSS thành phần, f2-ui.js, f2-charts.js. Không cần build.
 
-## Bắt đầu
+## Get started
 
-- [Giới thiệu](index.html#docs-gioi-thieu): Bộ giao diện dựng trên F2 Design System: token lấy từ bảng biến Figma, thành phần viết bằng HTML và CSS thuần.
-- [Cài đặt](index.html#docs-cai-dat): Nhúng hai file CSS là dùng được. Không cần công cụ build.
-- [Giao diện (Theming)](index.html#docs-theming): Đổi màu thương hiệu và màu trung tính, cả trang này đổi theo.
-- [Token và màu sắc](index.html#docs-token): Giá trị đọc trực tiếp từ bảng biến Figma. Đổi sáng tối để thấy hai bảng.
+- [Introduction](index.html#docs-gioi-thieu): A UI kit built on the F2 Design System: tokens taken from the Figma variable table, components written in plain HTML and CSS.
+- [Installation](index.html#docs-cai-dat): Link two CSS files and you are ready. No build tools needed.
+- [Theming](index.html#docs-theming): Change the brand and neutral colors and this whole page follows.
+- [Tokens and colors](index.html#docs-token): Values read directly from the Figma variable table. Switch light and dark to see both tables.
 
-## Mẫu dựng sẵn
+## Patterns
 
-- [Blocks](index.html#docs-khoi-mau): 19 khối giao diện dựng sẵn bằng thành phần F2. Mỗi khối là một trang đầy đủ: xem trước ở nhiều bề rộng, chép mã, mở tab mới hoặc cài bằng lệnh shadcn.
-- [Biểu đồ](index.html#docs-bieu-do): Biểu đồ SVG nhẹ bằng f2-charts.js, màu lấy từ token F2. Có tooltip, chú giải và bảng dữ liệu cho trình đọc màn hình. Không cần thư viện ngoài.
-- [Danh mục](index.html#docs-danh-muc): Mọi thứ cài được từ F2 UI: theme màu, gói CSS, khối dựng sẵn và thành phần. Mỗi mục có lệnh cài kiểu shadcn và trang xem.
+- [Blocks](index.html#docs-khoi-mau): 19 ready-made layouts built from F2 components, with finance sample content. Each block is a full page: preview it at several widths, copy the code, open it in a new tab or install it with the shadcn command.
+- [Charts](index.html#docs-bieu-do): Lightweight SVG charts with f2-charts.js, colors taken from F2 tokens. Tooltips, legends and a data table for screen readers. No external library.
+- [Directory](index.html#docs-danh-muc): Everything installable from F2 UI: color themes, the CSS package, blocks and components. Each item has a shadcn-style install command and a preview page.
 
-## Dành cho dev
+## For developers
 
-- [Bảng token](index.html#docs-token-explorer): 120 token ngữ nghĩa, giá trị sáng và tối đã giải mã từ bảng biến Figma. Bấm để sao chép tên biến hoặc tên class Tailwind.
-- [Chế độ tối](index.html#docs-dark-mode): Token tối nằm dưới class dark trên thẻ html. Chế độ tối không phải đảo màu.
-- [Dùng với Tailwind](index.html#docs-tailwind): Tailwind v4 đọc token qua tailwind-theme.css. Đã kiểm với Tailwind 4.3.5 ở chế độ sáng và tối.
-- [React và Vue](index.html#docs-react-vue): Hai cách: dùng thẳng thành phần React của shadcn/ui với màu F2, hoặc dùng class CSS của F2 và tự quản lý state.
-- [Thêm thành phần](index.html#docs-dong-gop): Khi dựng thêm thành phần từ file Figma, làm theo thứ tự này để giữ hệ thống đồng nhất.
-- [Tải về](index.html#docs-tai-ve): Chép thư mục f2-ui vào dự án là dùng được. Không cần build.
+- [Token table](index.html#docs-token-explorer): 120 semantic tokens, light and dark values decoded from the Figma variable table. Click to copy the variable name or the Tailwind class name.
+- [Dark mode](index.html#docs-dark-mode): Dark tokens live under the dark class on the html element. Dark mode is not an inversion.
+- [Using with Tailwind](index.html#docs-tailwind): Tailwind v4 reads the tokens through tailwind-theme.css. Tested with Tailwind 4.3.5 in light and dark mode.
+- [React and Vue](index.html#docs-react-vue): Two ways: use shadcn/ui React components directly with F2 colors, or use F2 CSS classes and manage state yourself.
+- [Adding components](index.html#docs-dong-gop): When building more components from the Figma file, follow this order to keep the system consistent.
+- [Download](index.html#docs-tai-ve): Copy the f2-ui folder into your project and it works. No build needed.
 
-## Thành phần
+## Components
 
-- [Button](index.html#docs-button): Hiển thị nút bấm hoặc thành phần trông giống nút bấm.
-- [Badge](index.html#docs-badge): Nhãn nhỏ hiển thị trạng thái hoặc phân loại.
-- [Input](index.html#docs-input): Ô nhập văn bản một dòng, có trạng thái lỗi và vô hiệu.
-- [Checkbox](index.html#docs-checkbox): Chọn một hoặc nhiều tùy chọn trong danh sách.
-- [Radio](index.html#docs-radio): Chọn đúng một tùy chọn trong nhóm.
-- [Select](index.html#docs-select): Chọn một giá trị từ danh sách xổ xuống. Dùng thẻ select gốc nên chạy tốt trên điện thoại.
-- [Card](index.html#docs-card): Khung chứa nội dung có tiêu đề, mô tả và hành động.
-- [Switch](index.html#docs-switch): Công tắc bật tắt một tùy chọn.
-- [Tooltip](index.html#docs-tooltip): Chú thích ngắn hiện khi rê chuột hoặc focus. Chỉ để bổ sung, không đặt thông tin thiết yếu trong tooltip.
-- [Progress](index.html#docs-progress): Thanh tiến độ của một tác vụ có thể đo được.
-- [Alert](index.html#docs-alert): Hiển thị thông báo ngắn thu hút sự chú ý của người dùng.
-- [Dialog](index.html#docs-dialog): Hộp thoại modal dùng thẻ dialog gốc: tự khóa nội dung phía sau, giữ tiêu điểm bên trong và đóng bằng Esc.
-- [Tabs](index.html#docs-tabs): Nhóm các tab để chuyển giữa các vùng nội dung.
-- [Table](index.html#docs-table): Bảng hiển thị dữ liệu dạng hàng và cột.
+- [Button](index.html#docs-button): Displays a button or a component that looks like a button.
+- [Badge](index.html#docs-badge): A small label showing a status or category.
+- [Input](index.html#docs-input): Single-line text input with error and disabled states.
+- [Checkbox](index.html#docs-checkbox): Pick one or more options from a list.
+- [Radio](index.html#docs-radio): Pick exactly one option in a group.
+- [Select](index.html#docs-select): Pick one value from a dropdown list. Uses the native select element so it works well on phones.
+- [Card](index.html#docs-card): A container with a title, description and actions.
+- [Switch](index.html#docs-switch): A switch that turns one option on or off.
+- [Tooltip](index.html#docs-tooltip): A short hint shown on hover or focus. Supplementary only; never put essential information in a tooltip.
+- [Progress](index.html#docs-progress): A progress bar for a measurable task.
+- [Alert](index.html#docs-alert): Shows a short message that draws the user's attention.
+- [Dialog](index.html#docs-dialog): A modal dialog using the native dialog element: it locks the content behind, keeps focus inside and closes with Esc.
+- [Tabs](index.html#docs-tabs): A set of tabs for switching between content areas.
+- [Table](index.html#docs-table): A table showing data in rows and columns.
 

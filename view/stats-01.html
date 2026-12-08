@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tổng quan số liệu · F2 UI Blocks</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metrics overview · F2 UI Blocks</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d74ce%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EF2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../f2-ui/tokens.css"><link rel="stylesheet" href="../f2-ui/components.css">
 <script>(function(){var q=new URLSearchParams(location.search),e=document.documentElement,m=q.get('theme');if(!m){try{m=localStorage.getItem('f2-theme')}catch(x){}}var d=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light';var b=q.get('b'),n=q.get('n'),ok=/^[a-z]+$/;for(var i=1;i<=12;i++){if(b&&ok.test(b)&&b!=='blue')e.style.setProperty('--blue-'+i,'var(--'+b+'-'+i+')');if(n&&ok.test(n)&&n!=='gray')e.style.setProperty('--gray-'+i,'var(--'+n+'-'+i+')')}})();</script>
 </head><body class="blk-page">
 <main class="blk-body" style="max-width:960px;margin:0 auto">
-<h1 class="sr-only">Tổng quan số liệu</h1>
+<h1 class="sr-only">Metrics overview</h1>
 <div class="blk-stack">
   <div class="blk-stats">
-    <div class="card sm"><span class="desc">Doanh thu tháng</span><b class="blk-n">81 tr</b><span class="badge secondary">+17% so với T7</span></div>
-    <div class="card sm"><span class="desc">Đơn hàng</span><b class="blk-n">1.204</b><span class="badge secondary">+6%</span></div>
-    <div class="card sm"><span class="desc">Khách mới</span><b class="blk-n">312</b><span class="badge destructive">−4%</span></div>
+    <div class="card sm"><span class="desc">Monthly revenue</span><b class="blk-n">$81K</b><span class="badge secondary">+17% vs Jul</span></div>
+    <div class="card sm"><span class="desc">Transactions</span><b class="blk-n">1,204</b><span class="badge secondary">+6%</span></div>
+    <div class="card sm"><span class="desc">New customers</span><b class="blk-n">312</b><span class="badge destructive">−4%</span></div>
   </div>
-  <div class="card"><h2>Doanh thu 6 tháng</h2>
-    <div data-f2-chart="bar"><script type="application/json">{"name":"Doanh thu","labels":["T6","T7","T8","T9","T10","T11"],"values":[312,348,336,402,389,451],"unit":"triệu đồng","height":220}</script></div>
+  <div class="card"><h2>Revenue, last 6 months</h2>
+    <div data-f2-chart="bar"><script type="application/json">{"name":"Revenue","labels":["Jun","Jul","Aug","Sep","Oct","Nov"],"values":[312,348,336,402,389,451],"unit":"USD thousand","height":220}</script></div>
   </div>
 </div>
 </main>

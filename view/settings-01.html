@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cài đặt thông báo · F2 UI Blocks</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notification settings · F2 UI Blocks</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d74ce%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EF2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../f2-ui/tokens.css"><link rel="stylesheet" href="../f2-ui/components.css">
 <script>(function(){var q=new URLSearchParams(location.search),e=document.documentElement,m=q.get('theme');if(!m){try{m=localStorage.getItem('f2-theme')}catch(x){}}var d=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light';var b=q.get('b'),n=q.get('n'),ok=/^[a-z]+$/;for(var i=1;i<=12;i++){if(b&&ok.test(b)&&b!=='blue')e.style.setProperty('--blue-'+i,'var(--'+b+'-'+i+')');if(n&&ok.test(n)&&n!=='gray')e.style.setProperty('--gray-'+i,'var(--'+n+'-'+i+')')}})();</script>
 </head><body class="blk-page">
 <main class="blk-body" style="max-width:960px;margin:0 auto">
-<h1 class="sr-only">Cài đặt thông báo</h1>
+<h1 class="sr-only">Notification settings</h1>
 <form class="card blk-stack blk-settings" onsubmit="event.preventDefault()">
-  <div><h2>Cài đặt thông báo</h2><p class="desc">Chọn cách bạn muốn nhận cập nhật.</p></div>
-  <div class="blk-row"><div><b>Email hằng ngày</b><p class="desc">Tóm tắt hoạt động lúc 8 giờ sáng.</p></div><button class="switch" role="switch" aria-checked="true" aria-label="Email hằng ngày" type="button"></button></div>
-  <div class="blk-row"><div><b>Thông báo đẩy</b><p class="desc">Khi có người nhắc đến bạn.</p></div><button class="switch" role="switch" aria-checked="false" aria-label="Thông báo đẩy" type="button"></button></div>
-  <div class="field"><label for="st1-lang">Ngôn ngữ</label><select class="input" id="st1-lang"><option>Tiếng Việt</option><option>English</option></select></div>
-  <div class="blk-actions"><button class="btn outline" type="button">Hủy</button><button class="btn">Lưu thay đổi</button></div>
+  <div><h2>Notification settings</h2><p class="desc">Choose how you get account updates.</p></div>
+  <div class="blk-row"><div><b>Daily summary email</b><p class="desc">Balances and activity at 8 AM.</p></div><button class="switch" role="switch" aria-checked="true" aria-label="Daily summary email" type="button"></button></div>
+  <div class="blk-row"><div><b>Large payment alerts</b><p class="desc">When a payment over your limit clears.</p></div><button class="switch" role="switch" aria-checked="false" aria-label="Large payment alerts" type="button"></button></div>
+  <div class="field"><label for="st1-lang">Language</label><select class="input" id="st1-lang"><option>English</option><option lang="vi">Tiếng Việt</option></select></div>
+  <div class="blk-actions"><button class="btn outline" type="button">Cancel</button><button class="btn">Save changes</button></div>
 </form>
 </main>
 <script src="../f2-ui/f2-ui.js"></script><script src="../f2-ui/f2-charts.js"></script>

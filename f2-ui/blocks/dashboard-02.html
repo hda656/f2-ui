@@ -1,34 +1,34 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bảng điều khiển thanh trên · F2 UI Blocks</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard with top bar · F2 UI Blocks</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d74ce%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EF2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components.css">
 <script>(function(){var q=new URLSearchParams(location.search),e=document.documentElement,m=q.get('theme');if(!m){try{m=localStorage.getItem('f2-theme')}catch(x){}}var d=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light';var b=q.get('b'),n=q.get('n'),ok=/^[a-z]+$/;for(var i=1;i<=12;i++){if(b&&ok.test(b)&&b!=='blue')e.style.setProperty('--blue-'+i,'var(--'+b+'-'+i+')');if(n&&ok.test(n)&&n!=='gray')e.style.setProperty('--gray-'+i,'var(--'+n+'-'+i+')')}})();</script>
 </head><body class="blk-page">
 <div class="blk-main" style="min-height:100vh">
-  <header class="blk-top"><span class="blk-logo" aria-hidden="true">F2</span><b>E-Menu</b>
-    <nav aria-label="Điều hướng chính"><a href="#" aria-current="page">Tổng quan</a><a href="#">Đơn hàng</a><a href="#">Thực đơn</a><a href="#">Bàn</a><a href="#">Báo cáo</a></nav>
+  <header class="blk-top"><span class="blk-logo" aria-hidden="true">F2</span><b>Billing</b>
+    <nav aria-label="Main navigation"><a href="#" aria-current="page">Overview</a><a href="#">Invoices</a><a href="#">Customers</a><a href="#">Payments</a><a href="#">Reports</a></nav>
     <span style="flex:1"></span><span class="avatar" aria-hidden="true">TM</span>
   </header>
   <main class="blk-body">
-    <h1>Tổng quan hôm nay</h1>
+    <h1>Today's overview</h1>
     <div class="blk-stats">
-      <div class="card sm"><span class="desc">Đơn hôm nay</span><b class="blk-n">187</b></div>
-      <div class="card sm"><span class="desc">Đang chế biến</span><b class="blk-n">12</b></div>
-      <div class="card sm"><span class="desc">Chờ thanh toán</span><b class="blk-n">7</b></div>
-      <div class="card sm"><span class="desc">Doanh thu</span><b class="blk-n">46,8 tr</b></div>
+      <div class="card sm"><span class="desc">Invoices sent</span><b class="blk-n">187</b></div>
+      <div class="card sm"><span class="desc">Due this week</span><b class="blk-n">12</b></div>
+      <div class="card sm"><span class="desc">Overdue</span><b class="blk-n">7</b></div>
+      <div class="card sm"><span class="desc">Collected</span><b class="blk-n">$46.8K</b></div>
     </div>
     <div class="blk-grid2">
-      <div class="card"><h2>Doanh thu 6 tháng</h2>
-        <div data-f2-chart="bar"><script type="application/json">{"name":"Doanh thu","labels":["T6","T7","T8","T9","T10","T11"],"values":[312,348,336,402,389,451],"unit":"triệu đồng","height":220}</script></div>
+      <div class="card"><h2>Revenue, last 6 months</h2>
+        <div data-f2-chart="bar"><script type="application/json">{"name":"Revenue","labels":["Jun","Jul","Aug","Sep","Oct","Nov"],"values":[312,348,336,402,389,451],"unit":"USD thousand","height":220}</script></div>
       </div>
-      <div class="card"><h2>Hoạt động gần đây</h2>
+      <div class="card"><h2>Recent activity</h2>
         <div>
-          <div class="blk-li"><span><b>Bàn 03 gọi thêm món</b><small>2 phút trước</small></span><span class="badge ">Mới</span></div>
-          <div class="blk-li"><span><b>Đơn #1047 đã thanh toán</b><small>9 phút trước</small></span><span class="badge success">Xong</span></div>
-          <div class="blk-li"><span><b>Bàn 11 yêu cầu hóa đơn</b><small>12 phút trước</small></span><span class="badge warning">Chờ</span></div>
-          <div class="blk-li"><span><b>Hết nguyên liệu: chanh</b><small>20 phút trước</small></span><span class="badge destructive">Thiếu</span></div>
+          <div class="blk-li"><span><b>Invoice #1047 paid</b><small>2 min ago</small></span><span class="badge success">Paid</span></div>
+          <div class="blk-li"><span><b>Card payment from Acme Co.</b><small>9 min ago</small></span><span class="badge ">New</span></div>
+          <div class="blk-li"><span><b>Invoice #1039 is 5 days overdue</b><small>12 min ago</small></span><span class="badge warning">Due</span></div>
+          <div class="blk-li"><span><b>Payment failed: card declined</b><small>20 min ago</small></span><span class="badge destructive">Failed</span></div>
         </div>
       </div>
     </div>

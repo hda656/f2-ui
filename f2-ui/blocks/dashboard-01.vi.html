@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bảng điều khiển có thanh bên · F2 UI Blocks</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d74ce%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EF2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components.css">
+<script>(function(){var q=new URLSearchParams(location.search),e=document.documentElement,m=q.get('theme');if(!m){try{m=localStorage.getItem('f2-theme')}catch(x){}}var d=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light';var b=q.get('b'),n=q.get('n'),ok=/^[a-z]+$/;for(var i=1;i<=12;i++){if(b&&ok.test(b)&&b!=='blue')e.style.setProperty('--blue-'+i,'var(--'+b+'-'+i+')');if(n&&ok.test(n)&&n!=='gray')e.style.setProperty('--gray-'+i,'var(--'+n+'-'+i+')')}})();</script>
+</head><body class="blk-page">
+<div class="blk-app">
+  <nav class="blk-sb" aria-label="Điều hướng chính">
+  <div class="brand"><span class="blk-logo" aria-hidden="true">F2</span><span class="t">Ledger<small>Tài chính</small></span></div>
+    <p class="lbl">Vận hành</p>
+    <a href="#" aria-current="page"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span class="t">Tổng quan</span></a>
+    <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><span class="t">Giao dịch</span></a>
+    <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9A9 9 0 1 1 12 3zM15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span class="t">Ngân sách</span></a>
+    <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span class="t">Cảnh báo</span><span class="count">3</span></a>
+    <p class="lbl">Quản trị</p>
+    <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h12v3M16 13h.01"/></svg><span class="t">Tài khoản</span></a>
+    <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span class="t">Báo cáo</span></a>
+    <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="t">Cài đặt</span></a>
+  <div class="foot"><span class="avatar" aria-hidden="true">NL</span><span class="t">Nguyễn Lan<small>lan@f2.vn</small></span></div>
+  </nav>
+  <main class="blk-main">
+    <header class="blk-hdr"><button class="blk-menu only-sm" type="button" aria-label="Mở thanh bên" onclick="this.closest('.blk-app').classList.toggle('is-open')"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="crumb" aria-label="Đường dẫn">Ledger<svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b aria-current="page">Tổng quan</b></nav><span class="sp"></span><button class="btn sm">Tạo lệnh chuyển</button></header>
+    <div class="blk-body">
+      <h1>Tổng quan</h1>
+      <div class="blk-stats">
+        <div class="card sm"><span class="desc">Số dư tiền mặt</span><b class="blk-n">11,9 tỷ</b><span class="badge ">+4,2% tháng này</span></div>
+        <div class="card sm"><span class="desc">Hóa đơn chưa thu</span><b class="blk-n">18</b><span class="badge secondary">Ổn định</span></div>
+        <div class="card sm"><span class="desc">Chờ duyệt chi</span><b class="blk-n">9</b><span class="badge warning">+3 đề nghị</span></div>
+        <div class="card sm"><span class="desc">Khoản quá hạn</span><b class="blk-n">2</b><span class="badge destructive">−1 so với hôm qua</span></div>
+      </div>
+      <div class="card"><h2>Dòng tiền theo tháng</h2>
+        <div data-f2-chart="line"><script type="application/json">{"labels":["T6","T7","T8","T9","T10","T11"],"series":[{"name":"Tiền vào","values":[620,710,680,820,790,940]},{"name":"Tiền ra","values":[540,590,610,650,700,720]}],"unit":"triệu đồng","height":220}</script></div>
+      </div>
+      <div class="card">
+        <h2>Giao dịch gần đây</h2>
+        <div class="table-wrap"><table><caption class="sr-only">Giao dịch gần đây</caption>
+          <thead><tr><th scope="col">Mã</th><th scope="col">Tài khoản</th><th scope="col">Đối tác</th><th scope="col">Trạng thái</th></tr></thead>
+          <tbody>
+            <tr><td><b>TX-2041</b></td><td>Vận hành ••4821</td><td>Northwind Supply</td><td><span class="badge ">Đã ghi sổ</span></td></tr>
+            <tr><td><b>TX-2042</b></td><td>Lương ••1190</td><td>Lương nhân viên</td><td><span class="badge secondary">Chờ duyệt</span></td></tr>
+            <tr><td><b>TX-2043</b></td><td>Nhà cung cấp ••7734</td><td>Acme Logistics</td><td><span class="badge destructive">Bị từ chối</span></td></tr>
+            <tr><td><b>TX-2044</b></td><td>Tiết kiệm ••3307</td><td>Lãi tiền gửi</td><td><span class="badge outline">Hoàn tất</span></td></tr>
+          </tbody></table></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../f2-ui.js"></script><script src="../f2-charts.js"></script>
+</body></html>
