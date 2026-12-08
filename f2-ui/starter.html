@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F2 UI — starter</title>
+<script>
+/* Chạy trước khi vẽ để không bị chớp sáng/tối. Giữ nguyên đoạn này trong <head>. */
+(function(){try{var m=localStorage.getItem('f2-theme'),d=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);var e=document.documentElement;e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light'}catch(x){}})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>main{max-width:640px;margin:40px auto;padding:0 16px;display:grid;gap:24px}</style>
+</head>
+<body>
+<main>
+  <h1 style="font:600 24px/32px var(--font-sans)">F2 UI starter</h1>
+
+  <section class="card">
+    <h3>Đăng nhập</h3>
+    <p class="desc">Nhập email công ty của bạn.</p>
+    <div class="field">
+      <label for="email">Email</label>
+      <input class="input" id="email" type="email" placeholder="ten@congty.vn" autocomplete="email">
+      <span class="hint">Chúng tôi không gửi thư rác.</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn">Tiếp tục</button>
+      <button class="btn outline">Huỷ</button>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Chế độ xem">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Tổng quan</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false">Chi tiết</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1">Nội dung tổng quan.</div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>Nội dung chi tiết.</div>
+
+  <label style="display:flex;gap:8px;align-items:center">
+    <button class="switch" role="switch" aria-checked="false" id="dm" aria-label="Chế độ tối"></button> Chế độ tối
+  </label>
+</main>
+<script src="f2-ui.js"></script>
+<script>
+  // Công tắc chế độ tối dùng chính F2UI
+  var dm=document.getElementById('dm');
+  dm.setAttribute('aria-checked', document.documentElement.classList.contains('dark'));
+  dm.addEventListener('f2:change', function(e){ F2UI.setTheme(e.detail.checked?'dark':'light'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,1589 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F2 Design System — Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet"><style>/* F2 Design System — tokens.css
+ * Sinh từ BẢNG BIẾN THẬT của file Figma (đọc 08/12/2026). Đừng sửa tay: sửa trong Figma rồi chạy lại build-tokens.mjs.
+ * Ba tầng giống Figma: 1. Raw (màu gốc Radix) → 2. Semantic (tên Carbon) → 3. tên shadcn/ui (từ nhóm Component — States).
+ * Vai trò: brand=blue, neutral=gray, error=red, success=green, warning=amber, link=purple.
+ */
+:root, .light {
+  color-scheme: light;
+  --amber-1: #fefdfb;
+  --amber-2: #fdfbeb;
+  --amber-3: #fdf7c7;
+  --amber-4: #fcefa6;
+  --amber-5: #f7e686;
+  --amber-6: #efd781;
+  --amber-7: #e3c271;
+  --amber-8: #d9a64d;
+  --amber-9: #ffc442;
+  --amber-10: #f5bd46;
+  --amber-11: #a36600;
+  --amber-12: #4b3525;
+  --blue-1: #fbfdff;
+  --blue-2: #f5fafe;
+  --blue-3: #e9f4fd;
+  --blue-4: #daeeff;
+  --blue-5: #c9e4fe;
+  --blue-6: #b5d7f9;
+  --blue-7: #9bc6f1;
+  --blue-8: #73afea;
+  --blue-9: #3f8ef7;
+  --blue-10: #3c85e9;
+  --blue-11: #2670d6;
+  --blue-12: #1a3161;
+  --bronze-1: #fdfcfc;
+  --bronze-2: #fdf7f5;
+  --bronze-3: #f6edea;
+  --bronze-4: #efe4df;
+  --bronze-5: #e7d9d3;
+  --bronze-6: #dfcdc5;
+  --bronze-7: #d3bcb3;
+  --bronze-8: #c2a499;
+  --bronze-9: #a18072;
+  --bronze-10: #957468;
+  --bronze-11: #7d5e54;
+  --bronze-12: #43302b;
+  --brown-1: #fefdfc;
+  --brown-2: #fcf9f6;
+  --brown-3: #f6eee7;
+  --brown-4: #f0e4d9;
+  --brown-5: #ebdaca;
+  --brown-6: #e4cdb7;
+  --brown-7: #dcbc9f;
+  --brown-8: #cea37e;
+  --brown-9: #ad7f58;
+  --brown-10: #a07553;
+  --brown-11: #815e46;
+  --brown-12: #3e332e;
+  --crimson-1: #fffcfd;
+  --crimson-2: #fef7f9;
+  --crimson-3: #ffe9f0;
+  --crimson-4: #fedce7;
+  --crimson-5: #facedd;
+  --crimson-6: #f3bed1;
+  --crimson-7: #eaacc3;
+  --crimson-8: #e093b2;
+  --crimson-9: #e93d82;
+  --crimson-10: #df3478;
+  --crimson-11: #cb1d63;
+  --crimson-12: #621639;
+  --cyan-1: #fafdfe;
+  --cyan-2: #f4fafb;
+  --cyan-3: #e2f6f9;
+  --cyan-4: #d1f0f5;
+  --cyan-5: #c0e7ee;
+  --cyan-6: #abdce5;
+  --cyan-7: #90ccda;
+  --cyan-8: #63b6cb;
+  --cyan-9: #48a0c3;
+  --cyan-10: #4395b5;
+  --cyan-11: #147aa1;
+  --cyan-12: #1c3b47;
+  --gold-1: #fdfdfc;
+  --gold-2: #faf9f2;
+  --gold-3: #f2f0e7;
+  --gold-4: #eae6db;
+  --gold-5: #e1dccf;
+  --gold-6: #d8d0bf;
+  --gold-7: #cbc0aa;
+  --gold-8: #b9a88d;
+  --gold-9: #978365;
+  --gold-10: #8c7a5e;
+  --gold-11: #71624b;
+  --gold-12: #3b352b;
+  --grass-1: #fbfefb;
+  --grass-2: #f5fbf5;
+  --grass-3: #e9f6e9;
+  --grass-4: #daf1db;
+  --grass-5: #c9e8ca;
+  --grass-6: #b2ddb5;
+  --grass-7: #94ce9a;
+  --grass-8: #65ba74;
+  --grass-9: #46a758;
+  --grass-10: #3e9b4f;
+  --grass-11: #2a7e3b;
+  --grass-12: #203c25;
+  --gray-1: #fcfcfc;
+  --gray-2: #f9f9f9;
+  --gray-3: #efefef;
+  --gray-4: #e8e8e8;
+  --gray-5: #e0e0e0;
+  --gray-6: #d8d8d8;
+  --gray-7: #cecece;
+  --gray-8: #bbbbbb;
+  --gray-9: #8d8d8d;
+  --gray-10: #838383;
+  --gray-11: #646464;
+  --gray-12: #202020;
+  --green-1: #fbfefc;
+  --green-2: #f6fbf7;
+  --green-3: #e9f6ec;
+  --green-4: #dbf0e0;
+  --green-5: #cbe7d3;
+  --green-6: #b7dcc2;
+  --green-7: #9cccac;
+  --green-8: #73b68f;
+  --green-9: #55a271;
+  --green-10: #4f986a;
+  --green-11: #308052;
+  --green-12: #223a2e;
+  --indigo-1: #fdfdfe;
+  --indigo-2: #f7f9ff;
+  --indigo-3: #edf2fe;
+  --indigo-4: #e1e9ff;
+  --indigo-5: #d2deff;
+  --indigo-6: #c1d0ff;
+  --indigo-7: #abbdf9;
+  --indigo-8: #8da4ef;
+  --indigo-9: #3e63dd;
+  --indigo-10: #3358d4;
+  --indigo-11: #3a5bc7;
+  --indigo-12: #1f2d5c;
+  --iris-1: #fdfdff;
+  --iris-2: #f8f8ff;
+  --iris-3: #f0f1fe;
+  --iris-4: #e6e7ff;
+  --iris-5: #dadcff;
+  --iris-6: #cbcdff;
+  --iris-7: #b8baf8;
+  --iris-8: #9b9ef0;
+  --iris-9: #5b5bd6;
+  --iris-10: #5151cd;
+  --iris-11: #5753c6;
+  --iris-12: #272962;
+  --jade-1: #fbfefd;
+  --jade-2: #f4fbf7;
+  --jade-3: #e6f7ed;
+  --jade-4: #d6f1e3;
+  --jade-5: #c3e9d7;
+  --jade-6: #acdec8;
+  --jade-7: #8bceb6;
+  --jade-8: #56ba9f;
+  --jade-9: #29a383;
+  --jade-10: #26997b;
+  --jade-11: #208368;
+  --jade-12: #1d3b31;
+  --lime-1: #fcfdfa;
+  --lime-2: #f8faf3;
+  --lime-3: #eef6d6;
+  --lime-4: #e2f0bd;
+  --lime-5: #d3e7a6;
+  --lime-6: #c2da91;
+  --lime-7: #abc978;
+  --lime-8: #8db654;
+  --lime-9: #bdee63;
+  --lime-10: #b0e64c;
+  --lime-11: #5c7c2f;
+  --lime-12: #37401c;
+  --mauve-1: #fdfcfd;
+  --mauve-2: #faf9fb;
+  --mauve-3: #f2eff3;
+  --mauve-4: #eae7ec;
+  --mauve-5: #e3dfe6;
+  --mauve-6: #dbd8e0;
+  --mauve-7: #d0cdd7;
+  --mauve-8: #bcbac7;
+  --mauve-9: #8e8c99;
+  --mauve-10: #84828e;
+  --mauve-11: #65636d;
+  --mauve-12: #211f26;
+  --mint-1: #f9fefd;
+  --mint-2: #f2fbf9;
+  --mint-3: #ddf9f2;
+  --mint-4: #c8f4e9;
+  --mint-5: #b3ecde;
+  --mint-6: #9ce0d0;
+  --mint-7: #7ecfbd;
+  --mint-8: #4cbba5;
+  --mint-9: #86ead4;
+  --mint-10: #7de0cb;
+  --mint-11: #027864;
+  --mint-12: #16433c;
+  --olive-1: #fcfdfc;
+  --olive-2: #f8faf8;
+  --olive-3: #eff1ef;
+  --olive-4: #e7e9e7;
+  --olive-5: #dfe2df;
+  --olive-6: #d7dad7;
+  --olive-7: #cccfcc;
+  --olive-8: #b9bcb8;
+  --olive-9: #898e87;
+  --olive-10: #7f847d;
+  --olive-11: #60655f;
+  --olive-12: #1d211c;
+  --orange-1: #fefcfb;
+  --orange-2: #fff7ed;
+  --orange-3: #ffefd6;
+  --orange-4: #ffdfb5;
+  --orange-5: #ffd19a;
+  --orange-6: #ffc182;
+  --orange-7: #f5ae73;
+  --orange-8: #ec9455;
+  --orange-9: #f76b15;
+  --orange-10: #ef5f00;
+  --orange-11: #cc4e00;
+  --orange-12: #582d1d;
+  --pink-1: #fffcfe;
+  --pink-2: #fef7fb;
+  --pink-3: #fee9f5;
+  --pink-4: #fbdcef;
+  --pink-5: #f6cee7;
+  --pink-6: #efbfdd;
+  --pink-7: #e7acd0;
+  --pink-8: #dd93c2;
+  --pink-9: #d6409f;
+  --pink-10: #cf3897;
+  --pink-11: #c2298a;
+  --pink-12: #651249;
+  --plum-1: #fefcff;
+  --plum-2: #fdf7fd;
+  --plum-3: #fbebfb;
+  --plum-4: #f7def8;
+  --plum-5: #f2d1f3;
+  --plum-6: #e9c2ec;
+  --plum-7: #deade3;
+  --plum-8: #cf91d8;
+  --plum-9: #ab4aba;
+  --plum-10: #a144af;
+  --plum-11: #953ea3;
+  --plum-12: #53195d;
+  --purple-1: #fefcfe;
+  --purple-2: #fbf7fe;
+  --purple-3: #f7edfe;
+  --purple-4: #f2e2fc;
+  --purple-5: #ead5f9;
+  --purple-6: #e0c4f4;
+  --purple-7: #d1afec;
+  --purple-8: #be93e4;
+  --purple-9: #8e4ec6;
+  --purple-10: #8347b9;
+  --purple-11: #8145b5;
+  --purple-12: #402060;
+  --red-1: #fefcfc;
+  --red-2: #fef8f8;
+  --red-3: #fbecec;
+  --red-4: #ffdddd;
+  --red-5: #fbcfcf;
+  --red-6: #f4c0bf;
+  --red-7: #e9acab;
+  --red-8: #de9392;
+  --red-9: #d45453;
+  --red-10: #cb4b49;
+  --red-11: #be3c39;
+  --red-12: #5c1d24;
+  --ruby-1: #fffcfd;
+  --ruby-2: #fff7f8;
+  --ruby-3: #feeaed;
+  --ruby-4: #ffdce1;
+  --ruby-5: #ffced6;
+  --ruby-6: #f8bfc8;
+  --ruby-7: #efacb8;
+  --ruby-8: #e592a3;
+  --ruby-9: #e54666;
+  --ruby-10: #dc3b5d;
+  --ruby-11: #ca244d;
+  --ruby-12: #64172b;
+  --sage-1: #fbfdfc;
+  --sage-2: #f7f9f8;
+  --sage-3: #eef1f0;
+  --sage-4: #e6e9e8;
+  --sage-5: #dfe2e0;
+  --sage-6: #d7dad9;
+  --sage-7: #cbcfcd;
+  --sage-8: #b8bcba;
+  --sage-9: #868e8b;
+  --sage-10: #7c8481;
+  --sage-11: #5f6563;
+  --sage-12: #1a211e;
+  --sand-1: #fdfdfc;
+  --sand-2: #f9f9f8;
+  --sand-3: #f1f0ef;
+  --sand-4: #e9e8e6;
+  --sand-5: #e2e1de;
+  --sand-6: #dad9d6;
+  --sand-7: #cfceca;
+  --sand-8: #bcbbb5;
+  --sand-9: #8d8d86;
+  --sand-10: #82827c;
+  --sand-11: #63635e;
+  --sand-12: #21201c;
+  --sky-1: #f9feff;
+  --sky-2: #f1fafd;
+  --sky-3: #e1f6fd;
+  --sky-4: #d1f0fa;
+  --sky-5: #bee7f5;
+  --sky-6: #a9daed;
+  --sky-7: #8dcae3;
+  --sky-8: #60b3d7;
+  --sky-9: #7ce2fe;
+  --sky-10: #74daf8;
+  --sky-11: #00749e;
+  --sky-12: #1d3e56;
+  --slate-1: #fcfcfd;
+  --slate-2: #f9f9fb;
+  --slate-3: #f0f0f3;
+  --slate-4: #e8e8ec;
+  --slate-5: #e0e1e6;
+  --slate-6: #d9d9e0;
+  --slate-7: #cdced6;
+  --slate-8: #b9bbc6;
+  --slate-9: #8b8d98;
+  --slate-10: #80838d;
+  --slate-11: #60646c;
+  --slate-12: #1c2024;
+  --teal-1: #fafefd;
+  --teal-2: #f3fbf9;
+  --teal-3: #e0f8f3;
+  --teal-4: #ccf3ea;
+  --teal-5: #b8eae0;
+  --teal-6: #a1ded2;
+  --teal-7: #83cdc1;
+  --teal-8: #53b9ab;
+  --teal-9: #12a594;
+  --teal-10: #0d9b8a;
+  --teal-11: #008573;
+  --teal-12: #0d3d38;
+  --tomato-1: #fffcfc;
+  --tomato-2: #fff8f7;
+  --tomato-3: #feebe7;
+  --tomato-4: #ffdcd3;
+  --tomato-5: #ffcdc2;
+  --tomato-6: #fdbdaf;
+  --tomato-7: #f5a898;
+  --tomato-8: #ec8e7b;
+  --tomato-9: #e54d2e;
+  --tomato-10: #dd4425;
+  --tomato-11: #d13415;
+  --tomato-12: #5c271f;
+  --violet-1: #fdfcfe;
+  --violet-2: #faf8ff;
+  --violet-3: #f4f0fe;
+  --violet-4: #ebe4ff;
+  --violet-5: #e1d9ff;
+  --violet-6: #d4cafe;
+  --violet-7: #c2b5f5;
+  --violet-8: #aa99ec;
+  --violet-9: #6e56cf;
+  --violet-10: #654dc4;
+  --violet-11: #6550b9;
+  --violet-12: #2f265f;
+  --yellow-1: #fdfdf9;
+  --yellow-2: #fefce9;
+  --yellow-3: #fffab8;
+  --yellow-4: #fff394;
+  --yellow-5: #ffe770;
+  --yellow-6: #f3d768;
+  --yellow-7: #e4c767;
+  --yellow-8: #d5ae39;
+  --yellow-9: #ffe629;
+  --yellow-10: #ffdc00;
+  --yellow-11: #9e6c00;
+  --yellow-12: #473b1f;
+  --base-white: #ffffff;
+  --base-black: #000000;
+  --custom-chart-blue: rgb(0 144 255 / 0.5);
+  --custom-chart-blue-fade: rgb(0 144 255 / 0.1);
+
+  /* 2. Semantic — Colors (Light) */
+  --background-default: var(--gray-1);
+  --text-primary: var(--gray-12);
+  --layer-01: var(--gray-2);
+  --text-on-layer-01: var(--text-primary);
+  --layer-02: var(--gray-3);
+  --text-on-layer-02: var(--text-primary);
+  --button-primary: var(--blue-11);
+  --text-on-color: var(--base-white);
+  --button-secondary: var(--gray-3);
+  --text-on-button-secondary: var(--text-primary);
+  --layer-accent-01: var(--gray-3);
+  --text-secondary: var(--gray-11);
+  --background-selected: var(--gray-4);
+  --text-on-background-selected: var(--text-primary);
+  --button-danger: var(--red-11);
+  --support-success: var(--green-11);
+  --support-warning: var(--amber-9);
+  --border-subtle-01: var(--gray-6);
+  --field-01: var(--gray-3);
+  --focus-default: var(--blue-10);
+  --chart-01: var(--blue-4);
+  --chart-02: var(--blue-6);
+  --chart-03: var(--blue-8);
+  --chart-04: var(--blue-9);
+  --chart-05: var(--blue-11);
+  --sidebar-layer-01: var(--gray-2);
+  --sidebar-text-primary: var(--text-primary);
+  --sidebar-interactive: var(--interactive-default);
+  --sidebar-text-on-color: var(--text-on-color);
+  --sidebar-background-selected: var(--background-selected);
+  --sidebar-text-on-background-selected: var(--text-on-background-selected);
+  --sidebar-border-subtle-01: var(--border-subtle-01);
+  --sidebar-focus: var(--focus-default);
+  --text-on-button-danger: var(--base-white);
+  --text-on-support-success: var(--base-white);
+  --text-on-support-warning: var(--base-black);
+  --button-primary-hover: var(--blue-10);
+  --button-primary-active: var(--blue-11);
+  --button-secondary-hover: var(--gray-4);
+  --button-secondary-active: var(--gray-5);
+  --button-danger-hover: var(--red-10);
+  --button-danger-active: var(--red-11);
+  --background-selected-hover: var(--gray-5);
+  --background-selected-active: var(--gray-6);
+  --layer-accent-hover-01: var(--gray-4);
+  --layer-accent-active-01: var(--gray-5);
+  --field-hover-01: var(--gray-4);
+  --field-active-01: var(--gray-5);
+  --layer-hover-01: var(--gray-3);
+  --layer-active-01: var(--gray-4);
+  --layer-hover-02: var(--gray-4);
+  --layer-active-02: var(--gray-5);
+  --background-hover: var(--gray-2);
+  --background-active: var(--gray-3);
+  --sidebar-layer-hover-01: var(--gray-3);
+  --sidebar-layer-active-01: var(--gray-4);
+  --sidebar-background-selected-hover: var(--background-selected-hover);
+  --sidebar-background-selected-active: var(--background-selected-active);
+  --sidebar-interactive-hover: var(--interactive-hover);
+  --sidebar-interactive-active: var(--interactive-active);
+  --support-success-hover: var(--green-10);
+  --support-success-active: var(--green-11);
+  --support-warning-hover: var(--amber-10);
+  --support-warning-active: var(--amber-11);
+  --interactive-default: var(--button-primary);
+  --interactive-hover: var(--button-primary-hover);
+  --interactive-active: var(--button-primary-active);
+  --support-error: var(--red-11);
+  --support-error-hover: var(--button-danger-hover);
+  --support-error-active: var(--button-danger-active);
+  --background-inverse: #3a3a3a;
+  --background-brand: var(--blue-9);
+  --layer-03: var(--gray-2);
+  --layer-accent-02: var(--gray-5);
+  --layer-accent-03: var(--gray-5);
+  --layer-selected-inverse: #eeeeee;
+  --field-02: var(--base-white);
+  --field-03: var(--gray-2);
+  --border-subtle-00: var(--gray-5);
+  --border-subtle-02: var(--gray-5);
+  --border-subtle-03: var(--gray-7);
+  --border-strong-01: var(--gray-9);
+  --border-strong-02: var(--gray-9);
+  --border-strong-03: var(--gray-9);
+  --border-inverse: var(--gray-12);
+  --border-interactive: var(--blue-9);
+  --border-disabled: var(--gray-7);
+  --text-placeholder: var(--gray-11);
+  --text-helper: var(--gray-11);
+  --text-error: var(--red-11);
+  --text-inverse: var(--base-white);
+  --text-disabled: var(--gray-8);
+  --text-on-color-disabled: var(--gray-8);
+  --link-primary: var(--blue-11);
+  --link-primary-hover: var(--blue-10);
+  --link-secondary: var(--blue-11);
+  --link-inverse: #7db8ff;
+  --link-inverse-hover: #589cf8;
+  --link-visited: var(--purple-9);
+  --icon-primary: var(--gray-12);
+  --icon-secondary: var(--gray-11);
+  --icon-inverse: var(--base-white);
+  --icon-on-color: var(--base-white);
+  --icon-disabled: var(--gray-8);
+  --icon-interactive: var(--blue-9);
+  --support-info: var(--blue-11);
+  --support-info-hover: var(--blue-10);
+  --support-info-active: var(--blue-11);
+  --text-on-support-error: var(--base-white);
+  --text-on-support-info: var(--base-white);
+  --focus-inset: var(--base-white);
+  --focus-inverse: var(--base-white);
+  --misc-highlight: var(--blue-4);
+  --misc-toggle-off: var(--gray-9);
+  --misc-skeleton-background: var(--gray-4);
+  --misc-skeleton-element: var(--gray-7);
+  --misc-overlay: rgb(0 0 0 / 0.60);
+  --misc-shadow: rgb(0 0 0 / 0.30);
+  --chart-06: var(--custom-chart-blue);
+  --chart-06-fade: var(--custom-chart-blue-fade);
+
+  /* 3. Tên shadcn/ui */
+  --background: var(--background-default);
+  --foreground: var(--text-primary);
+  --card: var(--layer-01);
+  --card-foreground: var(--text-on-layer-01);
+  --popover: var(--layer-02);
+  --popover-foreground: var(--text-on-layer-02);
+  --primary: var(--button-primary);
+  --primary-foreground: var(--text-on-color);
+  --secondary: var(--button-secondary);
+  --secondary-foreground: var(--text-on-button-secondary);
+  --muted: var(--layer-accent-01);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--background-selected);
+  --accent-foreground: var(--text-on-background-selected);
+  --destructive: var(--button-danger);
+  --destructive-foreground: var(--text-on-button-danger);
+  --border: var(--border-subtle-01);
+  --input: var(--field-01);
+  --ring: var(--focus-default);
+  --sidebar: var(--sidebar-layer-01);
+  --sidebar-foreground: var(--sidebar-text-primary);
+  --sidebar-primary: var(--sidebar-interactive);
+  --sidebar-primary-foreground: var(--sidebar-text-on-color);
+  --sidebar-accent: var(--sidebar-background-selected);
+  --sidebar-accent-foreground: var(--sidebar-text-on-background-selected);
+  --sidebar-border: var(--sidebar-border-subtle-01);
+  --sidebar-ring: var(--sidebar-focus);
+  --chart-1: var(--chart-01);
+  --chart-2: var(--chart-02);
+  --chart-3: var(--chart-03);
+  --chart-4: var(--chart-04);
+  --chart-5: var(--chart-05);
+
+  /* 2. Semantic — Border / Spacing / Typography / Sizing (một chế độ, dùng chung sáng-tối) */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Times New Roman", serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-website: "Be Vietnam Pro", "Inter", sans-serif;
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-default: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-full: 9999px;
+  --spacing-0: 0;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 28px;
+  --spacing-8: 32px;
+  --spacing-9: 36px;
+  --spacing-10: 40px;
+  --spacing-11: 44px;
+  --spacing-12: 48px;
+  --spacing-14: 56px;
+  --spacing-16: 64px;
+  --spacing-18: 72px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  --spacing-28: 112px;
+  --spacing-32: 128px;
+  --spacing-36: 144px;
+  --spacing-40: 160px;
+  --spacing-44: 176px;
+  --spacing-48: 192px;
+  --spacing-52: 208px;
+  --spacing-56: 224px;
+  --spacing-60: 240px;
+  --spacing-64: 256px;
+  --spacing-72: 288px;
+  --spacing-80: 320px;
+  --spacing-96: 384px;
+  --spacing-px: 1px;
+  --spacing-0-5: 2px;
+  --spacing-1-5: 6px;
+  --spacing-2-5: 10px;
+  --spacing-3-5: 14px;
+  --text-2xs: 10px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+  --text-5xl: 48px;
+  --text-6xl: 60px;
+  --text-7xl: 72px;
+  --text-8xl: 96px;
+  --text-9xl: 128px;
+  --leading-3: 12px;
+  --leading-4: 16px;
+  --leading-5: 20px;
+  --leading-6: 24px;
+  --leading-7: 28px;
+  --leading-8: 32px;
+  --leading-9: 36px;
+  --leading-10: 40px;
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+  --max-width-xs: 320px;
+  --max-width-sm: 384px;
+  --max-width-md: 448px;
+  --max-width-lg: 512px;
+  --max-width-xl: 576px;
+  --max-width-2xl: 672px;
+  --max-width-3xl: 768px;
+  --max-width-4xl: 896px;
+  --max-width-5xl: 1024px;
+  --max-width-6xl: 1152px;
+  --max-width-7xl: 1280px;
+  --control-h: 32px;
+  --control-h-lg: 36px;
+}
+.dark {
+  color-scheme: dark;
+  --amber-1: #15120d;
+  --amber-2: #1c1810;
+  --amber-3: #2d210c;
+  --amber-4: #3d2800;
+  --amber-5: #4a3100;
+  --amber-6: #583e13;
+  --amber-7: #6c5024;
+  --amber-8: #886630;
+  --amber-9: #ffc442;
+  --amber-10: #ffde26;
+  --amber-11: #ffcc4a;
+  --amber-12: #fbe8b9;
+  --blue-1: #0f151f;
+  --blue-2: #121925;
+  --blue-3: #142745;
+  --blue-4: #08325e;
+  --blue-5: #143e70;
+  --blue-6: #244c82;
+  --blue-7: #325c99;
+  --blue-8: #3d6fb8;
+  --blue-9: #3f8ef7;
+  --blue-10: #589cf8;
+  --blue-11: #7db8ff;
+  --blue-12: #c9e5fc;
+  --bronze-1: #141110;
+  --bronze-2: #1c1917;
+  --bronze-3: #262220;
+  --bronze-4: #302a27;
+  --bronze-5: #3b3330;
+  --bronze-6: #493e3a;
+  --bronze-7: #5a4c47;
+  --bronze-8: #6f5f58;
+  --bronze-9: #a18072;
+  --bronze-10: #ae8c7e;
+  --bronze-11: #d4b3a5;
+  --bronze-12: #ede0d9;
+  --brown-1: #12110f;
+  --brown-2: #1c1816;
+  --brown-3: #28211d;
+  --brown-4: #322922;
+  --brown-5: #3e3128;
+  --brown-6: #4d3c2f;
+  --brown-7: #614a39;
+  --brown-8: #7c5f46;
+  --brown-9: #ad7f58;
+  --brown-10: #b88c67;
+  --brown-11: #dbb594;
+  --brown-12: #f2e1ca;
+  --crimson-1: #191114;
+  --crimson-2: #201318;
+  --crimson-3: #381525;
+  --crimson-4: #4d122f;
+  --crimson-5: #5c1839;
+  --crimson-6: #6d2545;
+  --crimson-7: #873356;
+  --crimson-8: #b0436e;
+  --crimson-9: #e93d82;
+  --crimson-10: #ee518a;
+  --crimson-11: #ff92ad;
+  --crimson-12: #fdd3e8;
+  --cyan-1: #0e1619;
+  --cyan-2: #121b1f;
+  --cyan-3: #132b35;
+  --cyan-4: #103747;
+  --cyan-5: #174456;
+  --cyan-6: #235366;
+  --cyan-7: #2f657b;
+  --cyan-8: #3b7e99;
+  --cyan-9: #48a0c3;
+  --cyan-10: #54accc;
+  --cyan-11: #72c9e2;
+  --cyan-12: #c1eaf5;
+  --gold-1: #121211;
+  --gold-2: #1b1a17;
+  --gold-3: #24231f;
+  --gold-4: #2d2b26;
+  --gold-5: #38352e;
+  --gold-6: #444039;
+  --gold-7: #544f46;
+  --gold-8: #696256;
+  --gold-9: #978365;
+  --gold-10: #a39073;
+  --gold-11: #cbb99f;
+  --gold-12: #e8e2d9;
+  --grass-1: #0e1511;
+  --grass-2: #141a15;
+  --grass-3: #1b2a1e;
+  --grass-4: #1d3a24;
+  --grass-5: #25482d;
+  --grass-6: #2d5736;
+  --grass-7: #366740;
+  --grass-8: #3e7949;
+  --grass-9: #46a758;
+  --grass-10: #53b365;
+  --grass-11: #71d083;
+  --grass-12: #c2f0c2;
+  --gray-1: #111111;
+  --gray-2: #191919;
+  --gray-3: #222222;
+  --gray-4: #2a2a2a;
+  --gray-5: #313131;
+  --gray-6: #3a3a3a;
+  --gray-7: #484848;
+  --gray-8: #606060;
+  --gray-9: #6e6e6e;
+  --gray-10: #7b7b7b;
+  --gray-11: #b4b4b4;
+  --gray-12: #eeeeee;
+  --green-1: #101512;
+  --green-2: #141b17;
+  --green-3: #1a2c22;
+  --green-4: #1d3a2a;
+  --green-5: #254835;
+  --green-6: #2f5640;
+  --green-7: #3a674c;
+  --green-8: #457a5a;
+  --green-9: #55a271;
+  --green-10: #5bae79;
+  --green-11: #6fd392;
+  --green-12: #beefce;
+  --indigo-1: #11131f;
+  --indigo-2: #141726;
+  --indigo-3: #182449;
+  --indigo-4: #1d2e62;
+  --indigo-5: #253974;
+  --indigo-6: #304384;
+  --indigo-7: #3a4f97;
+  --indigo-8: #435db1;
+  --indigo-9: #3e63dd;
+  --indigo-10: #5472e4;
+  --indigo-11: #9eb1ff;
+  --indigo-12: #d6e1ff;
+  --iris-1: #13131e;
+  --iris-2: #171625;
+  --iris-3: #202248;
+  --iris-4: #262a65;
+  --iris-5: #303374;
+  --iris-6: #3d3e82;
+  --iris-7: #4a4a95;
+  --iris-8: #5958b1;
+  --iris-9: #5b5bd6;
+  --iris-10: #6e6ade;
+  --iris-11: #b1a9ff;
+  --iris-12: #e0dffe;
+  --jade-1: #0d1512;
+  --jade-2: #121c18;
+  --jade-3: #0f2e22;
+  --jade-4: #0b3b2c;
+  --jade-5: #114837;
+  --jade-6: #1b5745;
+  --jade-7: #246854;
+  --jade-8: #2a7e68;
+  --jade-9: #29a383;
+  --jade-10: #27b08b;
+  --jade-11: #1fd8a4;
+  --jade-12: #adf0d4;
+  --lime-1: #11130c;
+  --lime-2: #151a10;
+  --lime-3: #1f2917;
+  --lime-4: #29371d;
+  --lime-5: #334423;
+  --lime-6: #3d522a;
+  --lime-7: #496231;
+  --lime-8: #577538;
+  --lime-9: #bdee63;
+  --lime-10: #d4ff70;
+  --lime-11: #bde56c;
+  --lime-12: #e3f7ba;
+  --mauve-1: #121113;
+  --mauve-2: #1a191b;
+  --mauve-3: #232225;
+  --mauve-4: #2b292d;
+  --mauve-5: #323035;
+  --mauve-6: #3c393f;
+  --mauve-7: #49474e;
+  --mauve-8: #625f69;
+  --mauve-9: #6f6d78;
+  --mauve-10: #7c7a85;
+  --mauve-11: #b5b2bc;
+  --mauve-12: #eeeef0;
+  --mint-1: #0e1515;
+  --mint-2: #0f1b1b;
+  --mint-3: #092c2b;
+  --mint-4: #003a38;
+  --mint-5: #004744;
+  --mint-6: #105650;
+  --mint-7: #1e685f;
+  --mint-8: #277f70;
+  --mint-9: #86ead4;
+  --mint-10: #a8f5e5;
+  --mint-11: #58d5ba;
+  --mint-12: #c4f5e1;
+  --olive-1: #111210;
+  --olive-2: #181917;
+  --olive-3: #212220;
+  --olive-4: #282a27;
+  --olive-5: #2f312e;
+  --olive-6: #383a36;
+  --olive-7: #454843;
+  --olive-8: #5c625b;
+  --olive-9: #687066;
+  --olive-10: #767d74;
+  --olive-11: #afb5ad;
+  --olive-12: #eceeec;
+  --orange-1: #17120e;
+  --orange-2: #1e160f;
+  --orange-3: #331e0b;
+  --orange-4: #462100;
+  --orange-5: #562800;
+  --orange-6: #66350c;
+  --orange-7: #7e451d;
+  --orange-8: #a35829;
+  --orange-9: #f76b15;
+  --orange-10: #ff801f;
+  --orange-11: #ffa057;
+  --orange-12: #ffe0c2;
+  --pink-1: #191117;
+  --pink-2: #21121d;
+  --pink-3: #37172f;
+  --pink-4: #4b143d;
+  --pink-5: #591c47;
+  --pink-6: #692955;
+  --pink-7: #833869;
+  --pink-8: #a84885;
+  --pink-9: #d6409f;
+  --pink-10: #de51a8;
+  --pink-11: #ff8dcc;
+  --pink-12: #fdd1ea;
+  --plum-1: #181118;
+  --plum-2: #201320;
+  --plum-3: #351a35;
+  --plum-4: #451d47;
+  --plum-5: #512454;
+  --plum-6: #5e3061;
+  --plum-7: #734079;
+  --plum-8: #92549c;
+  --plum-9: #ab4aba;
+  --plum-10: #b658c4;
+  --plum-11: #e796f3;
+  --plum-12: #f4d4f4;
+  --purple-1: #18111b;
+  --purple-2: #1e1523;
+  --purple-3: #301c3b;
+  --purple-4: #3d224e;
+  --purple-5: #48295c;
+  --purple-6: #54346b;
+  --purple-7: #664282;
+  --purple-8: #8457aa;
+  --purple-9: #8e4ec6;
+  --purple-10: #9a5cd0;
+  --purple-11: #d19dff;
+  --purple-12: #ecd9fa;
+  --red-1: #181111;
+  --red-2: #1e1414;
+  --red-3: #361519;
+  --red-4: #49141d;
+  --red-5: #591c24;
+  --red-6: #6a292f;
+  --red-7: #82393c;
+  --red-8: #a84c4c;
+  --red-9: #d45453;
+  --red-10: #dc6763;
+  --red-11: #ff918c;
+  --red-12: #f8d3d9;
+  --ruby-1: #191113;
+  --ruby-2: #1e1517;
+  --ruby-3: #3a141e;
+  --ruby-4: #4e1325;
+  --ruby-5: #5e1a2e;
+  --ruby-6: #6f2539;
+  --ruby-7: #883447;
+  --ruby-8: #b3445a;
+  --ruby-9: #e54666;
+  --ruby-10: #ec5a72;
+  --ruby-11: #ff949d;
+  --ruby-12: #fed2e1;
+  --sage-1: #101211;
+  --sage-2: #171918;
+  --sage-3: #202221;
+  --sage-4: #272a29;
+  --sage-5: #2e3130;
+  --sage-6: #373b39;
+  --sage-7: #444947;
+  --sage-8: #5b625f;
+  --sage-9: #63706b;
+  --sage-10: #717d79;
+  --sage-11: #adb5b2;
+  --sage-12: #eceeed;
+  --sand-1: #111110;
+  --sand-2: #191918;
+  --sand-3: #222221;
+  --sand-4: #2a2a28;
+  --sand-5: #31312e;
+  --sand-6: #3b3a37;
+  --sand-7: #494844;
+  --sand-8: #62605b;
+  --sand-9: #6f6d66;
+  --sand-10: #7c7b74;
+  --sand-11: #b5b3ad;
+  --sand-12: #eeeeec;
+  --sky-1: #0d141f;
+  --sky-2: #111a27;
+  --sky-3: #112840;
+  --sky-4: #113555;
+  --sky-5: #154467;
+  --sky-6: #1b537b;
+  --sky-7: #1f6692;
+  --sky-8: #197cae;
+  --sky-9: #7ce2fe;
+  --sky-10: #a8eeff;
+  --sky-11: #75c7f0;
+  --sky-12: #c2f3ff;
+  --slate-1: #111113;
+  --slate-2: #18191b;
+  --slate-3: #212225;
+  --slate-4: #272a2d;
+  --slate-5: #2e3135;
+  --slate-6: #363a3f;
+  --slate-7: #43484e;
+  --slate-8: #5a6169;
+  --slate-9: #696e77;
+  --slate-10: #777b84;
+  --slate-11: #b0b4ba;
+  --slate-12: #edeef0;
+  --teal-1: #0d1514;
+  --teal-2: #111c1b;
+  --teal-3: #0d2d2a;
+  --teal-4: #023b37;
+  --teal-5: #084843;
+  --teal-6: #145750;
+  --teal-7: #1c6961;
+  --teal-8: #207e73;
+  --teal-9: #12a594;
+  --teal-10: #0eb39e;
+  --teal-11: #0bd8b6;
+  --teal-12: #adf0dd;
+  --tomato-1: #181111;
+  --tomato-2: #1f1513;
+  --tomato-3: #391714;
+  --tomato-4: #4e1511;
+  --tomato-5: #5e1c16;
+  --tomato-6: #6e2920;
+  --tomato-7: #853a2d;
+  --tomato-8: #ac4d39;
+  --tomato-9: #e54d2e;
+  --tomato-10: #ec6142;
+  --tomato-11: #ff977d;
+  --tomato-12: #fbd3cb;
+  --violet-1: #14121f;
+  --violet-2: #1b1525;
+  --violet-3: #291f43;
+  --violet-4: #33255b;
+  --violet-5: #3c2e69;
+  --violet-6: #473876;
+  --violet-7: #56468b;
+  --violet-8: #6958ad;
+  --violet-9: #6e56cf;
+  --violet-10: #7d66d9;
+  --violet-11: #baa7ff;
+  --violet-12: #e2ddfe;
+  --yellow-1: #14120b;
+  --yellow-2: #1b180f;
+  --yellow-3: #2d2305;
+  --yellow-4: #362b00;
+  --yellow-5: #433500;
+  --yellow-6: #524202;
+  --yellow-7: #665417;
+  --yellow-8: #836a21;
+  --yellow-9: #ffe629;
+  --yellow-10: #ffff57;
+  --yellow-11: #f5e147;
+  --yellow-12: #f6eeb4;
+  --base-white: #ffffff;
+  --base-black: #000000;
+  --custom-chart-blue: rgb(0 144 255 / 0.5);
+  --custom-chart-blue-fade: rgb(0 144 255 / 0.1);
+
+  /* 2. Semantic — Colors (Dark) */
+  --background-default: var(--gray-1);
+  --text-primary: var(--gray-12);
+  --layer-01: var(--gray-2);
+  --text-on-layer-01: var(--text-primary);
+  --layer-02: var(--gray-3);
+  --text-on-layer-02: var(--text-primary);
+  --button-primary: var(--blue-8);
+  --text-on-color: var(--base-white);
+  --button-secondary: var(--gray-3);
+  --text-on-button-secondary: var(--text-primary);
+  --layer-accent-01: var(--gray-3);
+  --text-secondary: var(--gray-11);
+  --background-selected: var(--gray-4);
+  --text-on-background-selected: var(--text-primary);
+  --button-danger: var(--red-8);
+  --support-success: var(--green-8);
+  --support-warning: var(--amber-9);
+  --border-subtle-01: var(--gray-6);
+  --field-01: var(--gray-3);
+  --focus-default: var(--blue-8);
+  --chart-01: var(--blue-4);
+  --chart-02: var(--blue-6);
+  --chart-03: var(--blue-8);
+  --chart-04: var(--blue-9);
+  --chart-05: var(--blue-11);
+  --sidebar-layer-01: var(--gray-2);
+  --sidebar-text-primary: var(--text-primary);
+  --sidebar-interactive: var(--interactive-default);
+  --sidebar-text-on-color: var(--text-on-color);
+  --sidebar-background-selected: var(--background-selected);
+  --sidebar-text-on-background-selected: var(--text-on-background-selected);
+  --sidebar-border-subtle-01: var(--border-subtle-01);
+  --sidebar-focus: var(--focus-default);
+  --text-on-button-danger: var(--base-white);
+  --text-on-support-success: var(--base-white);
+  --text-on-support-warning: var(--base-black);
+  --button-primary-hover: var(--blue-10);
+  --button-primary-active: var(--blue-11);
+  --button-secondary-hover: var(--gray-4);
+  --button-secondary-active: var(--gray-5);
+  --button-danger-hover: var(--red-10);
+  --button-danger-active: var(--red-11);
+  --background-selected-hover: var(--gray-5);
+  --background-selected-active: var(--gray-6);
+  --layer-accent-hover-01: var(--gray-4);
+  --layer-accent-active-01: var(--gray-5);
+  --field-hover-01: var(--gray-4);
+  --field-active-01: var(--gray-5);
+  --layer-hover-01: var(--gray-3);
+  --layer-active-01: var(--gray-4);
+  --layer-hover-02: var(--gray-4);
+  --layer-active-02: var(--gray-5);
+  --background-hover: var(--gray-2);
+  --background-active: var(--gray-3);
+  --sidebar-layer-hover-01: var(--gray-3);
+  --sidebar-layer-active-01: var(--gray-4);
+  --sidebar-background-selected-hover: var(--background-selected-hover);
+  --sidebar-background-selected-active: var(--background-selected-active);
+  --sidebar-interactive-hover: var(--interactive-hover);
+  --sidebar-interactive-active: var(--interactive-active);
+  --support-success-hover: var(--green-10);
+  --support-success-active: var(--green-11);
+  --support-warning-hover: var(--amber-10);
+  --support-warning-active: var(--amber-11);
+  --interactive-default: var(--button-primary);
+  --interactive-hover: var(--button-primary-hover);
+  --interactive-active: var(--button-primary-active);
+  --support-error: var(--red-8);
+  --support-error-hover: var(--button-danger-hover);
+  --support-error-active: var(--button-danger-active);
+  --background-inverse: #f9f9f9;
+  --background-brand: var(--blue-9);
+  --layer-03: var(--gray-5);
+  --layer-accent-02: var(--gray-5);
+  --layer-accent-03: var(--gray-6);
+  --layer-selected-inverse: #f9f9f9;
+  --field-02: var(--gray-4);
+  --field-03: var(--gray-5);
+  --border-subtle-00: var(--gray-4);
+  --border-subtle-02: var(--gray-9);
+  --border-subtle-03: var(--gray-9);
+  --border-strong-01: var(--gray-9);
+  --border-strong-02: var(--gray-9);
+  --border-strong-03: var(--gray-11);
+  --border-inverse: var(--gray-12);
+  --border-interactive: var(--blue-9);
+  --border-disabled: var(--gray-7);
+  --text-placeholder: var(--gray-11);
+  --text-helper: var(--gray-11);
+  --text-error: var(--red-11);
+  --text-inverse: #202020;
+  --text-disabled: var(--gray-8);
+  --text-on-color-disabled: var(--gray-8);
+  --link-primary: var(--blue-9);
+  --link-primary-hover: var(--blue-10);
+  --link-secondary: var(--blue-11);
+  --link-inverse: #3f8ef7;
+  --link-inverse-hover: #3c85e9;
+  --link-visited: var(--purple-9);
+  --icon-primary: var(--gray-12);
+  --icon-secondary: var(--gray-11);
+  --icon-inverse: #202020;
+  --icon-on-color: var(--base-white);
+  --icon-disabled: var(--gray-8);
+  --icon-interactive: var(--blue-9);
+  --support-info: var(--blue-8);
+  --support-info-hover: var(--blue-10);
+  --support-info-active: var(--blue-11);
+  --text-on-support-error: var(--base-white);
+  --text-on-support-info: var(--base-white);
+  --focus-inset: var(--gray-1);
+  --focus-inverse: #3f8ef7;
+  --misc-highlight: var(--blue-3);
+  --misc-toggle-off: var(--gray-9);
+  --misc-skeleton-background: var(--gray-3);
+  --misc-skeleton-element: var(--gray-5);
+  --misc-overlay: rgb(0 0 0 / 0.60);
+  --misc-shadow: rgb(0 0 0 / 0.80);
+  --chart-06: var(--custom-chart-blue);
+  --chart-06-fade: var(--custom-chart-blue-fade);
+
+  /* 3. Tên shadcn/ui — khai báo lại để giải đúng khi .dark lồng trong vùng sáng */
+  --background: var(--background-default);
+  --foreground: var(--text-primary);
+  --card: var(--layer-01);
+  --card-foreground: var(--text-on-layer-01);
+  --popover: var(--layer-02);
+  --popover-foreground: var(--text-on-layer-02);
+  --primary: var(--button-primary);
+  --primary-foreground: var(--text-on-color);
+  --secondary: var(--button-secondary);
+  --secondary-foreground: var(--text-on-button-secondary);
+  --muted: var(--layer-accent-01);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--background-selected);
+  --accent-foreground: var(--text-on-background-selected);
+  --destructive: var(--button-danger);
+  --destructive-foreground: var(--text-on-button-danger);
+  --border: var(--border-subtle-01);
+  --input: var(--field-01);
+  --ring: var(--focus-default);
+  --sidebar: var(--sidebar-layer-01);
+  --sidebar-foreground: var(--sidebar-text-primary);
+  --sidebar-primary: var(--sidebar-interactive);
+  --sidebar-primary-foreground: var(--sidebar-text-on-color);
+  --sidebar-accent: var(--sidebar-background-selected);
+  --sidebar-accent-foreground: var(--sidebar-text-on-background-selected);
+  --sidebar-border: var(--sidebar-border-subtle-01);
+  --sidebar-ring: var(--sidebar-focus);
+  --chart-1: var(--chart-01);
+  --chart-2: var(--chart-02);
+  --chart-3: var(--chart-03);
+  --chart-4: var(--chart-04);
+  --chart-5: var(--chart-05);
+}
+</style><style>/* components.css — chỉ dùng token trong tokens.css, không gõ mã màu. Kích thước đo từ file Figma F2. */
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans);background:var(--background);color:var(--foreground);font-size:14px;line-height:20px}
+h1,h2,h3,p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:var(--control-h);padding:0 10px;border-radius:var(--radius-lg);border:1px solid transparent;font:600 14px/20px var(--font-sans);cursor:pointer;background:var(--primary);color:var(--primary-foreground);transition:background .12s}
+.btn:hover{background:var(--interactive-hover)}
+.btn:focus-visible,.input:focus-visible,select:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.btn.lg{height:var(--control-h-lg)}
+.btn.secondary{background:var(--secondary);color:var(--secondary-foreground)}.btn.secondary:hover{background:var(--layer-hover-01)}
+.btn.outline{background:transparent;color:var(--foreground);border-color:var(--border-strong-01)}.btn.outline:hover{background:var(--accent)}
+.btn.ghost{background:transparent;color:var(--foreground)}.btn.ghost:hover{background:var(--accent)}
+.btn.destructive{background:var(--destructive);color:var(--destructive-foreground)}
+.btn.block{width:100%}
+.input{width:100%;height:var(--control-h);padding:8px 12px;border-radius:var(--radius-md);border:1px solid var(--border-subtle-01);background:var(--input);color:var(--foreground);font:400 14px/16px var(--font-sans)}
+.input::placeholder{color:var(--text-placeholder)}
+.input:focus{border-color:var(--border-interactive)}
+.input[aria-invalid=true]{border-color:var(--support-error)}
+.field{display:grid;gap:6px}.field label{font-weight:600}.field .hint{color:var(--muted-foreground);font-size:12px;line-height:15px}.field .err{color:var(--text-error);font-size:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-2xl);padding:16px;display:grid;gap:16px}
+.card h2,.card h3{font:600 16px/19px var(--font-sans)}.card .desc{color:var(--muted-foreground)}
+.badge{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 8px;border-radius:var(--radius-full);font:600 12px/15px var(--font-sans);background:var(--primary);color:var(--primary-foreground)}
+.badge.secondary{background:var(--secondary);color:var(--secondary-foreground)}
+.badge.destructive{background:var(--destructive);color:var(--destructive-foreground)}
+.badge.success{background:var(--support-success);color:var(--text-on-color)}
+.badge.warning{background:var(--support-warning);color:var(--text-on-support-warning)}
+.badge.outline{background:transparent;color:var(--foreground);border:1px solid var(--border-strong-01)}
+.alert{display:flex;gap:12px;padding:12px 16px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--card)}
+.alert.destructive{border-color:var(--support-error);color:var(--text-error)}
+.alert strong{display:block}
+.switch{position:relative;width:36px;height:20px;border-radius:99px;background:var(--border-strong-01);border:0;cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.switch[aria-checked=true]{background:var(--primary)}.switch[aria-checked=true]::after{left:18px}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted-foreground);font-weight:600;font-size:12px;padding:8px 12px;border-bottom:1px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border)}tr:hover td{background:var(--accent)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--secondary);display:grid;place-items:center;font-weight:600;font-size:12px}
+.sidebar{width:232px;border-right:1px solid var(--border);padding:16px 12px;display:flex;flex-direction:column;gap:4px;background:var(--layer-01)}
+.sidebar a{display:flex;gap:8px;align-items:center;height:32px;padding:0 10px;border-radius:var(--radius-lg);color:var(--muted-foreground);text-decoration:none;font-weight:500}
+.sidebar a:hover{background:var(--accent);color:var(--foreground)}.sidebar a.on{background:var(--secondary);color:var(--foreground);font-weight:600}
+.tabs{display:inline-flex;gap:2px;padding:3px;background:var(--muted);border-radius:var(--radius-lg)}
+.tabs button{border:0;background:transparent;color:var(--muted-foreground);height:28px;padding:0 12px;border-radius:6px;font:600 13px var(--font-sans);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--background);color:var(--foreground);box-shadow:0 1px 2px #0002}
+
+/* ===== Bổ sung cho khớp thuộc tính thật của F2 (đọc 08/12/2026) ===== */
+.btn.link{background:transparent;color:var(--link-primary);height:auto;padding:0;text-decoration:underline;text-underline-offset:4px}
+.btn.link:hover{background:transparent;color:var(--link-primary-hover)}
+.btn.sm{height:28px;padding:0 8px;font-size:13px}
+.btn.xs{height:24px;padding:0 6px;font-size:12px;gap:2px}
+.btn:disabled{opacity:.5;pointer-events:none}
+.btn[aria-busy=true]{opacity:.7;cursor:progress}
+.badge.ghost{background:transparent;color:var(--foreground)}
+.badge.link{background:transparent;color:var(--link-primary);text-decoration:underline}
+.card.sm{padding:12px;gap:12px}
+.tabs.line{background:transparent;border-radius:0;border-bottom:1px solid var(--border);padding:0}
+.tabs.line button{border-radius:0;box-shadow:none;border-bottom:2px solid transparent}
+.tabs.line button[aria-selected=true]{background:transparent;border-bottom-color:var(--primary);color:var(--foreground)}
+.tabs.vertical{flex-direction:column}
+.input:disabled{opacity:.5;cursor:not-allowed}
+.switch:disabled{opacity:.5;cursor:not-allowed}
+/* Ngoài đặc tả F2: Badge của F2 chỉ có Default, Secondary, Outline, Destructive, Ghost, Link.
+   .badge.success và .badge.warning dưới đây do demo tự thêm (dùng token Support/*), cần xác nhận với design trước khi dùng thật. */
+
+/* ===== Bổ sung cho dev (0.1.0): trạng thái đầy đủ, icon button, tiện ích ===== */
+/* Button: hover và active theo token của F2 (trước đây Destructive không có hover) */
+.btn:active{background:var(--button-primary-active)}
+.btn.secondary:active{background:var(--button-secondary-active)}
+.btn.destructive:hover{background:var(--button-danger-hover)}
+.btn.destructive:active{background:var(--button-danger-active)}
+.btn.outline:active,.btn.ghost:active{background:var(--layer-accent-active-01)}
+.btn.link:active{background:transparent;color:var(--link-primary-hover)}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+/* Icon button (Figma: Icon = True) */
+.btn.icon{width:var(--control-h);padding:0}
+.btn.icon.lg{width:var(--control-h-lg)}.btn.icon.sm{width:28px}.btn.icon.xs{width:24px}
+.btn svg{width:16px;height:16px;flex:none}
+/* Loading (Figma: State = Loading): vòng xoay, không dịch chuyển bố cục */
+.btn[aria-busy=true]{cursor:progress;pointer-events:none}
+.btn[aria-busy=true]::before{content:"";width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:f2-spin .7s linear infinite}
+@keyframes f2-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.btn[aria-busy=true]::before{animation-duration:2s}}
+/* Input: hover theo Field/hover-01, textarea và select dùng chung .input */
+.input:hover:not(:disabled):not(:focus){background:var(--field-hover-01)}
+textarea.input{height:auto;min-height:72px;line-height:20px;resize:vertical}
+select.input{appearance:auto}
+/* Focus nhìn thấy được cho mọi thành phần tương tác */
+.switch:focus-visible,.tabs button:focus-visible,.sidebar a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+/* Tabs: ẩn tabpanel khi có thuộc tính hidden */
+[role=tabpanel][hidden]{display:none}
+/* Table: khung cuộn ngang trên màn hẹp, hàng được chọn, cột số */
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:var(--radius-2xl)}
+.table-wrap table{min-width:480px}
+tr[aria-selected=true] td{background:var(--background-selected)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+caption.sr-only{position:absolute}
+/* Tiện ích */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ===== Đợt 2 (0.2.0): checkbox, radio, select, dialog, tooltip, progress =====
+   Đo từ file Figma F2 ngày 08/12/2026 (trang Checkbox, Radio Group, Select, Dialog, Tooltip, Process). */
+.choice{display:inline-flex;align-items:flex-start;gap:8px;cursor:pointer;font-weight:500}
+.choice .desc{display:block;font-weight:400;color:var(--text-secondary);line-height:22px}
+/* Checkbox: 18×18, bo 4, viền Border/subtle-01; Checked: nền Button/primary, dấu Text/on-color */
+input.check,input.radio{appearance:none;margin:1px 0 0;flex:none;display:inline-grid;place-content:center;border:1px solid var(--border-subtle-01);background:var(--field-01);cursor:pointer}
+input.check{width:18px;height:18px;border-radius:4px}
+/* Radio: 16×16 tròn; Checked: nền Button/primary, lõi trắng 11px (thành vòng xanh dày) */
+input.radio{width:16px;height:16px;border-radius:50%;margin-top:2px}
+input.check:checked,input.check:indeterminate,input.radio:checked{background:var(--button-primary);border-color:var(--button-primary)}
+input.check:checked::after{content:"";width:12px;height:9px;background:var(--text-on-color);clip-path:polygon(0 52%,13% 39%,36% 62%,87% 0,100% 13%,36% 88%)}
+input.check:indeterminate::after{content:"";width:9px;height:2px;border-radius:1px;background:var(--text-on-color)}
+input.radio:checked::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--text-on-color)}
+input.check:hover:not(:disabled):not(:checked),input.radio:hover:not(:disabled):not(:checked){border-color:var(--border-strong-01)}
+input.check:focus-visible,input.radio:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+input.check:disabled,input.radio:disabled{opacity:.5;cursor:not-allowed}
+.choice:has(input:disabled){cursor:not-allowed;opacity:.7}
+input.check[aria-invalid=true],input.radio[aria-invalid=true]{border-color:var(--support-error)}
+fieldset.group{border:0;padding:0;margin:0;display:grid;gap:12px}fieldset.group legend{font-weight:600;padding:0;margin-bottom:4px}
+/* Select: cao 32, bo 8, padding ngang 10, nền Field/01, viền Border/subtle-01, chữ gợi ý Text/secondary, mũi tên 14 */
+select.input{appearance:none;border-radius:var(--radius-lg);padding:0 32px 0 10px;background-color:var(--field-01);cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--text-secondary) 50%),linear-gradient(135deg,var(--text-secondary) 50%,transparent 50%);background-position:calc(100% - 17px) calc(50% - 1px),calc(100% - 12px) calc(50% - 1px);background-size:5px 5px;background-repeat:no-repeat}
+select.input:has(option[value=""]:checked){color:var(--text-secondary)}
+select.input:disabled{opacity:.5;cursor:not-allowed}
+/* Dialog: rộng 466, bo 16, nền Layer/02, viền Border/subtle-01, bóng 2 lớp; header/body padding 16, gap 12;
+   footer là dải nền Layer/accent-01 padding 16, nút cách 8; nút đóng 36×36 góc phải trên */
+dialog.dialog{border:1px solid var(--border-subtle-01);border-radius:var(--radius-2xl);background:var(--layer-02);color:var(--text-primary);padding:0;width:min(466px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 4px 6px -4px rgb(0 0 0/.1),0 10px 15px -3px rgb(0 0 0/.1)}
+dialog.dialog::backdrop{background:color-mix(in srgb,var(--base-black) 50%,transparent)}
+dialog.dialog[open]{display:flex;flex-direction:column}
+dialog.dialog .hd{padding:16px 52px 0 16px;display:grid;gap:12px}
+dialog.dialog h2{font:600 16px/19px var(--font-sans)}
+dialog.dialog .desc{color:var(--text-secondary);line-height:22px}
+dialog.dialog .bd{padding:16px;display:grid;gap:12px}
+dialog.dialog .ft{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:16px;background:var(--layer-accent-01);border-top:1px solid var(--border-subtle-01)}
+dialog.dialog .x{position:absolute;top:8px;right:8px}
+dialog.dialog{position:fixed}
+/* Tooltip: bong bóng nền Background/default, chữ Text/primary 12/1.4, padding 4×8, bo 6, mũi tên 12×5, cách 4.
+   Khác Figma: thêm viền Border/subtle-01 để bong bóng không chìm vào nền cùng màu. */
+[data-tip]{position:relative}
+[data-tip]::after,[data-tip]::before{position:absolute;left:50%;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s;z-index:50}
+[data-tip]::after{content:attr(data-tip);bottom:calc(100% + 9px);transform:translateX(-50%);white-space:nowrap;background:var(--background-default);color:var(--text-primary);border:1px solid var(--border-subtle-01);font:400 12px/1.4 var(--font-sans);padding:4px 8px;border-radius:var(--radius-md);box-shadow:0 1px 2px rgb(0 0 0/.06)}
+[data-tip]::before{content:"";bottom:calc(100% + 4px);width:10px;height:10px;background:var(--background-default);border:solid var(--border-subtle-01);border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg);z-index:51}
+[data-tip]:hover::after,[data-tip]:focus-visible::after,[data-tip]:hover::before,[data-tip]:focus-visible::before{opacity:1;visibility:visible}
+[data-tip][data-tip-off]::after,[data-tip][data-tip-off]::before{display:none}
+@media (prefers-reduced-motion:reduce){[data-tip]::after,[data-tip]::before{transition:none}}
+/* Progress (Figma: Process): cao 4, bo tròn đầy, rãnh Button/secondary, phần đã xong Button/primary */
+.progress{height:4px;border-radius:var(--radius-full);background:var(--button-secondary);overflow:hidden}
+.progress>i{display:block;height:100%;width:var(--value,0%);background:var(--button-primary);border-radius:inherit;transition:width .2s}
+.progress.destructive>i{background:var(--support-error)}
+@media (prefers-reduced-motion:reduce){.progress>i{transition:none}}
+
+/* ===== Biểu đồ (dùng với f2-charts.js) =====
+   Phân loại --viz-1..5: lấy từ thang Radix trong F2, đã chạy bộ kiểm bảng màu (dải sáng, độ bão hoà, tách màu khi mù màu ΔE ≥ 8, tương phản ≥ 3:1)
+   ở cả nền sáng #fcfcfc và nền tối #111111. --viz-1 đi theo màu thương hiệu (blue).
+   Độ lớn (một màu, nhạt → đậm): --chart-01..05 có sẵn trong bảng biến Figma. */
+:root,.light{--viz-1:var(--blue-11);--viz-2:var(--orange-10);--viz-3:var(--teal-10);--viz-4:var(--violet-9);--viz-5:var(--pink-11)}
+.dark{--viz-1:var(--blue-10);--viz-2:var(--orange-9);--viz-3:var(--teal-10);--viz-4:var(--violet-10);--viz-5:var(--pink-10)}
+.f2c{margin:0;display:grid;gap:8px;min-width:0}
+.f2c-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;line-height:16px;color:var(--text-secondary)}
+.f2c-legend span{display:inline-flex;align-items:center;gap:6px}.f2c-legend i,.f2c-tip i{width:8px;height:8px;border-radius:2px;flex:none}
+.f2c-plot{position:relative;min-width:0}
+.f2c-plot svg{display:block;overflow:visible;font:12px var(--font-sans)}
+.f2c-grid line{stroke:var(--border-subtle-01);stroke-width:1}.f2c-grid line.base{stroke:var(--border-strong-01)}
+.f2c-grid text,.f2c-x{fill:var(--text-secondary);font-size:12px}
+.f2c-dl{fill:var(--text-primary);font-size:12px;font-weight:500}
+.f2c-bar{transition:opacity .12s}.f2c-plot:hover .f2c-bar:not(.on){opacity:.55}
+.f2c-cross{stroke:var(--border-strong-01);stroke-width:1}
+.f2c-dot{stroke:var(--background);stroke-width:2}
+.f2c-cell{stroke:transparent}.f2c-cell.on{stroke:var(--text-primary);stroke-width:1.5}
+.f2c-tip{position:absolute;z-index:5;pointer-events:none;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border-subtle-01);border-radius:var(--radius-lg);padding:6px 10px;font-size:12px;line-height:18px;display:grid;gap:2px;white-space:nowrap;box-shadow:0 2px 6px rgb(0 0 0/.08)}
+.f2c-tip[hidden]{display:none}
+.f2c-tip span{display:flex;align-items:center;gap:6px;color:var(--text-secondary)}.f2c-tip span b{color:var(--text-primary)}
+.f2c-scale{display:flex;align-items:center;gap:2px;font-size:12px;color:var(--text-secondary)}.f2c-scale i{width:24px;height:10px;border-radius:2px}.f2c-scale span{margin:0 6px}
+.f2c-table summary{cursor:pointer;font-size:12px;color:var(--text-secondary);width:max-content}
+.f2c-table summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
+.f2c-table .table-wrap{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.f2c-bar{transition:none}}
+
+/* ===== Khối mẫu (dùng cùng trang "Khối mẫu" trong docs). Co giãn theo khung chứa nhờ container query. ===== */
+.blk-stack{display:grid;gap:16px;container-type:inline-size;min-width:0}
+.blk-center{display:grid;place-items:center;padding:24px 0}
+.blk-auth{width:min(380px,100%);gap:16px}.blk-auth h2,.blk-settings h2,.blk-empty h2,.blk-stack .card h2{font:600 18px/24px var(--font-sans)}
+.blk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.blk-stats .card{gap:6px}.blk-n{font:600 24px/32px var(--font-sans);font-variant-numeric:tabular-nums}
+.blk-toolbar{display:flex;flex-wrap:wrap;gap:8px}.blk-toolbar .input{flex:1 1 200px;width:auto}.blk-toolbar select.input{flex:0 1 180px}
+.blk-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.blk-settings{max-width:560px}
+.blk-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--border-subtle-01)}
+.blk-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.blk-empty{display:grid;justify-items:center;text-align:center;gap:8px;padding:40px 16px;border:1px dashed var(--border-strong-01);border-radius:var(--radius-2xl)}
+.blk-empty .desc{max-width:40ch}.blk-empty .blk-actions{justify-content:center;margin-top:8px}
+.blk-ico{width:48px;height:48px;border-radius:var(--radius-xl);display:grid;place-items:center;background:var(--layer-accent-01);color:var(--text-secondary);font-size:22px}
+@container (max-width:480px){.blk-toolbar .btn,.blk-toolbar select.input{flex:1 1 100%}.blk-pager{justify-content:center}}
+</style>
+<style>
+html,body{height:100%}body{overflow:hidden}
+.shell{display:grid;grid-template-columns:320px 1fr;height:100vh}
+.panel{border-right:1px solid var(--border);background:var(--layer-01);overflow:auto;padding:16px;display:grid;gap:18px;align-content:start}
+.panel h1{font:700 16px/20px var(--font-sans)}.panel .sub{color:var(--muted-foreground);font-size:12px}
+.grp>label{display:block;font:600 12px/16px var(--font-sans);color:var(--muted-foreground);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:28px;padding:0 10px;border-radius:var(--radius-md);border:1px solid var(--border-strong-01);background:transparent;color:var(--foreground);font:500 13px var(--font-sans);cursor:pointer}
+.chip:hover{background:var(--accent)}.chip[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground);border-color:transparent}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;outline-offset:2px}
+.sw button[aria-pressed=true]{border-color:var(--foreground)}
+.strip{display:flex;border-radius:6px;overflow:hidden;border:1px solid var(--border)}.strip i{flex:1;height:18px}
+.stage{display:grid;grid-template-rows:auto 1fr;min-width:0;background:var(--background)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border)}
+.canvas{overflow:auto;padding:20px;background:var(--layer-02)}
+.frame{margin:0 auto;border:1px solid var(--border);border-radius:var(--radius-2xl);background:var(--background);overflow:hidden;transition:width .2s;container-type:inline-size;min-height:560px}
+/* ứng dụng mẫu */
+.app{display:flex;min-height:560px}.app.top-nav{flex-direction:column}
+.side{width:210px;flex:none;border-right:1px solid var(--border);padding:14px 10px;display:flex;flex-direction:column;gap:4px;background:var(--sidebar)}
+.side b{padding:4px 10px 10px}.nav a{display:flex;align-items:center;height:var(--control-h);padding:0 10px;border-radius:var(--radius-lg);color:var(--muted-foreground);text-decoration:none;font-weight:500}
+.nav a.on{background:var(--sidebar-accent);color:var(--sidebar-accent-foreground);font-weight:600}.nav a:hover{background:var(--accent)}
+.topbar{display:flex;align-items:center;gap:16px;padding:8px 16px;border-bottom:1px solid var(--border);background:var(--sidebar)}
+.topbar .nav{display:flex;gap:2px}
+.content{flex:1;padding:20px;display:grid;gap:16px;align-content:start;min-width:0}
+.app.centered .content{max-width:760px;margin:0 auto;width:100%}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.hd h2{font:700 22px/28px var(--font-sans)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat .n{font:700 26px/32px var(--font-sans)}.muted{color:var(--muted-foreground)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.list{display:grid;border:1px solid var(--border);border-radius:var(--radius-2xl);overflow:hidden}
+.list .it{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--border)}.list .it:last-child{border:0}.list .it:hover{background:var(--accent)}.list .grow{flex:1;min-width:0}
+.kan{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:start}
+.kan .col{background:var(--muted);border-radius:var(--radius-2xl);padding:10px;display:grid;gap:8px}.kan .col h4{margin:0;font:600 13px var(--font-sans);display:flex;justify-content:space-between}
+.kan .card{padding:10px;gap:6px;border-radius:var(--radius-lg)}
+.stk{display:grid;gap:10px}.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.kv>div{display:grid;gap:2px}.num{text-align:right;font-variant-numeric:tabular-nums}
+.mt .bar{height:8px;border-radius:99px;background:var(--muted);overflow:hidden;margin-top:8px}.mt .bar i{display:block;height:100%;border-radius:99px}
+.chat{display:grid;gap:8px;max-height:300px;overflow:auto}.bub{max-width:80%;padding:8px 12px;border-radius:var(--radius-2xl);line-height:20px}.bub.me{justify-self:end;background:var(--primary);color:var(--primary-foreground)}.bub.bot{justify-self:start;background:var(--secondary);color:var(--secondary-foreground)}
+.frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tgl{display:flex;align-items:center;gap:10px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:110px}.bars div{flex:1;border-radius:4px 4px 0 0;min-height:4px}
+.tbl{border:1px solid var(--border);border-radius:var(--radius-2xl);overflow:hidden}
+@container (max-width:680px){.side{display:none}.app{flex-direction:column}.content{padding:14px}}
+/* tab chính */
+.view{display:none}.view.on{display:block}
+.gal{padding:24px;display:grid;gap:22px;max-width:1000px;margin:0 auto}.gal section{display:grid;gap:10px}.gal h3{font:700 15px var(--font-sans)}.gal .r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.tk div{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;font-size:12px}.tk i{display:block;height:36px}.tk span{display:block;padding:6px 8px}
+dialog{border:1px solid var(--border);border-radius:var(--radius-2xl);background:var(--card);color:var(--foreground);width:min(640px,92vw);padding:16px}
+dialog::backdrop{background:var(--misc-overlay)}dialog textarea{width:100%;height:280px;font:12px/16px var(--font-mono);background:var(--input);color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px}
+@media(max-width:900px){.shell{grid-template-columns:1fr;grid-template-rows:auto 1fr}.panel{max-height:42vh;border-right:0;border-bottom:1px solid var(--border)}}
+</style></head><body>
+<div class="shell">
+<aside class="panel" id="panel">
+ <div><h1>F2 Design System</h1><p class="sub">Showcase · chỉnh theme và xem ngay trên giao diện. Dữ liệu là nội dung mẫu.</p></div>
+ <div class="grp"><label>Mẫu theo dự án</label><div class="chips" id="presets"></div></div>
+ <div class="grp"><label>Màu thương hiệu</label><div class="sw" id="brand"></div><div class="strip" id="stripB" style="margin-top:8px"></div></div>
+ <div class="grp"><label>Màu trung tính</label><div class="chips" id="neutral"></div><div class="strip" id="stripN" style="margin-top:8px"></div></div>
+ <div class="grp"><label>Chế độ màu</label><div class="chips" id="mode"></div></div>
+ <div class="grp"><label>Bo góc</label><div class="chips" id="radius"></div></div>
+ <div class="grp"><label>Mật độ</label><div class="chips" id="density"></div></div>
+ <div class="grp"><label>Phông chữ</label><div class="chips" id="font"></div></div>
+ <div class="grp"><label>Bố cục</label><div class="chips" id="layout"></div></div>
+ <div class="grp"><label>Kiểu hiển thị dữ liệu</label><div class="chips" id="dview"></div></div>
+ <div class="grp"><label>Thiết bị xem thử</label><div class="chips" id="device"></div></div>
+ <div class="grp"><button class="btn block" id="exp">Xuất CSS của theme này</button></div>
+</aside>
+<main class="stage">
+ <div class="top"><div class="tabs" id="tabs"><button aria-selected="true" data-v="app">Giao diện</button><button data-v="gal">Thành phần</button><button data-v="tok">Token</button></div><span class="muted" id="status" style="font-size:12px"></span></div>
+ <div class="canvas">
+  <div class="view on" id="v-app"><div class="frame" id="frame"><div id="appRoot"></div></div></div>
+  <div class="view" id="v-gal"><div class="gal" id="gal"></div></div>
+  <div class="view" id="v-tok"><div class="gal" id="tokv"></div></div>
+ </div>
+</main></div>
+<dialog id="dlg"><div class="stack" style="display:grid;gap:10px"><b>CSS ghi đè của theme hiện tại</b><span class="muted" style="font-size:12px">Dán sau tokens.css để dùng theme này. Giá trị lấy từ token F2, không có mã màu gõ tay.</span><textarea id="out" readonly></textarea><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn outline" id="cp">Sao chép</button><button class="btn" id="cl">Đóng</button></div></div></dialog>
+<script>window.F2_BRANDS=["amber","blue","bronze","brown","crimson","cyan","gold","grass","green","indigo","iris","jade","lime","mint","orange","pink","plum","purple","red","ruby","sky","teal","tomato","violet","yellow"];window.F2_NEUTRALS=["gray","slate","mauve","sage","sand","olive"];</script>
+<script>
+const $=s=>document.querySelector(s),root=document.documentElement;
+const BR=window.F2_BRANDS,NE=window.F2_NEUTRALS;
+const VI={amber:'Hổ phách',blue:'Xanh dương',bronze:'Đồng',brown:'Nâu',crimson:'Đỏ thẫm',cyan:'Lơ',gold:'Vàng kim',grass:'Cỏ',green:'Xanh lá',indigo:'Chàm',iris:'Iris',jade:'Ngọc',lime:'Chanh',mint:'Bạc hà',orange:'Cam',pink:'Hồng',plum:'Mận',purple:'Tím',red:'Đỏ',ruby:'Ruby',sky:'Trời',teal:'Xanh ngọc',tomato:'Cà chua',violet:'Tím than',yellow:'Vàng'};
+const RADII={'Vuông':['2px','2px','4px'],'Chuẩn F2':['8px','6px','16px'],'Tròn':['14px','12px','24px']};
+const DENS={'Gọn':['28px','32px'],'Chuẩn F2':['32px','36px'],'Thoáng':['38px','42px']};
+const FONTS={'Inter':'"Inter",ui-sans-serif,system-ui,sans-serif','Be Vietnam Pro':'"Be Vietnam Pro","Inter",sans-serif','Serif':'"Times New Roman",serif','Mono':'"Space Mono",ui-monospace,monospace'};
+const LAYOUTS={'Thanh bên':'side','Thanh trên':'top','Một cột':'centered'};
+const DVIEWS={'Bảng':'table','Thẻ':'cards','Danh sách':'list','Kanban':'kanban'};
+const DEVICES={'Máy tính':'100%','Máy tính bảng':'768px','Điện thoại':'390px'};
+const S2B={'a':'','b':' secondary','c':' destructive','d':' outline'};
+const DATA={
+ utm:{name:'UTM · Quản lý bay',ent:'Chuyến bay',nav:['Tổng quan','Chuyến bay','Vùng bay','Cảnh báo','Cấu hình'],
+  stats:[['Chuyến bay hôm nay','128'],['Đang bay','14'],['Chờ cấp phép','9'],['Cảnh báo','3']],
+  cols:['Mã','Thiết bị','Đơn vị','Trạng thái'],st:['Đang bay','Chờ cấp phép','Bị từ chối','Hoàn tất'],
+  rows:[['FL-2041','DJI-M300 #07','Đội nông nghiệp A',0],['FL-2042','EVO-II #02','Trắc địa Bắc',1],['FL-2043','DJI-M30 #11','Điện lực Nam',2],['FL-2044','Mavic-3 #05','Truyền thông X',3],['FL-2045','DJI-M300 #09','Đội nông nghiệp B',0],['FL-2046','EVO-II #04','Trắc địa Tây',1]]},
+ micol:{name:'Micol · Xét nghiệm',ent:'Mẫu xét nghiệm',nav:['Tổng quan','Mẫu','Kết quả','Thiết bị','Báo cáo'],
+  stats:[['Mẫu hôm nay','342'],['Đang chạy máy','58'],['Chờ duyệt KQ','21'],['Cần xét nghiệm lại','4']],
+  cols:['Mã mẫu','Bệnh nhân','Xét nghiệm','Trạng thái'],st:['Đang xử lý','Chờ duyệt','Cần chạy lại','Đã trả KQ'],
+  rows:[['M-90412','Nguyễn V. A','Công thức máu',0],['M-90413','Trần T. B','Sinh hóa',1],['M-90414','Lê V. C','Đông máu',2],['M-90415','Phạm T. D','Nước tiểu',3],['M-90416','Hoàng V. E','Công thức máu',0],['M-90417','Vũ T. F','Miễn dịch',1]]},
+ hrm:{name:'MightyHRM · Nhân sự',ent:'Nhân sự',nav:['Tổng quan','Nhân viên','Chấm công','Nghỉ phép','Lương'],
+  stats:[['Nhân viên','248'],['Đi làm hôm nay','231'],['Đơn nghỉ chờ duyệt','12'],['Hợp đồng sắp hết hạn','5']],
+  cols:['Họ tên','Phòng ban','Chức vụ','Trạng thái'],st:['Đang làm việc','Thử việc','Nghỉ không lương','Đã nghỉ'],
+  rows:[['Nguyễn Minh An','Kỹ thuật','Trưởng nhóm',0],['Trần Hải Bình','Kinh doanh','Chuyên viên',1],['Lê Thu Cúc','Kế toán','Kế toán viên',2],['Phạm Đức Dũng','Vận hành','Nhân viên',3],['Hoàng Mai Em','Nhân sự','Chuyên viên',0],['Vũ Quốc Phong','Kỹ thuật','Lập trình viên',1]]},
+ bot:{name:'Bot · Tuyển sinh',ent:'Hội thoại',nav:['Tổng quan','Hội thoại','Kịch bản','Tri thức','Cài đặt'],
+  stats:[['Hội thoại hôm nay','1.204'],['Bot tự trả lời','82%'],['Chuyển nhân viên','37'],['Thí sinh để lại SĐT','96']],
+  cols:['Thí sinh','Chủ đề','Kênh','Trạng thái'],st:['Bot đang trả lời','Chờ nhân viên','Chưa giải quyết','Đã xong'],
+  rows:[['Minh Anh','Học phí ngành CNTT','Zalo',0],['Bảo Châm','Điều kiện xét tuyển','Messenger',1],['Quốc Đạt','Học bổng','Website',2],['Thu Hà','Ký túc xá','Zalo',3],['Gia Hân','Lịch nhập học','Messenger',0],['Tuấn Kiệt','Điểm chuẩn','Website',1]]},
+ edu:{name:'Maple · Trường học',ent:'Lớp học',nav:['Tổng quan','Thời khóa biểu','Lớp học','Giáo viên','Phòng học'],
+  stats:[['Lớp đang học','36'],['Giáo viên','52'],['Tiết trống hôm nay','14'],['Xung đột lịch','2']],
+  cols:['Lớp','Giáo viên','Phòng','Trạng thái'],st:['Đang học','Chờ xếp lịch','Xung đột lịch','Đã kết thúc'],
+  rows:[['10A1','Cô Lan','P.201',0],['10A2','Thầy Nam','P.202',1],['11B1','Cô Hạnh','P.305',2],['11B2','Thầy Tuấn','P.306',3],['12C1','Cô Mai','P.401',0],['12C2','Thầy Khoa','P.402',1]]}
+};
+const PRESETS={
+ 'UTM':{scr:3,d:'utm',brand:'blue',neutral:'gray',radius:'Chuẩn F2',density:'Gọn',font:'Inter',layout:'Thanh bên',dview:'Bảng'},
+ 'Micol':{scr:2,d:'micol',brand:'teal',neutral:'slate',radius:'Vuông',density:'Gọn',font:'Inter',layout:'Thanh bên',dview:'Bảng'},
+ 'HRM':{scr:2,d:'hrm',brand:'indigo',neutral:'mauve',radius:'Chuẩn F2',density:'Chuẩn F2',font:'Inter',layout:'Thanh trên',dview:'Thẻ'},
+ 'ChatBot':{scr:1,d:'bot',brand:'violet',neutral:'gray',radius:'Tròn',density:'Thoáng',font:'Be Vietnam Pro',layout:'Một cột',dview:'Danh sách'},
+ 'Trường học':{scr:1,d:'edu',brand:'orange',neutral:'sand',radius:'Tròn',density:'Thoáng',font:'Be Vietnam Pro',layout:'Thanh bên',dview:'Kanban'},
+ 'E-Menu':{scr:2,d:'emenu',brand:'red',neutral:'sand',radius:'Chuẩn F2',density:'Chuẩn F2',font:'Inter',layout:'Thanh trên',dview:'Kanban'},
+ 'FinPay':{scr:2,d:'fin',brand:'jade',neutral:'sage',radius:'Chuẩn F2',density:'Chuẩn F2',font:'Inter',layout:'Một cột',dview:'Danh sách'}
+};
+const st={d:'utm',brand:'blue',neutral:'gray',mode:'Sáng',radius:'Chuẩn F2',density:'Gọn',font:'Inter',layout:'Thanh bên',dview:'Bảng',device:'Máy tính',tab:'app',scr:0};
+function chips(id,opts,key,labels){const el=$('#'+id);el.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.className='chip';b.textContent=labels?labels[o]||o:o;b.setAttribute('aria-pressed',st[key]===o);b.onclick=()=>{st[key]=o;apply()};el.appendChild(b)})}
+function steps(f){return Array.from({length:12},(_,i)=>`<i style="background:var(--${f}-${i+1})" title="${f}-${i+1}"></i>`).join('')}
+function themeVars(){const v={};for(let i=1;i<=12;i++){if(st.brand!=='blue')v['--blue-'+i]=`var(--${st.brand}-${i})`;if(st.neutral!=='gray')v['--gray-'+i]=`var(--${st.neutral}-${i})`}
+ const r=RADII[st.radius];v['--radius-lg']=r[0];v['--radius-md']=r[1];v['--radius-2xl']=r[2];
+ const d=DENS[st.density];v['--control-h']=d[0];v['--control-h-lg']=d[1];v['--font-sans']=FONTS[st.font];return v}
+/* ===== Màn hình theo dự án: mỗi mục điều hướng là một kiểu màn hình khác nhau ===== */
+DATA.emenu={name:'E-Menu · Nhà hàng',ent:'Đơn hàng',nav:[],
+  stats:[['Đơn hôm nay','187'],['Đang chế biến','12'],['Chờ thanh toán','7'],['Doanh thu (triệu)','46,8']],
+  cols:['Mã đơn','Bàn','Món chính','Trạng thái'],st:['Mới','Đang chế biến','Chờ thanh toán','Đã xong'],
+  rows:[['#1048','Bàn 03','Phở bò tái',0],['#1047','Bàn 07','Cơm tấm sườn',1],['#1046','Mang về','Bún chả ×2',1],['#1045','Bàn 02','Gỏi cuốn, trà đá',2],['#1044','Bàn 11','Lẩu thái',2],['#1043','Bàn 05','Bánh mì',3]]};
+DATA.fin={name:'FinPay · Ví điện tử',ent:'Giao dịch',nav:[],
+  stats:[['Số dư khả dụng','12,4 tr'],['Giao dịch tháng','86'],['Đang xử lý','3'],['Bị từ chối','1']],
+  cols:['Mã GD','Nội dung','Số tiền','Trạng thái'],st:['Thành công','Đang xử lý','Bị từ chối','Hoàn tiền'],
+  rows:[['GD-7712','Chuyển tiền cho Bình','−500.000đ',0],['GD-7711','Nạp từ ngân hàng','+2.000.000đ',0],['GD-7710','Thanh toán điện tháng 11','−842.000đ',1],['GD-7709','Rút về ngân hàng','−3.000.000đ',2],['GD-7708','Hoàn tiền đơn #A19','+150.000đ',3],['GD-7707','Nạp điện thoại','−100.000đ',0]]};
+const SCR={
+ utm:[['Tổng quan','overview'],['Chuyến bay','data'],['Vùng bay','meters',{t:'Vùng bay và mức sử dụng',items:[['Khu A · Nông nghiệp','Cao tối đa 120 m',72,0],['Khu B · Trắc địa','Cao tối đa 100 m',45,0],['Khu C · Gần sân bay','Hạn chế, cần cấp phép',94,2],['Khu D · Đô thị','Cấm bay ban đêm',30,0]]}],
+  ['Cảnh báo','alerts',{t:'Cảnh báo đang mở',act:'Xử lý',items:[[2,'Thiết bị mất tín hiệu','DJI-M300 #07 mất kết nối 12 giây tại Khu A.','5 phút trước'],[1,'Sắp vượt vùng bay','EVO-II #02 cách ranh giới Khu C 80 m.','12 phút trước'],[0,'Pin yếu','Mavic-3 #05 còn 18%, khuyến nghị hạ cánh.','20 phút trước']]}],
+  ['Cấu hình','form',{t:'Cấu hình cảnh báo',f:[['Ngưỡng pin yếu (%)','text','20','Cảnh báo khi pin thấp hơn mức này'],['Khoảng cách tới ranh giới (m)','text','100',''],['Vùng mặc định','select','Khu A · Nông nghiệp,Khu B · Trắc địa,Khu C · Gần sân bay',''],['Ghi chú vận hành','area','','Hiển thị cho phi công trước khi cất cánh']],tg:[['Gửi thông báo qua email',1],['Tự động hạ cánh khi mất tín hiệu',0]]}]],
+ micol:[['Tổng quan','overview'],['Mẫu','data'],['Kết quả','detail',{t:'Mẫu M-90412 · Công thức máu',meta:[['Bệnh nhân','Nguyễn V. A'],['Ngày lấy mẫu','08/12/2026'],['Người duyệt','BS. Lê Thị H']],cols:['Chỉ số','Kết quả','Khoảng tham chiếu','Đánh giá'],rows:[['Hồng cầu (T/L)','4,62','4,0 – 5,5','Bình thường',0],['Bạch cầu (G/L)','13,8','4,0 – 10,0','Cao',2],['Hemoglobin (g/L)','141','130 – 170','Bình thường',0],['Tiểu cầu (G/L)','212','150 – 400','Bình thường',0]],note:'Bạch cầu cao: đề nghị xét nghiệm lại hoặc đối chiếu lâm sàng.'}],
+  ['Thiết bị','meters',{t:'Máy xét nghiệm',items:[['Sysmex XN-1000','Huyết học · đang chạy',64,0],['Cobas c311','Sinh hóa · đang chạy',88,0],['Sysmex CA-600','Đông máu · cần hiệu chuẩn',97,2],['Urisys 1100','Nước tiểu · rảnh',12,0]]}],
+  ['Báo cáo','grid',{cols:['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6'],rows:[['Huyết học',['0312','0298','0341','0326','0342']],['Sinh hóa',['0187','0201','0176','0190','0204']],['Đông máu',['1054','0961','1130','2180','0990']],['Miễn dịch',['0075','0082','0069','0091','0088']]],t:'Số mẫu theo nhóm xét nghiệm (tuần này)'}]],
+ hrm:[['Tổng quan','overview'],['Nhân viên','data'],['Chấm công','grid',{t:'Chấm công tuần này',cols:['T2','T3','T4','T5','T6'],rows:[['Nguyễn Minh An',['0Đủ','0Đủ','1Trễ','0Đủ','0Đủ']],['Trần Hải Bình',['0Đủ','2Nghỉ','0Đủ','0Đủ','1Trễ']],['Lê Thu Cúc',['3Phép','3Phép','0Đủ','0Đủ','0Đủ']],['Phạm Đức Dũng',['0Đủ','0Đủ','0Đủ','2Vắng','0Đủ']]]}],
+  ['Nghỉ phép','alerts',{t:'Đơn nghỉ chờ duyệt',act:'Duyệt',items:[[0,'Trần Hải Bình · 2 ngày','Nghỉ phép năm 15–16/12. Còn 6 ngày phép.','Hôm qua'],[0,'Lê Thu Cúc · 1 ngày','Nghỉ ốm 10/12, có giấy khám.','2 giờ trước'],[1,'Phạm Đức Dũng · 5 ngày','Nghỉ không lương, vượt quy định 3 ngày.','Hôm nay']]}],
+  ['Lương','detail',{t:'Phiếu lương tháng 11 · Nguyễn Minh An',meta:[['Phòng ban','Kỹ thuật'],['Ngày công','22 / 22'],['Kỳ lương','01–30/11/2026']],cols:['Khoản','Số tiền','Ghi chú',''],rows:[['Lương cơ bản','18.000.000đ','',0],['Phụ cấp','1.500.000đ','Ăn trưa',0],['Bảo hiểm','−1.890.000đ','10,5%',0],['Thuế TNCN','−640.000đ','Tạm tính',2]],note:'Thực lĩnh: 16.970.000đ'}]],
+ bot:[['Tổng quan','overview'],['Hội thoại','chat',{t:'Minh Anh · Zalo',sub:'Học phí ngành CNTT',msgs:[[0,'Cho mình hỏi học phí ngành CNTT năm nay ạ?'],[1,'Chào Minh Anh! Học phí ngành CNTT năm học 2026–2027 là 28.500.000đ/học kỳ. Bạn muốn xem thêm học bổng không?'],[0,'Có, học bổng cho thí sinh điểm 24+ thì sao?'],[1,'Thí sinh từ 24 điểm được giảm 50% học phí học kỳ đầu. Mình có thể để lại SĐT để nhân viên tư vấn gọi lại không?']]}],
+  ['Kịch bản','data'],['Tri thức','form',{t:'Thêm tri thức cho bot',f:[['Chủ đề','select','Học phí,Học bổng,Ký túc xá,Điểm chuẩn',''],['Câu hỏi mẫu','text','Học phí ngành CNTT bao nhiêu?',''],['Câu trả lời','area','','Viết ngắn gọn, có số liệu và nguồn']],tg:[['Cho phép bot tự trả lời',1],['Chuyển nhân viên khi độ tin cậy thấp',1]]}],
+  ['Cài đặt','form',{t:'Cài đặt kênh',f:[['Giờ làm việc','text','08:00 – 17:00','Ngoài giờ bot hẹn gọi lại'],['Lời chào','area','Chào bạn, mình là trợ lý tuyển sinh.','']],tg:[['Kênh Zalo',1],['Kênh Messenger',1],['Kênh Website',0]]}]],
+ edu:[['Tổng quan','overview'],['Thời khóa biểu','grid',{t:'Thời khóa biểu lớp 10A1',cols:['T2','T3','T4','T5','T6'],rows:[['Tiết 1',['0Toán','1Văn','0Anh','0Lý','2Hóa']],['Tiết 2',['0Toán','1Văn','0Anh','3Thể dục','2Hóa']],['Tiết 3',['3Sinh','0Sử','1Địa','0Toán','0Tin']],['Tiết 4',['3Sinh','0Sử','1Địa','0Toán','0Tin']]]}],
+  ['Lớp học','data'],['Giáo viên','meters',{t:'Khối lượng giảng dạy (tiết/tuần)',items:[['Cô Lan','Toán · 5 lớp',80,0],['Thầy Nam','Vật lý · 4 lớp',60,0],['Cô Hạnh','Văn · 6 lớp',98,2],['Thầy Tuấn','Tin học · 3 lớp',40,0]]}],
+  ['Phòng học','grid',{t:'Phòng trống hôm nay',cols:['Tiết 1','Tiết 2','Tiết 3','Tiết 4'],rows:[['P.201',['0Trống','2Có lớp','2Có lớp','0Trống']],['P.202',['2Có lớp','2Có lớp','0Trống','0Trống']],['P.305',['0Trống','0Trống','1Bảo trì','1Bảo trì']],['P.401',['2Có lớp','0Trống','0Trống','2Có lớp']]]}]],
+ emenu:[['Tổng quan','overview'],['Đơn hàng','data'],['Thực đơn','menu',{t:'Thực đơn hôm nay',items:[['Phở bò tái','55.000đ','Bán chạy',1],['Cơm tấm sườn','52.000đ','',1],['Bún chả','60.000đ','Bán chạy',1],['Gỏi cuốn','38.000đ','',1],['Lẩu thái (2 người)','289.000đ','Hết nguyên liệu',0],['Trà đá','5.000đ','',1]]}],
+  ['Bàn','grid',{t:'Sơ đồ bàn',cols:['Khu 1','Khu 2','Khu 3','Sân vườn'],rows:[['Hàng 1',['2Bàn 01','0Bàn 04','2Bàn 07','0Bàn 10']],['Hàng 2',['0Bàn 02','1Đặt trước','0Bàn 08','2Bàn 11']],['Hàng 3',['2Bàn 03','0Bàn 06','3Dọn dẹp','0Bàn 12']]]}],
+  ['Cài đặt','form',{t:'Cài đặt cửa hàng',f:[['Tên cửa hàng','text','Quán Phố Cổ',''],['Mã giảm giá mặc định (%)','text','10','Áp dụng cho đơn từ 200.000đ'],['Ghi chú in hoá đơn','area','Cảm ơn quý khách!','']],tg:[['Cho khách tự gọi món bằng QR',1],['In bếp tự động',1],['Nhận đơn mang về',0]]}]],
+ fin:[['Tổng quan','overview'],['Giao dịch','data'],['Ví','detail',{t:'Ví chính · ****4821',meta:[['Chủ ví','Nguyễn Minh An'],['Liên kết','Vietcombank ****7790'],['Cấp độ','Đã xác thực']],cols:['Khoản','Số tiền','Ngày',''],rows:[['Số dư khả dụng','12.408.000đ','08/12',0],['Đang giữ (chờ xử lý)','842.000đ','08/12',0],['Hạn mức còn lại hôm nay','7.000.000đ','',0],['Giao dịch bị từ chối','−3.000.000đ','07/12',2]],note:'Rút tiền vượt hạn mức ngày, vui lòng thử lại vào ngày mai.'}],
+  ['Hạn mức','meters',{t:'Hạn mức sử dụng',items:[['Chuyển tiền trong ngày','Tối đa 10.000.000đ',30,0],['Rút tiền trong ngày','Tối đa 5.000.000đ',100,2],['Thanh toán tháng này','Tối đa 50.000.000đ',58,0]]}],
+  ['Bảo mật','form',{t:'Bảo mật tài khoản',f:[['Số điện thoại xác thực','text','0912 *** 345',''],['Email khôi phục','text','an***@mail.com','']],tg:[['Xác thực hai lớp',1],['Thông báo mỗi giao dịch',1],['Đăng nhập bằng vân tay',0]]}]]
+};
+const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BD=['',' secondary',' destructive',' outline'];
+const screens=D=>SCR[st.d];
+function kindHTML(kind,cfg,D,ctx){
+ if(kind==='alerts')return `<div class="card"><h3>${cfg.t}</h3><div class="stk">${cfg.items.map(a=>`<div class="alert${a[0]===2?' destructive':''}"><div style="flex:1"><strong>${esc2(a[1])}</strong>${esc2(a[2])}<div class="muted" style="font-size:12px">${esc2(a[3])}</div></div><button class="btn ${a[0]===2?'':'outline'} sm">${cfg.act}</button></div>`).join('')}</div></div>`;
+ if(kind==='grid')return `<div class="card"><h3>${cfg.t}</h3><div class="tbl"><table><thead><tr><th></th>${cfg.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${cfg.rows.map(r=>`<tr><td><b>${esc2(r[0])}</b></td>${r[1].map(c=>/^[0-3]\D/.test(c)?`<td><span class="badge${BD[+c[0]]}">${esc2(c.slice(1))}</span></td>`:`<td class="num">${esc2(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+ if(kind==='detail')return `<div class="card"><h3>${cfg.t}</h3><div class="kv">${cfg.meta.map(m=>`<div><span class="muted">${m[0]}</span><b>${esc2(m[1])}</b></div>`).join('')}</div><div class="tbl"><table><thead><tr>${cfg.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${cfg.rows.map(r=>`<tr><td>${esc2(r[0])}</td><td><b>${esc2(r[1])}</b></td><td>${esc2(r[2])}</td><td>${r[4]===undefined?(r[3]?`<span class="badge destructive">${esc2(r[3])}</span>`:''):`<span class="badge${r[4]===2?' destructive':' secondary'}">${esc2(r[3]||(r[4]===2?'Cần chú ý':'Bình thường'))}</span>`}</td></tr>`).join('')}</tbody></table></div><div class="alert"><div>${esc2(cfg.note)}</div></div></div>`;
+ if(kind==='meters')return `<div class="card"><h3>${cfg.t}</h3><div class="stk">${cfg.items.map(m=>`<div class="mt"><div class="hd"><div><b>${esc2(m[0])}</b><div class="muted" style="font-size:12px">${esc2(m[1])}</div></div><span class="badge${m[3]===2?' destructive':' secondary'}">${m[2]}%</span></div><div class="bar" role="img" aria-label="${m[2]}%"><i style="width:${m[2]}%;background:var(${m[3]===2?'--support-error':'--primary'})"></i></div></div>`).join('')}</div></div>`;
+ if(kind==='chat')return `<div class="card"><div class="hd"><div><h3>${cfg.t}</h3><span class="muted">${cfg.sub}</span></div><span class="badge">Bot đang trả lời</span></div><div class="chat">${cfg.msgs.map(m=>`<div class="bub ${m[0]?'bot':'me'}">${esc2(m[1])}</div>`).join('')}</div><div style="display:flex;gap:8px"><input class="input" placeholder="Nhập tin nhắn…" aria-label="Tin nhắn"><button class="btn">Gửi</button></div></div>`;
+ if(kind==='form')return `<div class="card"><h3>${cfg.t}</h3><div class="frm">${cfg.f.map((f,i)=>`<div class="field"><label for="f${i}">${f[0]}</label>${f[1]==='select'?`<select class="input" id="f${i}">${f[2].split(',').map(o=>`<option>${o}</option>`).join('')}</select>`:f[1]==='area'?`<textarea class="input" id="f${i}" placeholder="…">${esc2(f[2])}</textarea>`:`<input class="input" id="f${i}" value="${esc2(f[2])}">`}${f[3]?`<span class="hint">${f[3]}</span>`:''}</div>`).join('')}</div><div class="stk">${cfg.tg.map((t,i)=>`<label class="tgl"><button class="switch" role="switch" aria-checked="${!!t[1]}" aria-label="${t[0]}" onclick="this.setAttribute('aria-checked',this.getAttribute('aria-checked')!=='true')"></button>${t[0]}</label>`).join('')}</div><div style="display:flex;gap:8px"><button class="btn">Lưu</button><button class="btn outline">Hủy</button></div></div>`;
+ if(kind==='menu')return `<div class="card"><h3>${cfg.t}</h3><div class="cards">${cfg.items.map(m=>`<div class="card"><div class="hd"><b>${esc2(m[0])}</b>${m[2]?`<span class="badge${m[3]?'':' destructive'}">${esc2(m[2])}</span>`:''}</div><div style="font:600 18px var(--font-sans)">${m[1]}</div><label class="tgl"><button class="switch" role="switch" aria-checked="${!!m[3]}" aria-label="Bán ${esc2(m[0])}" onclick="this.setAttribute('aria-checked',this.getAttribute('aria-checked')!=='true')"></button>Đang bán</label></div>`).join('')}</div></div>`;
+ return '';
+}
+function appHTML(){const D=DATA[st.d];const b=(i)=>`<span class="badge${[ '',' secondary',' destructive',' outline'][i]}">${D.st[i]}</span>`;
+ const SC=SCR[st.d];if(st.scr>=SC.length)st.scr=0;const cur=SC[st.scr];const nav=SC.map((x,i)=>`<a href="#" data-scr="${i}" class="${i===st.scr?'on':''}"${i===st.scr?' aria-current="page"':''}>${x[0]}</a>`).join('');
+ const counts=[0,1,2,3].map(i=>D.rows.filter(r=>r[3]===i).length);const mx=Math.max(...counts,1);
+ const chart=`<div class="card"><h3>Theo trạng thái</h3><div class="bars">${counts.map((c,i)=>`<div title="${D.st[i]}: ${c}" style="height:${Math.max(6,c/mx*100)}%;background:var(--chart-${i+1})"></div>`).join('')}</div><div class="muted" style="font-size:11px;display:flex;gap:10px">${D.st.map(s=>`<span style="flex:1;text-align:center;line-height:14px">${s}</span>`).join('')}</div></div>`;
+ let body='';
+ if(st.dview==='Bảng')body=`<div class="tbl"><table><thead><tr>${D.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${D.rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${b(r[3])}</td></tr>`).join('')}</tbody></table></div>`;
+ if(st.dview==='Thẻ')body=`<div class="cards">${D.rows.map(r=>`<div class="card"><div class="hd"><b>${r[0]}</b>${b(r[3])}</div><div>${r[1]}</div><div class="muted">${r[2]}</div><button class="btn outline sm">Chi tiết</button></div>`).join('')}</div>`;
+ if(st.dview==='Danh sách')body=`<div class="list">${D.rows.map(r=>`<div class="it"><span class="avatar">${r[0].slice(0,2).toUpperCase()}</span><div class="grow"><b>${r[0]}</b><div class="muted">${r[1]} · ${r[2]}</div></div>${b(r[3])}<button class="btn ghost sm">Xem</button></div>`).join('')}</div>`;
+ if(st.dview==='Kanban')body=`<div class="kan">${D.st.map((s,i)=>`<div class="col"><h4>${s}<span class="muted">${counts[i]}</span></h4>${D.rows.filter(r=>r[3]===i).map(r=>`<div class="card"><b>${r[0]}</b><div>${r[1]}</div><div class="muted">${r[2]}</div></div>`).join('')||'<span class="muted" style="font-size:12px">Trống</span>'}</div>`).join('')}</div>`;
+ const head=`<div class="hd"><div><h2>${cur[0]==='Tổng quan'?'Tổng quan':D.ent}</h2><span class="muted">${D.name} · dữ liệu mẫu</span></div><div style="display:flex;gap:8px"><button class="btn outline">Lọc</button><button class="btn">Thêm mới</button></div></div>`;
+ const stats=`<div class="stats">${D.stats.map(s=>`<div class="card stat"><span class="muted">${s[0]}</span><span class="n">${s[1]}</span></div>`).join('')}</div>`;
+ const recent=`<div class="card"><h3>Gần đây</h3><div class="list">${D.rows.slice(0,4).map(r=>`<div class="it"><div class="grow"><b>${r[0]}</b><div class="muted">${r[1]} · ${r[2]}</div></div>${b(r[3])}</div>`).join('')}</div></div>`;
+ const plain=`<div class="hd"><div><h2>${cur[0]}</h2><span class="muted">${D.name} · dữ liệu mẫu</span></div></div>`;
+ const inner=cur[1]==='overview'?head+stats+(st.layout==='Một cột'?'':chart)+recent:cur[1]==='data'?head+body:plain+kindHTML(cur[1],cur[2],D);
+ const stabs=st.layout==='Một cột'?`<div class="tabs" role="group" aria-label="Màn hình" style="overflow-x:auto;max-width:100%">${SC.map((x,i)=>`<button data-scr="${i}" aria-selected="${i===st.scr}">${x[0]}</button>`).join('')}</div>`:'';
+ const main=`<div class="content">${stabs}${inner}</div>`;
+ if(st.layout==='Thanh trên')return `<div class="app top-nav"><div class="topbar"><b>${D.name.split(' · ')[0]}</b><nav class="nav">${nav}</nav><span style="flex:1"></span><span class="avatar">DA</span></div>${main}</div>`;
+ if(st.layout==='Một cột')return `<div class="app centered top-nav"><div class="topbar"><b>${D.name.split(' · ')[0]}</b><span style="flex:1"></span><span class="avatar">DA</span></div>${main}</div>`;
+ return `<div class="app"><aside class="side"><b>${D.name.split(' · ')[0]}</b><nav class="nav" style="display:grid;gap:4px">${nav}</nav></aside>${main}</div>`}
+function galHTML(){return `
+<section><h3>Button</h3><div class="r"><button class="btn">Default</button><button class="btn secondary">Secondary</button><button class="btn destructive">Destructive</button><button class="btn outline">Outline</button><button class="btn ghost">Ghost</button><button class="btn link">Link</button></div>
+<div class="r"><button class="btn lg">Large</button><button class="btn">Default</button><button class="btn sm">Small</button><button class="btn xs">Extra small</button><button class="btn" disabled>Disabled</button><button class="btn" aria-busy="true">Loading</button></div></section>
+<section><h3>Badge</h3><div class="r"><span class="badge">Default</span><span class="badge secondary">Secondary</span><span class="badge outline">Outline</span><span class="badge destructive">Destructive</span><span class="badge ghost">Ghost</span><span class="badge link">Link</span></div></section>
+<section><h3>Input · Field</h3><div class="r" style="align-items:flex-start"><div class="field" style="width:220px"><label>Mặc định</label><input class="input" placeholder="Nhập giá trị"></div><div class="field" style="width:220px"><label>Có giá trị</label><input class="input" value="Duy Anh"></div><div class="field" style="width:220px"><label>Không hợp lệ</label><input class="input" aria-invalid="true" value="abc"><span class="err">Giá trị không hợp lệ.</span></div><div class="field" style="width:220px"><label>Vô hiệu</label><input class="input" disabled value="Khóa"></div></div></section>
+<section><h3>Switch · Tabs</h3><div class="r"><button class="switch" role="switch" aria-checked="false" onclick="this.setAttribute('aria-checked',this.getAttribute('aria-checked')!=='true')"></button><button class="switch" role="switch" aria-checked="true" onclick="this.setAttribute('aria-checked',this.getAttribute('aria-checked')!=='true')"></button><div class="tabs"><button aria-selected="true">Tổng quan</button><button>Phân tích</button><button>Báo cáo</button></div><div class="tabs line"><button aria-selected="true">Tổng quan</button><button>Phân tích</button></div></div></section>
+<section><h3>Alert</h3><div class="alert"><div><strong>Thông tin</strong>Bản cập nhật mới đã sẵn sàng.</div></div><div class="alert destructive"><div><strong>Đã xảy ra lỗi</strong>Không thể lưu thay đổi.</div></div></section>
+<section><h3>Card</h3><div class="r" style="align-items:stretch"><div class="card" style="width:260px"><h3>Thẻ mặc định</h3><p class="desc">Padding 16, bo góc theo theme.</p><button class="btn">Hành động</button></div><div class="card sm" style="width:260px"><h3>Thẻ nhỏ</h3><p class="desc">Padding 12.</p><button class="btn outline sm">Hành động</button></div></div></section>
+<section><h3>Table</h3><div class="tbl"><table><thead><tr><th>Tên</th><th>Vai trò</th><th>Trạng thái</th></tr></thead><tbody><tr><td>An</td><td>Quản trị</td><td><span class="badge">Hoạt động</span></td></tr><tr><td>Bình</td><td>Biên tập</td><td><span class="badge secondary">Nháp</span></td></tr></tbody></table></div></section>
+<section><h3>Checkbox · Radio</h3><div class="r" style="align-items:flex-start;gap:32px"><fieldset class="group"><legend>Thông báo</legend><label class="choice"><input class="check" type="checkbox" checked> Email</label><label class="choice"><input class="check" type="checkbox"> SMS</label><label class="choice"><input class="check" type="checkbox" disabled> Zalo</label></fieldset><fieldset class="group"><legend>Gói</legend><label class="choice"><input class="radio" type="radio" name="sg" checked> Cơ bản</label><label class="choice"><input class="radio" type="radio" name="sg"> Nâng cao</label><label class="choice"><input class="radio" type="radio" name="sg" disabled> Doanh nghiệp</label></fieldset></div></section>
+<section><h3>Select · Progress</h3><div class="r" style="align-items:flex-start"><div class="field" style="width:220px"><label for="gsel">Vai trò</label><select class="input" id="gsel"><option value="">Chọn vai trò</option><option>Quản trị</option><option>Biên tập</option></select></div><div style="display:grid;gap:10px;width:260px"><div class="progress" role="progressbar" aria-label="Tải lên" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" style="--value:30%"><i></i></div><div class="progress" role="progressbar" aria-label="Hoàn tất" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--value:100%"><i></i></div><div class="progress destructive" role="progressbar" aria-label="Dung lượng" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100" style="--value:96%"><i></i></div></div></div></section>
+<section><h3>Tooltip · Dialog</h3><div class="r" style="padding-top:28px"><button class="btn outline icon" data-tip="Thêm mới" aria-label="Thêm mới">+</button><button class="btn" onclick="document.getElementById('gdlg').showModal()">Mở dialog</button></div>
+<dialog class="dialog" id="gdlg" aria-labelledby="gdlgt"><div class="hd"><h2 id="gdlgt">Lưu thay đổi?</h2><p class="desc">Thay đổi sẽ áp dụng cho toàn bộ dự án.</p></div><div class="bd"><label class="choice"><input class="check" type="checkbox"> Không hỏi lại</label></div><div class="ft"><button class="btn outline" onclick="this.closest('dialog').close()">Hủy</button><button class="btn" onclick="this.closest('dialog').close()">Lưu</button></div><button class="btn ghost icon lg x" aria-label="Đóng" onclick="this.closest('dialog').close()">✕</button></dialog></section>`}
+function tokHTML(){const keys=[['Background','--background'],['Layer 01','--layer-01'],['Layer 02','--layer-02'],['Field 01','--field-01'],['Border subtle','--border-subtle-01'],['Border strong','--border-strong-01'],['Text primary','--text-primary'],['Text secondary','--text-secondary'],['Button primary','--button-primary'],['Button primary hover','--button-primary-hover'],['Button danger','--button-danger'],['Support success','--support-success'],['Support warning','--support-warning'],['Support error','--support-error'],['Support info','--support-info'],['Focus','--focus-default'],['Link','--link-primary'],['Chart 1','--chart-1'],['Chart 3','--chart-3'],['Chart 5','--chart-5']];
+ const cs=getComputedStyle(root);
+ return `<section><h3>Thang màu thương hiệu (${st.brand}) và trung tính (${st.neutral})</h3><div class="strip">${steps(st.brand)}</div><div class="strip">${steps(st.neutral)}</div></section><section><h3>Màu theo công dụng (Semantic) — ${st.mode}</h3><div class="tk">${keys.map(([n,v])=>`<div><i style="background:var(${v})"></i><span><b>${n}</b><br>${v}<br><span class="muted">${cs.getPropertyValue(v).trim()||''}</span></span></div>`).join('')}</div></section>`}
+function buildCSS(){const v=themeVars();return `/* Theme: ${DATA[st.d].name} — ${st.mode} */\n:root {\n${Object.entries(v).map(([k,x])=>`  ${k}: ${x};`).join('\n')}\n}\n/* Chế độ tối: thêm class "dark" vào <html> */\n`}
+function apply(){
+ const mode=st.mode==='Tối'||(st.mode==='Theo máy'&&matchMedia('(prefers-color-scheme: dark)').matches);root.classList.toggle('dark',mode);root.classList.toggle('light',!mode);
+ for(let i=1;i<=12;i++){root.style.removeProperty('--blue-'+i);root.style.removeProperty('--gray-'+i)}
+ Object.entries(themeVars()).forEach(([k,x])=>root.style.setProperty(k,x));
+ $('#brand').innerHTML='';BR.forEach(f=>{const b=document.createElement('button');b.style.background=`var(--${f}-9)`;b.title=VI[f]||f;b.setAttribute('aria-pressed',st.brand===f);b.onclick=()=>{st.brand=f;apply()};$('#brand').appendChild(b)});
+ $('#stripB').innerHTML=steps(st.brand);$('#stripN').innerHTML=steps(st.neutral);
+ chips('neutral',NE,'neutral',{gray:'Xám',slate:'Slate',mauve:'Mauve',sage:'Sage',sand:'Cát',olive:'Olive'});
+ chips('mode',['Sáng','Tối','Theo máy'],'mode');chips('radius',Object.keys(RADII),'radius');chips('density',Object.keys(DENS),'density');chips('font',Object.keys(FONTS),'font');chips('layout',Object.keys(LAYOUTS),'layout');chips('dview',Object.keys(DVIEWS),'dview');chips('device',Object.keys(DEVICES),'device');
+ const pe=$('#presets');pe.innerHTML='';Object.keys(PRESETS).forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',PRESETS[n].d===st.d);b.onclick=()=>{const p=PRESETS[n];Object.assign(st,{scr:p.scr,d:p.d,brand:p.brand,neutral:p.neutral,radius:p.radius,density:p.density,font:p.font,layout:p.layout,dview:p.dview});apply()};pe.appendChild(b)});
+ $('#frame').style.width=DEVICES[st.device];$('#appRoot').innerHTML=appHTML();$('#gal').innerHTML=galHTML();$('#tokv').innerHTML=tokHTML();
+ $('#status').textContent=`${DATA[st.d].name} · ${SCR[st.d][st.scr]?SCR[st.d][st.scr][0]:''} · ${VI[st.brand]||st.brand} · ${st.layout} · ${st.dview}`;
+}
+$('#appRoot').addEventListener('click',e=>{const a=e.target.closest('[data-scr]');if(!a)return;e.preventDefault();st.scr=+a.dataset.scr;apply()});
+$('#tabs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;st.tab=v;[...$('#tabs').children].forEach(b=>b.setAttribute('aria-selected',b===e.target));['app','gal','tok'].forEach(x=>$('#v-'+x).classList.toggle('on',x===v));if(v==='tok')$('#tokv').innerHTML=tokHTML()};
+$('#exp').onclick=()=>{$('#out').value=buildCSS();$('#dlg').showModal()};$('#cl').onclick=()=>$('#dlg').close();$('#cp').onclick=()=>{$('#out').select();navigator.clipboard&&navigator.clipboard.writeText($('#out').value)};
+apply();
+</script></body></html>

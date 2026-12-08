@@ -1,0 +1,42 @@
+# F2 UI
+
+> Bộ giao diện dựng trên F2 Design System: token đọc từ bảng biến Figma (sáng/tối), CSS thành phần, f2-ui.js, f2-charts.js. Không cần build.
+
+## Bắt đầu
+
+- [Giới thiệu](index.html#docs-gioi-thieu): Bộ giao diện dựng trên F2 Design System: token lấy từ bảng biến Figma, thành phần viết bằng HTML và CSS thuần.
+- [Cài đặt](index.html#docs-cai-dat): Nhúng hai file CSS là dùng được. Không cần công cụ build.
+- [Giao diện (Theming)](index.html#docs-theming): Đổi màu thương hiệu và màu trung tính, cả trang này đổi theo.
+- [Token và màu sắc](index.html#docs-token): Giá trị đọc trực tiếp từ bảng biến Figma. Đổi sáng tối để thấy hai bảng.
+
+## Mẫu dựng sẵn
+
+- [Khối mẫu](index.html#docs-khoi-mau): Khối giao diện dựng sẵn bằng thành phần F2. Sao chép rồi sửa nội dung. Đổi bề rộng để xem trên máy tính bảng và điện thoại.
+- [Biểu đồ](index.html#docs-bieu-do): Biểu đồ SVG nhẹ bằng f2-charts.js, màu lấy từ token F2. Có tooltip, chú giải và bảng dữ liệu cho trình đọc màn hình. Không cần thư viện ngoài.
+
+## Dành cho dev
+
+- [Bảng token](index.html#docs-token-explorer): 120 token ngữ nghĩa, giá trị sáng và tối đã giải mã từ bảng biến Figma. Bấm để sao chép tên biến hoặc tên class Tailwind.
+- [Chế độ tối](index.html#docs-dark-mode): Token tối nằm dưới class dark trên thẻ html. Chế độ tối không phải đảo màu.
+- [Dùng với Tailwind](index.html#docs-tailwind): Tailwind v4 đọc token qua tailwind-theme.css. Đã kiểm với Tailwind 4.3.5 ở chế độ sáng và tối.
+- [React và Vue](index.html#docs-react-vue): Hai cách: dùng thẳng thành phần React của shadcn/ui với màu F2, hoặc dùng class CSS của F2 và tự quản lý state.
+- [Thêm thành phần](index.html#docs-dong-gop): Khi dựng thêm thành phần từ file Figma, làm theo thứ tự này để giữ hệ thống đồng nhất.
+- [Tải về](index.html#docs-tai-ve): Chép thư mục f2-ui vào dự án là dùng được. Không cần build.
+
+## Thành phần
+
+- [Button](index.html#docs-button): Hiển thị nút bấm hoặc thành phần trông giống nút bấm.
+- [Badge](index.html#docs-badge): Nhãn nhỏ hiển thị trạng thái hoặc phân loại.
+- [Input](index.html#docs-input): Ô nhập văn bản một dòng, có trạng thái lỗi và vô hiệu.
+- [Checkbox](index.html#docs-checkbox): Chọn một hoặc nhiều tùy chọn trong danh sách.
+- [Radio](index.html#docs-radio): Chọn đúng một tùy chọn trong nhóm.
+- [Select](index.html#docs-select): Chọn một giá trị từ danh sách xổ xuống. Dùng thẻ select gốc nên chạy tốt trên điện thoại.
+- [Card](index.html#docs-card): Khung chứa nội dung có tiêu đề, mô tả và hành động.
+- [Switch](index.html#docs-switch): Công tắc bật tắt một tùy chọn.
+- [Tooltip](index.html#docs-tooltip): Chú thích ngắn hiện khi rê chuột hoặc focus. Chỉ để bổ sung, không đặt thông tin thiết yếu trong tooltip.
+- [Progress](index.html#docs-progress): Thanh tiến độ của một tác vụ có thể đo được.
+- [Alert](index.html#docs-alert): Hiển thị thông báo ngắn thu hút sự chú ý của người dùng.
+- [Dialog](index.html#docs-dialog): Hộp thoại modal dùng thẻ dialog gốc: tự khóa nội dung phía sau, giữ tiêu điểm bên trong và đóng bằng Esc.
+- [Tabs](index.html#docs-tabs): Nhóm các tab để chuyển giữa các vùng nội dung.
+- [Table](index.html#docs-table): Bảng hiển thị dữ liệu dạng hàng và cột.
+

@@ -1,0 +1,1939 @@
+# F2 UI — tài liệu đầy đủ
+
+# Giới thiệu
+
+Bộ giao diện dựng trên F2 Design System: token lấy từ bảng biến Figma, thành phần viết bằng HTML và CSS thuần.
+
+## F2 UI là gì
+
+F2 Design System có 1.007 biến thiết kế và 66 thành phần trong Figma. Trang này đưa phần đó sang code: một file `tokens.css` sinh từ Figma, một file `components.css` cho các thành phần, và tài liệu để mọi người dùng cùng một cách.
+
+Hiện có **14 thành phần** đã dựng CSS. Các thành phần còn lại chưa làm.
+
+## Nguyên tắc
+
+- **Không gõ mã màu.** Mọi màu đi qua token; đổi màu gốc là cả hệ thống đổi.
+
+- **Tên trùng với code.** Token tầng cuối dùng tên thuộc tính quen thuộc như `--primary`, `--card`, `--ring`.
+
+- **Sáng và tối từ đầu.** Chế độ tối không đảo bậc màu đơn giản mà có bảng riêng.
+
+## Ba tầng token
+
+| Tầng | Ví dụ | Nguồn trong Figma |
+| --- | --- | --- |
+| 1. Raw | `--blue-11` | 1. Raw — Colors |
+| 2. Semantic | `--button-primary` | 2. Semantic — Colors, Border, Spacing… |
+| 3. shadcn/ui | `--primary` | suy từ 3. Component — States |
+
+---
+
+# Cài đặt
+
+Nhúng hai file CSS là dùng được. Không cần công cụ build.
+
+## Nhúng CSS
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Chế độ tối
+
+Gắn class `dark` lên thẻ `html`. Mọi màu đổi theo bảng Dark của Figma.
+
+```
+<html class="dark">
+```
+
+## Cập nhật token
+
+Khi design system đổi trong Figma, cập nhật `semantic.txt` rồi chạy:
+
+```
+node build-tokens.mjs
+```
+
+---
+
+# Giao diện (Theming)
+
+Đổi màu thương hiệu và màu trung tính, cả trang này đổi theo.
+
+## Màu thương hiệu
+
+25 họ màu Radix, đều đạt tương phản chữ trắng 4,5:1 ở cả hai chế độ.
+
+### Màu trung tính
+
+## Xem ngay
+
+```html
+<button class="btn">Lưu</button>
+<button class="btn outline">Hủy</button>
+<span class="badge">Mới</span>
+<button class="switch" role="switch" aria-checked="true" aria-label="Tự động lưu"></button>
+```
+
+## Lấy mã theme
+
+Mã cập nhật theo màu bạn chọn ở trên. Bản **F2** dán sau `tokens.css`. Bản **shadcn/ui** dán vào `globals.css` của một dự án shadcn bất kỳ, là các thành phần React của shadcn mang màu F2 ngay, không cần viết lại.
+
+```
+/* F2 theme — dán sau tokens.css */
+:root {
+  /* Đang dùng màu mặc định của F2: không cần ghi đè */
+}
+
+```
+
+Dùng nút **Showcase** trên thanh trên để chỉnh bo góc, mật độ, phông và bố cục theo từng dự án.
+
+---
+
+# Token và màu sắc
+
+Giá trị đọc trực tiếp từ bảng biến Figma. Đổi sáng tối để thấy hai bảng.
+
+## Thang màu
+
+Màu thương hiệu (blue) và trung tính (gray), 12 bậc.
+
+## Màu theo công dụng
+
+Background
+
+--background
+
+#fcfcfc
+
+Layer 01
+
+--layer-01
+
+#f9f9f9
+
+Layer 02
+
+--layer-02
+
+#efefef
+
+Field 01
+
+--field-01
+
+#efefef
+
+Border subtle
+
+--border-subtle-01
+
+#d8d8d8
+
+Border strong
+
+--border-strong-01
+
+#8d8d8d
+
+Text primary
+
+--text-primary
+
+#202020
+
+Text secondary
+
+--text-secondary
+
+#646464
+
+Button primary
+
+--button-primary
+
+#2670d6
+
+Button danger
+
+--button-danger
+
+#be3c39
+
+Support success
+
+--support-success
+
+#308052
+
+Support warning
+
+--support-warning
+
+#ffc442
+
+Support info
+
+--support-info
+
+#2670d6
+
+Focus
+
+--focus-default
+
+#3c85e9
+
+Link
+
+--link-primary
+
+#2670d6
+
+Chart 1
+
+--chart-1
+
+#daeeff
+
+Chart 3
+
+--chart-3
+
+#73afea
+
+Chart 5
+
+--chart-5
+
+#2670d6
+
+## Khoảng cách, bo góc, chữ
+
+| Nhóm | Token | Giá trị |
+| --- | --- | --- |
+| Bo góc | `--radius-md / lg / 2xl` | 6 / 8 / 16 px (Input / Button / Card) |
+| Khoảng cách | `--spacing-1…96` | 4 px × bậc (thang Tailwind) |
+| Cỡ chữ | `--text-xs…9xl` | 12 → 128 px |
+| Phông | `--font-sans` | Inter |
+
+---
+
+# Khối mẫu
+
+Khối giao diện dựng sẵn bằng thành phần F2. Sao chép rồi sửa nội dung. Đổi bề rộng để xem trên máy tính bảng và điện thoại.
+
+## Đăng nhập[#](#docs-token)
+
+```html
+<div class="blk-center">
+  <form class="card blk-auth" onsubmit="event.preventDefault()">
+    <div><h2>Đăng nhập</h2><p class="desc">Dùng email công ty để tiếp tục.</p></div>
+    <div class="field"><label for="bl-em">Email</label><input class="input" id="bl-em" type="email" autocomplete="email" placeholder="ten@congty.vn"></div>
+    <div class="field"><label for="bl-pw">Mật khẩu</label><input class="input" id="bl-pw" type="password" autocomplete="current-password"></div>
+    <label class="choice"><input class="check" type="checkbox"> Ghi nhớ đăng nhập</label>
+    <button class="btn block lg">Đăng nhập</button>
+    <button class="btn outline block lg" type="button">Đăng nhập bằng mã gửi qua email</button>
+  </form>
+</div>
+```
+
+## Tổng quan số liệu[#](#docs-token)
+
+```html
+<div class="blk-stack">
+  <div class="blk-stats">
+    <div class="card sm"><span class="desc">Doanh thu tháng</span><b class="blk-n">81 tr</b><span class="badge secondary">+17% so với T7</span></div>
+    <div class="card sm"><span class="desc">Đơn hàng</span><b class="blk-n">1.204</b><span class="badge secondary">+6%</span></div>
+    <div class="card sm"><span class="desc">Khách mới</span><b class="blk-n">312</b><span class="badge destructive">−4%</span></div>
+  </div>
+  <div class="card"><h2>Doanh thu 8 tháng</h2>
+    <div data-f2-chart="bar"><script type="application/json">{"name":"Doanh thu","unit":"triệu đồng","labels":["T1","T2","T3","T4","T5","T6","T7","T8"],"values":[42,51,47,63,58,72,69,81],"height":200}</script></div>
+  </div>
+</div>
+```
+
+## Bảng có lọc[#](#docs-token)
+
+```html
+<div class="card blk-stack">
+  <div class="blk-toolbar">
+    <label class="sr-only" for="bl-q">Tìm đơn hàng</label><input class="input" id="bl-q" type="search" placeholder="Tìm mã đơn, khách hàng…">
+    <label class="sr-only" for="bl-st">Trạng thái</label><select class="input" id="bl-st"><option value="">Tất cả trạng thái</option><option>Đang giao</option><option>Đã giao</option><option>Đã hủy</option></select>
+    <button class="btn">Tạo đơn</button>
+  </div>
+  <div class="table-wrap"><table><caption class="sr-only">Danh sách đơn hàng</caption>
+    <thead><tr><th scope="col">Mã đơn</th><th scope="col">Khách hàng</th><th scope="col">Trạng thái</th><th scope="col" class="num">Giá trị</th></tr></thead>
+    <tbody>
+      <tr><td><b>#1048</b></td><td>Nguyễn Minh An</td><td><span class="badge">Đang giao</span></td><td class="num">1.250.000đ</td></tr>
+      <tr><td><b>#1047</b></td><td>Trần Hải Bình</td><td><span class="badge secondary">Đã giao</span></td><td class="num">480.000đ</td></tr>
+      <tr><td><b>#1046</b></td><td>Lê Thu Cúc</td><td><span class="badge destructive">Đã hủy</span></td><td class="num">320.000đ</td></tr>
+    </tbody></table></div>
+  <nav class="blk-pager" aria-label="Phân trang"><span class="desc">1–3 trên 48 đơn</span><div><button class="btn outline sm" disabled>Trước</button> <button class="btn outline sm">Sau</button></div></nav>
+</div>
+```
+
+## Cài đặt[#](#docs-token)
+
+```html
+<form class="card blk-stack blk-settings" onsubmit="event.preventDefault()">
+  <div><h2>Cài đặt thông báo</h2><p class="desc">Chọn cách bạn muốn nhận cập nhật.</p></div>
+  <div class="blk-row"><div><b>Email hằng ngày</b><p class="desc">Tóm tắt hoạt động lúc 8 giờ sáng.</p></div><button class="switch" role="switch" aria-checked="true" aria-label="Email hằng ngày" type="button"></button></div>
+  <div class="blk-row"><div><b>Thông báo đẩy</b><p class="desc">Khi có người nhắc đến bạn.</p></div><button class="switch" role="switch" aria-checked="false" aria-label="Thông báo đẩy" type="button"></button></div>
+  <div class="field"><label for="bl-lang">Ngôn ngữ</label><select class="input" id="bl-lang"><option>Tiếng Việt</option><option>English</option></select></div>
+  <div class="blk-actions"><button class="btn outline" type="button">Hủy</button><button class="btn">Lưu thay đổi</button></div>
+</form>
+```
+
+## Trạng thái trống[#](#docs-token)
+
+```html
+<div class="blk-empty">
+  <div class="blk-ico" aria-hidden="true">＋</div>
+  <h2>Chưa có dự án nào</h2>
+  <p class="desc">Tạo dự án đầu tiên để bắt đầu theo dõi công việc của nhóm.</p>
+  <div class="blk-actions"><button class="btn">Tạo dự án</button><button class="btn outline">Nhập từ Excel</button></div>
+</div>
+```
+
+---
+
+# Biểu đồ
+
+Biểu đồ SVG nhẹ bằng f2-charts.js, màu lấy từ token F2. Có tooltip, chú giải và bảng dữ liệu cho trình đọc màn hình. Không cần thư viện ngoài.
+
+Nạp `f2-charts.js` sau `components.css`. Mỗi biểu đồ là một thẻ có `data-f2-chart` chứa dữ liệu JSON, hoặc gọi `F2Chart.bar(el, dữ liệu)` từ JS.
+
+## Biểu đồ cột[#](#docs-khoi-mau)
+
+```html
+<div data-f2-chart="bar">
+  <script type="application/json">{"name":"Doanh thu","unit":"triệu đồng","labels":["T1","T2","T3","T4","T5","T6","T7","T8"],"values":[42,51,47,63,58,72,69,81]}</script>
+</div>
+```
+
+## Biểu đồ đường[#](#docs-khoi-mau)
+
+```html
+<div data-f2-chart="line">
+  <script type="application/json">{"name":"Người dùng hoạt động","unit":"nghìn","labels":["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10","T11","T12"],"series":[{"name":"Web","values":[12,14,15,17,16,19,21,22,24,23,26,28]},{"name":"Di động","values":[8,9,11,12,14,15,15,17,19,21,22,25]},{"name":"Zalo Mini App","values":[2,3,3,4,6,7,9,10,10,12,14,15]}]}</script>
+</div>
+```
+
+## Biểu đồ vùng[#](#docs-khoi-mau)
+
+```html
+<div data-f2-chart="line">
+  <script type="application/json">{"name":"Lượt truy cập","unit":"nghìn","area":true,"labels":["01","05","10","15","20","25","30"],"series":[{"name":"Lượt truy cập","values":[32,41,38,52,47,61,58]}]}</script>
+</div>
+```
+
+## Bản đồ nhiệt[#](#docs-khoi-mau)
+
+```html
+<div data-f2-chart="heat">
+  <script type="application/json">{"name":"Số đơn","unit":"đơn","rows":["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7","CN"],"cols":["8h","10h","12h","14h","16h","18h","20h"],"values":[[4,9,22,11,8,19,12],[5,8,24,10,9,21,13],[3,7,20,12,7,18,11],[6,10,25,13,10,23,14],[7,12,28,15,12,30,20],[9,15,33,20,18,38,31],[8,14,30,18,16,35,27]]}</script>
+</div>
+```
+
+## Màu biểu đồ
+
+Hai loại màu, mỗi loại một việc:
+
+- **Phân biệt nhóm** (đường, cột nhiều nhóm): `--viz-1` đến `--viz-5`, dùng theo đúng thứ tự, không xoay vòng.
+
+- **Độ lớn** (bản đồ nhiệt): `--chart-01` đến `--chart-05` có sẵn trong bảng biến Figma, một màu từ nhạt tới đậm.
+
+| Token | Sáng | Tối |
+| --- | --- | --- |
+| `--viz-1` | blue 11 | blue 10 |
+| `--viz-2` | orange 10 | orange 9 |
+| `--viz-3` | teal 10 | teal 10 |
+| `--viz-4` | violet 9 | violet 10 |
+| `--viz-5` | pink 11 | pink 10 |
+
+Đã chạy bộ kiểm bảng màu trên nền sáng `#fcfcfc` và nền tối `#111111`: cả 5 màu nằm trong dải độ sáng cho phép, đủ bão hoà, đạt tương phản 3:1 với nền, và hai màu cạnh nhau vẫn tách được với người mù màu (ΔE ≥ 8,6). Ở chế độ tối, cam dùng bậc 9 vì bậc 10 quá sáng.
+
+## Quy tắc
+
+- Tối đa 5 nhóm. Nhiều hơn thì gộp thành "Khác" hoặc tách nhiều biểu đồ nhỏ.
+
+- Một trục dọc duy nhất. Hai đại lượng khác đơn vị thì vẽ hai biểu đồ.
+
+- Từ 2 nhóm trở lên luôn có chú giải; 2–4 nhóm có thêm nhãn ở cuối đường.
+
+- Chữ, số và nhãn dùng màu chữ của F2, không dùng màu của nhóm.
+
+- Màu trạng thái (thành công, cảnh báo, lỗi) không dùng làm màu nhóm.
+
+- Mỗi biểu đồ có "Xem dạng bảng" để đọc số liệu bằng bàn phím và trình đọc màn hình.
+
+---
+
+# Bảng token
+
+120 token ngữ nghĩa, giá trị sáng và tối đã giải mã từ bảng biến Figma. Bấm để sao chép tên biến hoặc tên class Tailwind.
+
+## Tìm và sao chép
+
+| Sáng | Tối | Token | Alias | Sao chép |
+| --- | --- | --- | --- | --- |
+| `#fcfcfc` | `#111111` | **Background/default**`--background-default` | `gray/1` |  |
+| `#202020` | `#eeeeee` | **Text/primary**`--text-primary` | `gray/12` |  |
+| `#f9f9f9` | `#191919` | **Layer/01**`--layer-01` | `gray/2` |  |
+| `#202020` | `#eeeeee` | **Text/on-layer-01**`--text-on-layer-01` | `Text/primary → gray/12` |  |
+| `#efefef` | `#222222` | **Layer/02**`--layer-02` | `gray/3` |  |
+| `#202020` | `#eeeeee` | **Text/on-layer-02**`--text-on-layer-02` | `Text/primary → gray/12` |  |
+| `#2670d6` | `#3d6fb8` | **Button/primary**`--button-primary` | `blue/11``blue/8` (tối) |  |
+| `#ffffff` | `#ffffff` | **Text/on-color**`--text-on-color` | `base/white` |  |
+| `#efefef` | `#222222` | **Button/secondary**`--button-secondary` | `gray/3` |  |
+| `#202020` | `#eeeeee` | **Text/on-button-secondary**`--text-on-button-secondary` | `Text/primary → gray/12` |  |
+| `#efefef` | `#222222` | **Layer/accent-01**`--layer-accent-01` | `gray/3` |  |
+| `#646464` | `#b4b4b4` | **Text/secondary**`--text-secondary` | `gray/11` |  |
+| `#e8e8e8` | `#2a2a2a` | **Background/selected**`--background-selected` | `gray/4` |  |
+| `#202020` | `#eeeeee` | **Text/on-background-selected**`--text-on-background-selected` | `Text/primary → gray/12` |  |
+| `#be3c39` | `#a84c4c` | **Button/danger**`--button-danger` | `red/11``red/8` (tối) |  |
+| `#308052` | `#457a5a` | **Support/success**`--support-success` | `green/11``green/8` (tối) |  |
+| `#ffc442` | `#ffc442` | **Support/warning**`--support-warning` | `amber/9` |  |
+| `#d8d8d8` | `#3a3a3a` | **Border/subtle-01**`--border-subtle-01` | `gray/6` |  |
+| `#efefef` | `#222222` | **Field/01**`--field-01` | `gray/3` |  |
+| `#3c85e9` | `#3d6fb8` | **Focus/default**`--focus-default` | `blue/10``blue/8` (tối) |  |
+| `#daeeff` | `#08325e` | **Chart/01**`--chart-01` | `blue/4` |  |
+| `#b5d7f9` | `#244c82` | **Chart/02**`--chart-02` | `blue/6` |  |
+| `#73afea` | `#3d6fb8` | **Chart/03**`--chart-03` | `blue/8` |  |
+| `#3f8ef7` | `#3f8ef7` | **Chart/04**`--chart-04` | `blue/9` |  |
+| `#2670d6` | `#7db8ff` | **Chart/05**`--chart-05` | `blue/11` |  |
+| `#f9f9f9` | `#191919` | **Sidebar/layer-01**`--sidebar-layer-01` | `gray/2` |  |
+| `#202020` | `#eeeeee` | **Sidebar/text-primary**`--sidebar-text-primary` | `Text/primary → gray/12` |  |
+| `#2670d6` | `#3d6fb8` | **Sidebar/interactive**`--sidebar-interactive` | `Interactive/default → Button/primary → blue/11``Interactive/default → Button/primary → blue/8` (tối) |  |
+| `#ffffff` | `#ffffff` | **Sidebar/text-on-color**`--sidebar-text-on-color` | `Text/on-color → base/white` |  |
+| `#e8e8e8` | `#2a2a2a` | **Sidebar/background-selected**`--sidebar-background-selected` | `Background/selected → gray/4` |  |
+| `#202020` | `#eeeeee` | **Sidebar/text-on-background-selected**`--sidebar-text-on-background-selected` | `Text/on-background-selected → Text/primary → gray/12` |  |
+| `#d8d8d8` | `#3a3a3a` | **Sidebar/border-subtle-01**`--sidebar-border-subtle-01` | `Border/subtle-01 → gray/6` |  |
+| `#3c85e9` | `#3d6fb8` | **Sidebar/focus**`--sidebar-focus` | `Focus/default → blue/10``Focus/default → blue/8` (tối) |  |
+| `#ffffff` | `#ffffff` | **Text/on-button-danger**`--text-on-button-danger` | `base/white` |  |
+| `#ffffff` | `#ffffff` | **Text/on-support-success**`--text-on-support-success` | `base/white` |  |
+| `#000000` | `#000000` | **Text/on-support-warning**`--text-on-support-warning` | `base/black` |  |
+| `#3c85e9` | `#589cf8` | **Button/primary-hover**`--button-primary-hover` | `blue/10` |  |
+| `#2670d6` | `#7db8ff` | **Button/primary-active**`--button-primary-active` | `blue/11` |  |
+| `#e8e8e8` | `#2a2a2a` | **Button/secondary-hover**`--button-secondary-hover` | `gray/4` |  |
+| `#e0e0e0` | `#313131` | **Button/secondary-active**`--button-secondary-active` | `gray/5` |  |
+| `#cb4b49` | `#dc6763` | **Button/danger-hover**`--button-danger-hover` | `red/10` |  |
+| `#be3c39` | `#ff918c` | **Button/danger-active**`--button-danger-active` | `red/11` |  |
+| `#e0e0e0` | `#313131` | **Background/selected-hover**`--background-selected-hover` | `gray/5` |  |
+| `#d8d8d8` | `#3a3a3a` | **Background/selected-active**`--background-selected-active` | `gray/6` |  |
+| `#e8e8e8` | `#2a2a2a` | **Layer/accent-hover-01**`--layer-accent-hover-01` | `gray/4` |  |
+| `#e0e0e0` | `#313131` | **Layer/accent-active-01**`--layer-accent-active-01` | `gray/5` |  |
+| `#e8e8e8` | `#2a2a2a` | **Field/hover-01**`--field-hover-01` | `gray/4` |  |
+| `#e0e0e0` | `#313131` | **Field/active-01**`--field-active-01` | `gray/5` |  |
+| `#efefef` | `#222222` | **Layer/hover-01**`--layer-hover-01` | `gray/3` |  |
+| `#e8e8e8` | `#2a2a2a` | **Layer/active-01**`--layer-active-01` | `gray/4` |  |
+| `#e8e8e8` | `#2a2a2a` | **Layer/hover-02**`--layer-hover-02` | `gray/4` |  |
+| `#e0e0e0` | `#313131` | **Layer/active-02**`--layer-active-02` | `gray/5` |  |
+| `#f9f9f9` | `#191919` | **Background/hover**`--background-hover` | `gray/2` |  |
+| `#efefef` | `#222222` | **Background/active**`--background-active` | `gray/3` |  |
+| `#efefef` | `#222222` | **Sidebar/layer-hover-01**`--sidebar-layer-hover-01` | `gray/3` |  |
+| `#e8e8e8` | `#2a2a2a` | **Sidebar/layer-active-01**`--sidebar-layer-active-01` | `gray/4` |  |
+| `#e0e0e0` | `#313131` | **Sidebar/background-selected-hover**`--sidebar-background-selected-hover` | `Background/selected-hover → gray/5` |  |
+| `#d8d8d8` | `#3a3a3a` | **Sidebar/background-selected-active**`--sidebar-background-selected-active` | `Background/selected-active → gray/6` |  |
+| `#3c85e9` | `#589cf8` | **Sidebar/interactive-hover**`--sidebar-interactive-hover` | `Interactive/hover → Button/primary-hover → blue/10` |  |
+| `#2670d6` | `#7db8ff` | **Sidebar/interactive-active**`--sidebar-interactive-active` | `Interactive/active → Button/primary-active → blue/11` |  |
+| `#4f986a` | `#5bae79` | **Support/success-hover**`--support-success-hover` | `green/10` |  |
+| `#308052` | `#6fd392` | **Support/success-active**`--support-success-active` | `green/11` |  |
+| `#f5bd46` | `#ffde26` | **Support/warning-hover**`--support-warning-hover` | `amber/10` |  |
+| `#a36600` | `#ffcc4a` | **Support/warning-active**`--support-warning-active` | `amber/11` |  |
+| `#2670d6` | `#3d6fb8` | **Interactive/default**`--interactive-default` | `Button/primary → blue/11``Button/primary → blue/8` (tối) |  |
+| `#3c85e9` | `#589cf8` | **Interactive/hover**`--interactive-hover` | `Button/primary-hover → blue/10` |  |
+| `#2670d6` | `#7db8ff` | **Interactive/active**`--interactive-active` | `Button/primary-active → blue/11` |  |
+| `#be3c39` | `#a84c4c` | **Support/error**`--support-error` | `red/11``red/8` (tối) |  |
+| `#cb4b49` | `#dc6763` | **Support/error-hover**`--support-error-hover` | `Button/danger-hover → red/10` |  |
+| `#be3c39` | `#ff918c` | **Support/error-active**`--support-error-active` | `Button/danger-active → red/11` |  |
+| `#3a3a3a` | `#f9f9f9` | **Background/inverse**`--background-inverse` | — |  |
+| `#3f8ef7` | `#3f8ef7` | **Background/brand**`--background-brand` | `blue/9` |  |
+| `#f9f9f9` | `#313131` | **Layer/03**`--layer-03` | `gray/2``gray/5` (tối) |  |
+| `#e0e0e0` | `#313131` | **Layer/accent-02**`--layer-accent-02` | `gray/5` |  |
+| `#e0e0e0` | `#3a3a3a` | **Layer/accent-03**`--layer-accent-03` | `gray/5``gray/6` (tối) |  |
+| `#eeeeee` | `#f9f9f9` | **Layer/selected-inverse**`--layer-selected-inverse` | — |  |
+| `#ffffff` | `#2a2a2a` | **Field/02**`--field-02` | `base/white``gray/4` (tối) |  |
+| `#f9f9f9` | `#313131` | **Field/03**`--field-03` | `gray/2``gray/5` (tối) |  |
+| `#e0e0e0` | `#2a2a2a` | **Border/subtle-00**`--border-subtle-00` | `gray/5``gray/4` (tối) |  |
+| `#e0e0e0` | `#6e6e6e` | **Border/subtle-02**`--border-subtle-02` | `gray/5``gray/9` (tối) |  |
+| `#cecece` | `#6e6e6e` | **Border/subtle-03**`--border-subtle-03` | `gray/7``gray/9` (tối) |  |
+| `#8d8d8d` | `#6e6e6e` | **Border/strong-01**`--border-strong-01` | `gray/9` |  |
+| `#8d8d8d` | `#6e6e6e` | **Border/strong-02**`--border-strong-02` | `gray/9` |  |
+| `#8d8d8d` | `#b4b4b4` | **Border/strong-03**`--border-strong-03` | `gray/9``gray/11` (tối) |  |
+| `#202020` | `#eeeeee` | **Border/inverse**`--border-inverse` | `gray/12` |  |
+| `#3f8ef7` | `#3f8ef7` | **Border/interactive**`--border-interactive` | `blue/9` |  |
+| `#cecece` | `#484848` | **Border/disabled**`--border-disabled` | `gray/7` |  |
+| `#646464` | `#b4b4b4` | **Text/placeholder**`--text-placeholder` | `gray/11` |  |
+| `#646464` | `#b4b4b4` | **Text/helper**`--text-helper` | `gray/11` |  |
+| `#be3c39` | `#ff918c` | **Text/error**`--text-error` | `red/11` |  |
+| `#ffffff` | `#202020` | **Text/inverse**`--text-inverse` | `base/white``` (tối) |  |
+| `#bbbbbb` | `#606060` | **Text/disabled**`--text-disabled` | `gray/8` |  |
+| `#bbbbbb` | `#606060` | **Text/on-color-disabled**`--text-on-color-disabled` | `gray/8` |  |
+| `#2670d6` | `#3f8ef7` | **Link/primary**`--link-primary` | `blue/11``blue/9` (tối) |  |
+| `#3c85e9` | `#589cf8` | **Link/primary-hover**`--link-primary-hover` | `blue/10` |  |
+| `#2670d6` | `#7db8ff` | **Link/secondary**`--link-secondary` | `blue/11` |  |
+| `#7db8ff` | `#3f8ef7` | **Link/inverse**`--link-inverse` | — |  |
+| `#589cf8` | `#3c85e9` | **Link/inverse-hover**`--link-inverse-hover` | — |  |
+| `#8e4ec6` | `#8e4ec6` | **Link/visited**`--link-visited` | `purple/9` |  |
+| `#202020` | `#eeeeee` | **Icon/primary**`--icon-primary` | `gray/12` |  |
+| `#646464` | `#b4b4b4` | **Icon/secondary**`--icon-secondary` | `gray/11` |  |
+| `#ffffff` | `#202020` | **Icon/inverse**`--icon-inverse` | `base/white``` (tối) |  |
+| `#ffffff` | `#ffffff` | **Icon/on-color**`--icon-on-color` | `base/white` |  |
+| `#bbbbbb` | `#606060` | **Icon/disabled**`--icon-disabled` | `gray/8` |  |
+| `#3f8ef7` | `#3f8ef7` | **Icon/interactive**`--icon-interactive` | `blue/9` |  |
+| `#2670d6` | `#3d6fb8` | **Support/info**`--support-info` | `blue/11``blue/8` (tối) |  |
+| `#3c85e9` | `#589cf8` | **Support/info-hover**`--support-info-hover` | `blue/10` |  |
+| `#2670d6` | `#7db8ff` | **Support/info-active**`--support-info-active` | `blue/11` |  |
+| `#ffffff` | `#ffffff` | **Text/on-support-error**`--text-on-support-error` | `base/white` |  |
+| `#ffffff` | `#ffffff` | **Text/on-support-info**`--text-on-support-info` | `base/white` |  |
+| `#ffffff` | `#111111` | **Focus/inset**`--focus-inset` | `base/white``gray/1` (tối) |  |
+| `#ffffff` | `#3f8ef7` | **Focus/inverse**`--focus-inverse` | `base/white``` (tối) |  |
+| `#daeeff` | `#142745` | **Misc/highlight**`--misc-highlight` | `blue/4``blue/3` (tối) |  |
+| `#8d8d8d` | `#6e6e6e` | **Misc/toggle-off**`--misc-toggle-off` | `gray/9` |  |
+| `#e8e8e8` | `#222222` | **Misc/skeleton-background**`--misc-skeleton-background` | `gray/4``gray/3` (tối) |  |
+| `#cecece` | `#313131` | **Misc/skeleton-element**`--misc-skeleton-element` | `gray/7``gray/5` (tối) |  |
+| `#000000 @60%` | `#000000 @60%` | **Misc/overlay**`--misc-overlay` | — |  |
+| `#000000 @30%` | `#000000 @80%` | **Misc/shadow**`--misc-shadow` | — |  |
+| `rgb(0 144 255 / 0.5)` | `rgb(0 144 255 / 0.5)` | **Chart/06**`--chart-06` | `custom/chart-blue` |  |
+| `rgb(0 144 255 / 0.1)` | `rgb(0 144 255 / 0.1)` | **Chart/06-fade**`--chart-06-fade` | `custom/chart-blue-fade` |  |
+
+---
+
+# Chế độ tối
+
+Token tối nằm dưới class dark trên thẻ html. Chế độ tối không phải đảo màu.
+
+## Cách hoạt động
+
+`tokens.css` khai báo bảng sáng trong `:root, .light` và bảng tối trong `.dark`. Thành phần chỉ dùng token ngữ nghĩa nên đổi class là đổi hết.
+
+## Chống chớp màn hình
+
+Dán đoạn này vào đầu `head`, trước thẻ link CSS. Nó chạy trước khi trình duyệt vẽ nên không bị chớp sáng rồi mới tối.
+
+```html
+<script>
+(function(){try{var m=localStorage.getItem('f2-theme'),d=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);var e=document.documentElement;e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light'}catch(x){}})();
+</script>
+```
+
+## Đổi chế độ
+
+```js
+F2UI.setTheme('dark');    // hoặc 'light' | 'system'
+F2UI.getTheme();           // 'dark' | 'light' | 'system'
+document.addEventListener('f2:theme', e => console.log(e.detail));
+```
+
+Không dùng `f2-ui.js`? Chỉ cần đổi class thủ công:
+
+```js
+document.documentElement.classList.toggle('dark');
+```
+
+## Lưu ý
+
+- Nút chính dùng `blue/11` ở sáng và `blue/8` ở tối. Đừng tự đảo màu.
+
+- `Text/on-color` luôn trắng ở cả hai chế độ.
+
+- Kiểm mọi giao diện mới ở cả hai chế độ trước khi gửi.
+
+---
+
+# Dùng với Tailwind
+
+Tailwind v4 đọc token qua tailwind-theme.css. Đã kiểm với Tailwind 4.3.5 ở chế độ sáng và tối.
+
+## Cài đặt
+
+```css
+@import "tailwindcss";
+@import "./f2-ui/tokens.css";
+@import "./f2-ui/tailwind-theme.css";
+```
+
+## Tên class
+
+```html
+<button class="bg-primary text-primary-foreground rounded-lg h-8 px-3">Lưu</button>
+<div class="bg-card border border-border rounded-2xl p-4">...</div>
+<p class="text-muted-foreground">Mô tả</p>
+<span class="bg-blue-9 text-white">Bậc 9 của họ blue</span>
+```
+
+Cả token ngữ nghĩa (`bg-layer-01`, `text-text-primary`) và alias shadcn (`bg-primary`) đều dùng được. Tra tên ở [Bảng token](#docs-token-explorer).
+
+## Lưu ý
+
+- `tailwind-theme.css` xoá bảng màu mặc định của Tailwind. Class như `bg-red-500` sẽ không có; dùng `bg-red-9`.
+
+- Màu đổi theo class `dark` nên không cần tiền tố `dark:`.
+
+---
+
+# React và Vue
+
+Hai cách: dùng thẳng thành phần React của shadcn/ui với màu F2, hoặc dùng class CSS của F2 và tự quản lý state.
+
+## Dùng shadcn/ui
+
+Tên token của F2 khớp tên biến của shadcn/ui, nên một dự án shadcn mang màu F2 chỉ bằng cách thay biến màu:
+
+1. Vào trang [Giao diện](#docs-theming), chọn màu, mở tab **shadcn/ui**, bấm Sao chép.
+
+2. Dán vào `globals.css` của dự án shadcn, thay khối `:root` và `.dark` cũ.
+
+Khi gói `f2-ui` được đăng lên một địa chỉ công khai (GitHub Pages, Vercel…), có thể cài bằng một lệnh:
+
+```terminal
+npx shadcn@latest add https://<địa-chỉ-của-bạn>/r/f2-theme.json
+```
+
+`chart-1` đến `chart-5` lấy bảng màu biểu đồ đã kiểm mù màu của F2. Registry viết theo định dạng shadcn nhưng chưa chạy thử lệnh `shadcn add` vì cần địa chỉ công khai.
+
+## React
+
+```jsx
+function Save({ loading, danger }) {
+  return (
+    <button
+      className={'btn' + (danger ? ' destructive' : '')}
+      aria-busy={loading || undefined}
+      disabled={loading}
+    >
+      Lưu
+    </button>
+  );
+}
+
+function Toggle({ on, setOn, label }) {
+  return <button className="switch" role="switch" aria-label={label}
+    aria-checked={on} onClick={() => setOn(!on)} />;
+}
+```
+
+## Vue
+
+```vue
+<button class="switch" role="switch" :aria-checked="on" @click="on = !on" aria-label="Chế độ tối" />
+<input class="input" :aria-invalid="!!error" v-model="email" />
+```
+
+## Quy ước
+
+- Trạng thái đi qua thuộc tính ARIA (`aria-checked`, `aria-selected`, `aria-invalid`), không dùng class phụ.
+
+- Tabs: tự xử lý phím mũi tên theo mẫu ở trang Tabs, hoặc gọi `F2UI.init(el)` sau khi gắn DOM.
+
+- Đây là CSS, chưa phải thư viện thành phần React. Chưa có package npm.
+
+---
+
+# Thêm thành phần
+
+Khi dựng thêm thành phần từ file Figma, làm theo thứ tự này để giữ hệ thống đồng nhất.
+
+## Quy trình
+
+1. Đo thành phần trong Figma: kích thước, bo góc, khoảng cách, các biến thể và trạng thái.
+
+2. Viết CSS trong `components.css`, chỉ dùng `var(--…)`.
+
+3. Dùng thẻ gốc (button, input, table) trước khi dùng role.
+
+4. Trạng thái dùng ARIA hoặc `disabled`.
+
+5. Thêm mục vào dữ liệu `COMP` trong docs: ví dụ, bảng API có cột Figma, bảng bàn phím (`A11Y`).
+
+6. Chạy `node build-package.mjs` để cập nhật gói `f2-ui/` và danh sách token đã dùng.
+
+## Kiểm trước khi gửi
+
+- Không còn mã màu hex trong CSS thành phần.
+
+- Đạt tương phản: chữ 4,5:1, thành phần UI 3:1, ở cả sáng và tối.
+
+- Có `:focus-visible` thấy được; thao tác được chỉ bằng bàn phím.
+
+- Mục tiêu bấm tối thiểu 24×24px (WCAG 2.2).
+
+- Ghi vào `CHANGELOG.md`.
+
+---
+
+# Tải về
+
+Chép thư mục f2-ui vào dự án là dùng được. Không cần build.
+
+## Gói f2-ui
+
+| File | Dùng để |
+| --- | --- |
+| [tokens.css](f2-ui/tokens.css) | Biến CSS: màu, bo góc, khoảng cách, chữ (sáng và tối) |
+| [components.css](f2-ui/components.css) | Class thành phần |
+| [f2-ui.js](f2-ui/f2-ui.js) | Chế độ tối, switch, tabs, dialog, tooltip (tuỳ chọn) |
+| [f2-charts.js](f2-ui/f2-charts.js) | Biểu đồ cột, đường, vùng, bản đồ nhiệt |
+| [registry.json](f2-ui/registry.json) | Registry kiểu shadcn: f2-theme (màu) và f2-ui (CSS) |
+| [r/f2-theme.json](f2-ui/r/f2-theme.json) | Theme F2 cho dự án shadcn/ui, dùng với lệnh shadcn add |
+| [tailwind-theme.css](f2-ui/tailwind-theme.css) | Cấu hình Tailwind v4 |
+| [tokens.json](f2-ui/tokens.json) | Toàn bộ token dạng JSON |
+| [starter.html](f2-ui/starter.html) | Trang mẫu chạy ngay |
+| [../llms.txt](f2-ui/../llms.txt) | Mục lục docs cho AI (ChatGPT, Claude…) |
+| [../llms-full.txt](f2-ui/../llms-full.txt) | Toàn bộ docs dạng Markdown cho AI |
+| [README.md](f2-ui/README.md) | Hướng dẫn cho dev |
+
+Phiên bản 0.3.0. Xem [CHANGELOG](f2-ui/CHANGELOG.md).
+
+## Phạm vi thật
+
+- Mới có 14 trong 66 thành phần của file Figma. Mọi số đo đều lấy từ file Figma; riêng Tooltip có thêm viền 1px để không chìm vào nền.
+
+- Đã quét tương phản và bàn phím bằng script; chưa kiểm bằng trình đọc màn hình.
+
+- Code Connect chưa dùng được: cần thành phần đã publish và gói Organization hoặc Enterprise.
+
+---
+
+# Button
+
+Hiển thị nút bấm hoặc thành phần trông giống nút bấm.
+
+```html
+<button class="btn">Button</button>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<button class="btn">Button</button>
+```
+
+## Ví dụ
+
+### Mặc định[#](#docs-button)
+
+```html
+<button class="btn">Button</button>
+```
+
+### Biến thể[#](#docs-button)
+
+```html
+<button class="btn">Default</button>
+<button class="btn secondary">Secondary</button>
+<button class="btn destructive">Destructive</button>
+<button class="btn outline">Outline</button>
+<button class="btn ghost">Ghost</button>
+<button class="btn link">Link</button>
+```
+
+### Kích thước[#](#docs-button)
+
+```html
+<button class="btn lg">Large</button>
+<button class="btn">Default</button>
+<button class="btn sm">Small</button>
+<button class="btn xs">Extra small</button>
+```
+
+### Trạng thái[#](#docs-button)
+
+```html
+<button class="btn">Default</button>
+<button class="btn" aria-busy="true">Loading</button>
+<button class="btn" disabled>Disabled</button>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Container** | `.btn` | Cao 32px (lg 36, sm 28, xs 24), bo góc 8, padding ngang 10 | --button-primary, --radius-lg |
+| **2. Nhãn** | `văn bản` | Inter 14/20, đậm 600 | --text-on-button-primary |
+| **3. Icon (tuỳ chọn)** | `svg 16px` | Trước hoặc sau nhãn, khoảng cách 4 | currentColor |
+| **4. Viền tiêu điểm** | `outline` | 2px, cách 2px | --ring |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Button` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `variant` | default \| secondary \| destructive \| outline \| ghost \| link | default | Variant |
+| `size` | default \| lg \| sm \| xs | default | Size |
+| `disabled` | boolean | false | State = Disabled |
+| `aria-busy` | "true" | — | State = Loading |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `Tab` | Đưa tiêu điểm vào nút |
+| `Enter / Space` | Kích hoạt (thẻ button sẵn có) |
+| `disabled` | Bỏ khỏi thứ tự Tab. Nếu cần giữ tiêu điểm dùng aria-disabled="true" |
+| `aria-busy="true"` | Đang tải: hiện vòng xoay, chặn bấm, không đổi kích thước |
+| `Nút chỉ có icon` | Bắt buộc có aria-label |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (23 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--accent`, `--border-strong-01`, `--button-danger-active`, `--button-danger-hover`, `--button-primary-active`, `--button-secondary-active`, `--control-h`, `--control-h-lg`, `--destructive`, `--destructive-foreground`, `--font-sans`, `--foreground`, `--interactive-hover`, `--layer-accent-active-01`, `--layer-hover-01`, `--link-primary`, `--link-primary-hover`, `--primary`, `--primary-foreground`, `--radius-lg`, `--ring`, `--secondary`, `--secondary-foreground`
+
+---
+
+# Badge
+
+Nhãn nhỏ hiển thị trạng thái hoặc phân loại.
+
+```html
+<span class="badge">Default</span>
+<span class="badge secondary">Secondary</span>
+<span class="badge outline">Outline</span>
+<span class="badge destructive">Destructive</span>
+<span class="badge ghost">Ghost</span>
+<span class="badge link">Link</span>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<span class="badge">Default</span>
+<span class="badge secondary">Secondary</span>
+<span class="badge outline">Outline</span>
+<span class="badge destructive">Destructive</span>
+<span class="badge ghost">Ghost</span>
+<span class="badge link">Link</span>
+```
+
+## Ví dụ
+
+### Biến thể[#](#docs-badge)
+
+```html
+<span class="badge">Default</span>
+<span class="badge secondary">Secondary</span>
+<span class="badge outline">Outline</span>
+<span class="badge destructive">Destructive</span>
+<span class="badge ghost">Ghost</span>
+<span class="badge link">Link</span>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Container** | `.badge` | Cao 20px, bo tròn đầy, padding ngang 8 | --primary, --radius-full |
+| **2. Nhãn** | `văn bản` | Inter 12/15, đậm 600 | --primary-foreground |
+| **3. Chấm / icon (tuỳ chọn)** | `phần tử con` | Khoảng cách 6 | currentColor |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Badge` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `variant` | default \| secondary \| outline \| destructive \| ghost \| link | default | Variant |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `Vai trò` | Chỉ hiển thị, không tương tác, không cần ARIA |
+| `Màu` | Không dùng màu làm tín hiệu duy nhất: luôn có chữ trong badge |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (15 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--border-strong-01`, `--destructive`, `--destructive-foreground`, `--font-sans`, `--foreground`, `--link-primary`, `--primary`, `--primary-foreground`, `--radius-full`, `--secondary`, `--secondary-foreground`, `--support-success`, `--support-warning`, `--text-on-color`, `--text-on-support-warning`
+
+---
+
+# Input
+
+Ô nhập văn bản một dòng, có trạng thái lỗi và vô hiệu.
+
+```html
+<input class="input" placeholder="ten@congty.vn">
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<input class="input" placeholder="ten@congty.vn">
+```
+
+## Ví dụ
+
+### Mặc định[#](#docs-input)
+
+```html
+<input class="input" placeholder="ten@congty.vn">
+```
+
+### Có nhãn và gợi ý[#](#docs-input)
+
+```html
+<div class="field">
+  <label for="em">Email</label>
+  <input class="input" id="em" type="email" placeholder="ten@congty.vn" aria-describedby="em-h">
+  <span class="hint" id="em-h">Chúng tôi không chia sẻ email của bạn.</span>
+</div>
+```
+
+### Không hợp lệ[#](#docs-input)
+
+```html
+<div class="field">
+  <label for="mk">Mật khẩu</label>
+  <input class="input" id="mk" type="password" value="123" aria-invalid="true" aria-describedby="mk-e">
+  <span class="err" id="mk-e">Cần tối thiểu 8 ký tự.</span>
+</div>
+```
+
+### Vô hiệu[#](#docs-input)
+
+```html
+<input class="input" disabled value="Không thể sửa" aria-label="Mã khách hàng">
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Nhãn** | `label` | Đậm 600, gắn bằng for/id | --foreground |
+| **2. Ô nhập** | `.input` | Cao 32px, bo góc 6, padding 8×12 | --input, --border-subtle-01, --radius-md |
+| **3. Gợi ý** | `.hint` | 12/15, màu phụ | --muted-foreground |
+| **4. Lỗi** | `.err + aria-invalid` | Viền và chữ đỏ, kèm chữ mô tả | --support-error, --text-error |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Input` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `aria-invalid` | "true" | — | Status = Invalid |
+| `disabled` | boolean | false | State = Disabled |
+| `placeholder / value` | string | — | Placeholder, Value |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `label` | Mỗi input có label for/id, không dùng placeholder thay label |
+| `aria-invalid="true"` | Viền đỏ. Đi kèm thông báo lỗi và aria-describedby trỏ tới nó |
+| `aria-describedby` | Trỏ tới .hint hoặc .err |
+| `disabled` | Giảm độ đậm, không nhận tiêu điểm |
+| `autocomplete` | Đặt đúng giá trị (email, current-password...) |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (16 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--border-interactive`, `--border-subtle-01`, `--control-h`, `--field-01`, `--field-hover-01`, `--font-sans`, `--foreground`, `--input`, `--muted-foreground`, `--radius-lg`, `--radius-md`, `--ring`, `--support-error`, `--text-error`, `--text-placeholder`, `--text-secondary`
+
+---
+
+# Checkbox
+
+Chọn một hoặc nhiều tùy chọn trong danh sách.
+
+```html
+<label class="choice"><input class="check" type="checkbox" checked> Đồng ý điều khoản</label>
+<label class="choice"><input class="check" type="checkbox"> Nhận bản tin</label>
+<label class="choice"><input class="check" type="checkbox" disabled> Không khả dụng</label>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<label class="choice"><input class="check" type="checkbox" checked> Đồng ý điều khoản</label>
+<label class="choice"><input class="check" type="checkbox"> Nhận bản tin</label>
+<label class="choice"><input class="check" type="checkbox" disabled> Không khả dụng</label>
+```
+
+## Ví dụ
+
+### Mặc định[#](#docs-checkbox)
+
+```html
+<label class="choice"><input class="check" type="checkbox" checked> Đồng ý điều khoản</label>
+<label class="choice"><input class="check" type="checkbox"> Nhận bản tin</label>
+<label class="choice"><input class="check" type="checkbox" disabled> Không khả dụng</label>
+```
+
+### Có mô tả[#](#docs-checkbox)
+
+```html
+<label class="choice"><input class="check" type="checkbox" checked aria-describedby="cd1">
+  <span>Bật thông báo<span class="desc" id="cd1">Nhận email khi có thay đổi.</span></span>
+</label>
+```
+
+### Nhóm[#](#docs-checkbox)
+
+```html
+<fieldset class="group">
+  <legend>Thông báo</legend>
+  <label class="choice"><input class="check" type="checkbox" checked> Email</label>
+  <label class="choice"><input class="check" type="checkbox"> SMS</label>
+  <label class="choice"><input class="check" type="checkbox" aria-invalid="true"> Zalo (chưa liên kết)</label>
+</fieldset>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Hộp** | `input.check` | 18×18, bo góc 4, viền 1px | --field-01, --border-subtle-01 |
+| **2. Đã chọn** | `input:checked` | Nền và viền màu chính | --button-primary |
+| **3. Dấu chọn** | `::after` | Dấu tích 12×9 (gạch 9×2 khi indeterminate) | --text-on-color |
+| **4. Nhãn / mô tả** | `label.choice, .desc` | 14/20 đậm 500; mô tả 14/22; cách hộp 8 | --text-primary, --text-secondary |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Checkbox` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `checked` | boolean | false | State = Checked |
+| `indeterminate` | thuộc tính DOM (JS) | false | State = Indeterminate |
+| `disabled` | boolean | false | State = Disabled |
+| `aria-invalid` | "true" | — | State = Error |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `label` | Bọc input trong label hoặc dùng for/id; không dùng chỉ placeholder |
+| `Space` | Chọn hoặc bỏ chọn (input gốc) |
+| `fieldset + legend` | Nhóm nhiều checkbox cùng chủ đề |
+| `indeterminate` | Đặt bằng JS: el.indeterminate = true; trình đọc màn hình đọc là "một phần" |
+| `aria-invalid="true"` | Viền đỏ, kèm thông báo lỗi bằng chữ |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (8 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--border-strong-01`, `--border-subtle-01`, `--button-primary`, `--field-01`, `--ring`, `--support-error`, `--text-on-color`, `--text-secondary`
+
+---
+
+# Radio
+
+Chọn đúng một tùy chọn trong nhóm.
+
+```html
+<fieldset class="group">
+  <legend>Gói dịch vụ</legend>
+  <label class="choice"><input class="radio" type="radio" name="goi" checked> Cơ bản</label>
+  <label class="choice"><input class="radio" type="radio" name="goi"> Nâng cao</label>
+  <label class="choice"><input class="radio" type="radio" name="goi" disabled> Doanh nghiệp</label>
+</fieldset>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<fieldset class="group">
+  <legend>Gói dịch vụ</legend>
+  <label class="choice"><input class="radio" type="radio" name="goi" checked> Cơ bản</label>
+  <label class="choice"><input class="radio" type="radio" name="goi"> Nâng cao</label>
+  <label class="choice"><input class="radio" type="radio" name="goi" disabled> Doanh nghiệp</label>
+</fieldset>
+```
+
+## Ví dụ
+
+### Nhóm[#](#docs-radio)
+
+```html
+<fieldset class="group">
+  <legend>Gói dịch vụ</legend>
+  <label class="choice"><input class="radio" type="radio" name="goi" checked> Cơ bản</label>
+  <label class="choice"><input class="radio" type="radio" name="goi"> Nâng cao</label>
+  <label class="choice"><input class="radio" type="radio" name="goi" disabled> Doanh nghiệp</label>
+</fieldset>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Vòng** | `input.radio` | 16×16, tròn, viền 1px | --field-01, --border-subtle-01 |
+| **2. Đã chọn** | `input:checked` | Nền màu chính, lõi trắng 9px (thành vòng dày) | --button-primary, --text-on-color |
+| **3. Nhóm** | `fieldset.group + legend` | Các mục cách 12 | --text-primary |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Radio` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `name` | string | — | Group |
+| `checked` | boolean | false | State = Checked |
+| `disabled` | boolean | false | State = Disabled |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `name` | Cùng name thì chỉ chọn được một |
+| `← → ↑ ↓` | Đổi lựa chọn trong nhóm (trình duyệt xử lý) |
+| `fieldset + legend` | Bắt buộc cho nhóm để có tên nhóm |
+| `Tab` | Vào nhóm, chỉ một radio nằm trong thứ tự Tab |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (8 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--border-strong-01`, `--border-subtle-01`, `--button-primary`, `--field-01`, `--ring`, `--support-error`, `--text-on-color`, `--text-secondary`
+
+---
+
+# Select
+
+Chọn một giá trị từ danh sách xổ xuống. Dùng thẻ select gốc nên chạy tốt trên điện thoại.
+
+```html
+<div class="field" style="max-width:260px">
+  <label for="vt">Vai trò</label>
+  <select class="input" id="vt">
+    <option value="">Chọn vai trò</option>
+    <option>Quản trị viên</option>
+    <option>Biên tập viên</option>
+    <option>Người xem</option>
+  </select>
+  <span class="hint">Quyết định quyền truy cập.</span>
+</div>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<div class="field" style="max-width:260px">
+  <label for="vt">Vai trò</label>
+  <select class="input" id="vt">
+    <option value="">Chọn vai trò</option>
+    <option>Quản trị viên</option>
+    <option>Biên tập viên</option>
+    <option>Người xem</option>
+  </select>
+  <span class="hint">Quyết định quyền truy cập.</span>
+</div>
+```
+
+## Ví dụ
+
+### Mặc định[#](#docs-select)
+
+```html
+<div class="field" style="max-width:260px">
+  <label for="vt">Vai trò</label>
+  <select class="input" id="vt">
+    <option value="">Chọn vai trò</option>
+    <option>Quản trị viên</option>
+    <option>Biên tập viên</option>
+    <option>Người xem</option>
+  </select>
+  <span class="hint">Quyết định quyền truy cập.</span>
+</div>
+```
+
+### Không hợp lệ[#](#docs-select)
+
+```html
+<div class="field" style="max-width:260px">
+  <label for="vt2">Phòng ban</label>
+  <select class="input" id="vt2" aria-invalid="true" aria-describedby="e2">
+    <option>Chọn phòng ban</option>
+  </select>
+  <span class="err" id="e2">Vui lòng chọn phòng ban.</span>
+</div>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Ô chọn** | `select.input` | Cao 32, bo góc 8, padding ngang 10 (phải 32 cho mũi tên) | --field-01, --border-subtle-01, --radius-lg |
+| **2. Giá trị / gợi ý** | `option` | 14px; gợi ý màu phụ | --text-primary, --text-secondary |
+| **3. Mũi tên** | `background-image` | Cách phải 12 | --text-secondary |
+| **4. Nhãn, gợi ý, lỗi** | `.field` | Như Input | --text-error |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Select` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `aria-invalid` | "true" | — | State = Error |
+| `disabled` | boolean | false | State = Disabled |
+| `size (chiều cao)` | theo --control-h | 32px | Size |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `label` | Bắt buộc, gắn bằng for/id |
+| `Bàn phím` | Do trình duyệt xử lý: Space/Enter mở, mũi tên chọn |
+| `aria-invalid` | Đi kèm aria-describedby tới thông báo lỗi |
+| `Điện thoại` | Dùng bộ chọn gốc của hệ điều hành |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (14 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--border-interactive`, `--border-subtle-01`, `--control-h`, `--field-01`, `--field-hover-01`, `--font-sans`, `--foreground`, `--input`, `--radius-lg`, `--radius-md`, `--ring`, `--support-error`, `--text-placeholder`, `--text-secondary`
+
+---
+
+# Card
+
+Khung chứa nội dung có tiêu đề, mô tả và hành động.
+
+```html
+<div class="card" style="width:320px">
+  <h2>Dự án mới</h2>
+  <p class="desc">Tạo dự án trong vài giây.</p>
+  <button class="btn">Tạo</button>
+</div>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<div class="card" style="width:320px">
+  <h2>Dự án mới</h2>
+  <p class="desc">Tạo dự án trong vài giây.</p>
+  <button class="btn">Tạo</button>
+</div>
+```
+
+## Ví dụ
+
+### Mặc định[#](#docs-card)
+
+```html
+<div class="card" style="width:320px">
+  <h2>Dự án mới</h2>
+  <p class="desc">Tạo dự án trong vài giây.</p>
+  <button class="btn">Tạo</button>
+</div>
+```
+
+### Nhỏ[#](#docs-card)
+
+```html
+<div class="card sm" style="width:320px">
+  <h2>Thẻ nhỏ</h2>
+  <p class="desc">Padding 12, khoảng cách 12.</p>
+</div>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Container** | `.card` | Padding 16, khoảng cách 16, bo góc 16, viền 1px | --card, --border, --radius-2xl |
+| **2. Tiêu đề** | `h3` | 16/19, đậm 600 | --card-foreground |
+| **3. Mô tả** | `.desc` | Màu phụ | --muted-foreground |
+| **4. Nội dung / hành động** | `phần tử con` | Tự do | — |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Card` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `size` | default \| sm | default | Size |
+| `slot` | Header \| Content \| Footer | — | slot cùng tên trong Figma |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `Vai trò` | Khối bố cục, không có hành vi |
+| `Tiêu đề` | Dùng h2 hoặc h3 đúng cấp, không dùng div |
+| `Thẻ bấm được` | Đặt thẻ a hoặc button bên trong, không gắn onclick lên div |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (5 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--border`, `--card`, `--font-sans`, `--muted-foreground`, `--radius-2xl`
+
+---
+
+# Switch
+
+Công tắc bật tắt một tùy chọn.
+
+```html
+<button class="switch" role="switch" aria-checked="false" aria-label="Wi-Fi"></button>
+<button class="switch" role="switch" aria-checked="true" aria-label="Thông báo"></button>
+<button class="switch" role="switch" aria-checked="false" aria-label="Chế độ máy bay" disabled></button>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<button class="switch" role="switch" aria-checked="false" aria-label="Wi-Fi"></button>
+<button class="switch" role="switch" aria-checked="true" aria-label="Thông báo"></button>
+<button class="switch" role="switch" aria-checked="false" aria-label="Chế độ máy bay" disabled></button>
+```
+
+## Ví dụ
+
+### Mặc định[#](#docs-switch)
+
+```html
+<button class="switch" role="switch" aria-checked="false" aria-label="Wi-Fi"></button>
+<button class="switch" role="switch" aria-checked="true" aria-label="Thông báo"></button>
+<button class="switch" role="switch" aria-checked="false" aria-label="Chế độ máy bay" disabled></button>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Rãnh (track)** | `.switch` | 36×20, bo tròn | --border-strong-01 (tắt), --primary (bật) |
+| **2. Núm (thumb)** | `::after` | 16×16, trượt 16px | trắng |
+| **3. Nhãn** | `label bao ngoài` | Hoặc aria-label | --foreground |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Switch` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `aria-checked` | "true" \| "false" | "false" | State = Checked |
+| `disabled` | boolean | false | State = Disabled |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `role="switch"` | Bắt buộc, kèm aria-checked |
+| `Space / Enter` | Bật tắt |
+| `Tên` | Cần label bao ngoài hoặc aria-label |
+| `f2:change` | Sự kiện f2-ui.js bắn ra, detail.checked là trạng thái mới |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (3 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--border-strong-01`, `--primary`, `--ring`
+
+---
+
+# Tooltip
+
+Chú thích ngắn hiện khi rê chuột hoặc focus. Chỉ để bổ sung, không đặt thông tin thiết yếu trong tooltip.
+
+```html
+<button class="btn outline icon" data-tip="Thêm mới" aria-label="Thêm mới">+</button>
+<button class="btn outline" data-tip="Lưu bản nháp">Lưu</button>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<button class="btn outline icon" data-tip="Thêm mới" aria-label="Thêm mới">+</button>
+<button class="btn outline" data-tip="Lưu bản nháp">Lưu</button>
+```
+
+## Ví dụ
+
+### Mặc định[#](#docs-tooltip)
+
+```html
+<button class="btn outline icon" data-tip="Thêm mới" aria-label="Thêm mới">+</button>
+<button class="btn outline" data-tip="Lưu bản nháp">Lưu</button>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Phần tử gốc** | `[data-tip]` | Bất kỳ phần tử focus được | — |
+| **2. Bong bóng** | `::after` | 12px/1.4, padding 4×8, bo góc 6, cách 9px | --background-default, --text-primary, --radius-md |
+| **3. Mũi tên** | `::before` | Tam giác 12×5 phía dưới | --background-default |
+| **4. Viền** | `border 1px` | Bổ sung ngoài Figma để không chìm vào nền | --border-subtle-01 |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Tooltip` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `data-tip` | string | — | Content |
+| `data-tip-off` | boolean (do f2-ui.js đặt khi nhấn Esc) | — | — |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `Hiện` | Khi rê chuột hoặc focus bàn phím (:focus-visible) |
+| `Esc` | Ẩn tooltip (f2-ui.js) theo WCAG 1.4.13 |
+| `Tên truy cập` | Nút chỉ có icon vẫn phải có aria-label; tooltip CSS không thay cho nhãn |
+| `Nội dung` | Chỉ bổ sung, không chứa thông tin thiết yếu; không đặt nút hoặc liên kết trong tooltip |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (5 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--background-default`, `--border-subtle-01`, `--font-sans`, `--radius-md`, `--text-primary`
+
+---
+
+# Progress
+
+Thanh tiến độ của một tác vụ có thể đo được.
+
+```html
+<div class="progress" role="progressbar" aria-label="Tải lên" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--value:60%"><i></i></div>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<div class="progress" role="progressbar" aria-label="Tải lên" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--value:60%"><i></i></div>
+```
+
+## Ví dụ
+
+### Mặc định[#](#docs-progress)
+
+```html
+<div class="progress" role="progressbar" aria-label="Tải lên" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--value:60%"><i></i></div>
+```
+
+### Lỗi[#](#docs-progress)
+
+```html
+<div class="progress destructive" role="progressbar" aria-label="Dung lượng" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100" style="--value:96%"><i></i></div>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Rãnh** | `.progress` | Cao 4, bo tròn đầy | --button-secondary |
+| **2. Phần đã xong** | `.progress > i` | Rộng theo --value | --button-primary / --support-error |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Progress` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `--value` | phần trăm, ví dụ 60% | 0% | Value |
+| `aria-valuenow` | 0–100 | bắt buộc | Value |
+| `destructive` | class | — | Status = Error |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `role="progressbar"` | Bắt buộc |
+| `aria-valuenow / min / max` | Bắt buộc với tiến độ xác định |
+| `aria-label` | Mô tả tác vụ |
+| `Màu` | Trạng thái lỗi có kèm chữ, không chỉ đổi màu |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (4 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--button-primary`, `--button-secondary`, `--radius-full`, `--support-error`
+
+---
+
+# Alert
+
+Hiển thị thông báo ngắn thu hút sự chú ý của người dùng.
+
+```html
+<div class="alert"><div><strong>Thông tin</strong>Bản cập nhật mới đã sẵn sàng.</div></div>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<div class="alert"><div><strong>Thông tin</strong>Bản cập nhật mới đã sẵn sàng.</div></div>
+```
+
+## Ví dụ
+
+### Mặc định[#](#docs-alert)
+
+```html
+<div class="alert"><div><strong>Thông tin</strong>Bản cập nhật mới đã sẵn sàng.</div></div>
+```
+
+### Destructive[#](#docs-alert)
+
+```html
+<div class="alert destructive"><div><strong>Đã xảy ra lỗi</strong>Không thể lưu thay đổi.</div></div>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Container** | `.alert` | Padding 12×16, bo góc 8, viền 1px | --card, --border, --radius-lg |
+| **2. Icon (tuỳ chọn)** | `svg` | Cách nội dung 12 | currentColor |
+| **3. Tiêu đề** | `strong` | Đậm, khối riêng | --text-error (destructive) |
+| **4. Mô tả** | `văn bản` | Màu phụ | --muted-foreground |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Alert` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `variant` | default \| destructive | default | Variant |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `role="alert"` | Dùng cho lỗi cần đọc ngay. Thông tin thường dùng role="status" |
+| `Màu` | Biến thể destructive có tiêu đề chữ, không chỉ đổi màu |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (5 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--border`, `--card`, `--radius-lg`, `--support-error`, `--text-error`
+
+---
+
+# Dialog
+
+Hộp thoại modal dùng thẻ dialog gốc: tự khóa nội dung phía sau, giữ tiêu điểm bên trong và đóng bằng Esc.
+
+```html
+<button class="btn" data-f2-open="#dlg1">Xóa dự án</button>
+<dialog class="dialog" id="dlg1" aria-labelledby="dlg1t" aria-describedby="dlg1d">
+  <div class="hd">
+    <h2 id="dlg1t">Xóa dự án này?</h2>
+    <p class="desc" id="dlg1d">Hành động không thể hoàn tác. Toàn bộ dữ liệu sẽ bị xóa.</p>
+  </div>
+  <div class="bd">
+    <label class="choice"><input class="check" type="checkbox"> Tôi hiểu dữ liệu sẽ mất</label>
+  </div>
+  <div class="ft">
+    <button class="btn outline" data-f2-close="cancel">Hủy</button>
+    <button class="btn destructive" data-f2-close="ok">Xóa</button>
+  </div>
+  <button class="btn ghost icon lg x" data-f2-close="cancel" aria-label="Đóng">✕</button>
+</dialog>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<button class="btn" data-f2-open="#dlg1">Xóa dự án</button>
+<dialog class="dialog" id="dlg1" aria-labelledby="dlg1t" aria-describedby="dlg1d">
+  <div class="hd">
+    <h2 id="dlg1t">Xóa dự án này?</h2>
+    <p class="desc" id="dlg1d">Hành động không thể hoàn tác. Toàn bộ dữ liệu sẽ bị xóa.</p>
+  </div>
+  <div class="bd">
+    <label class="choice"><input class="check" type="checkbox"> Tôi hiểu dữ liệu sẽ mất</label>
+  </div>
+  <div class="ft">
+    <button class="btn outline" data-f2-close="cancel">Hủy</button>
+    <button class="btn destructive" data-f2-close="ok">Xóa</button>
+  </div>
+  <button class="btn ghost icon lg x" data-f2-close="cancel" aria-label="Đóng">✕</button>
+</dialog>
+```
+
+## Ví dụ
+
+### Xác nhận[#](#docs-dialog)
+
+```html
+<button class="btn" data-f2-open="#dlg1">Xóa dự án</button>
+<dialog class="dialog" id="dlg1" aria-labelledby="dlg1t" aria-describedby="dlg1d">
+  <div class="hd">
+    <h2 id="dlg1t">Xóa dự án này?</h2>
+    <p class="desc" id="dlg1d">Hành động không thể hoàn tác. Toàn bộ dữ liệu sẽ bị xóa.</p>
+  </div>
+  <div class="bd">
+    <label class="choice"><input class="check" type="checkbox"> Tôi hiểu dữ liệu sẽ mất</label>
+  </div>
+  <div class="ft">
+    <button class="btn outline" data-f2-close="cancel">Hủy</button>
+    <button class="btn destructive" data-f2-close="ok">Xóa</button>
+  </div>
+  <button class="btn ghost icon lg x" data-f2-close="cancel" aria-label="Đóng">✕</button>
+</dialog>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Lớp phủ** | `::backdrop` | Che toàn màn hình, đen 50% ở cả hai chế độ | --base-black (pha trong) |
+| **2. Hộp** | `dialog.dialog` | Rộng 466, bo góc 16, viền 1px, bóng 2 lớp | --layer-02, --border-subtle-01, --radius-2xl |
+| **3. Header** | `.hd` | Padding 16, khoảng cách 12; tiêu đề 16/19 đậm 600 | --text-primary, --text-secondary |
+| **4. Nội dung** | `.bd` | Padding 16, khoảng cách 12 | — |
+| **5. Footer** | `.ft` | Dải nền riêng, padding 16, nút cách 8, căn phải | --layer-accent-01 |
+| **6. Nút đóng** | `.x` | 36×36, góc phải trên | — |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Dialog` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `data-f2-open` | selector | — | Trigger |
+| `data-f2-close` | giá trị trả về | — | Action |
+| `aria-labelledby` | id của tiêu đề | bắt buộc | Title |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `Mở` | showModal() (qua data-f2-open): nội dung phía sau bị khóa |
+| `Esc` | Đóng hộp thoại |
+| `Tiêu điểm` | Được đưa vào trong hộp thoại và trả về nút mở khi đóng |
+| `aria-labelledby` | Trỏ tới tiêu đề h2 |
+| `Nút hủy` | Luôn có nút Hủy hoặc đóng |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (8 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--base-black`, `--border-subtle-01`, `--font-sans`, `--layer-02`, `--layer-accent-01`, `--radius-2xl`, `--text-primary`, `--text-secondary`
+
+---
+
+# Tabs
+
+Nhóm các tab để chuyển giữa các vùng nội dung.
+
+```html
+<div class="tabs" role="tablist" aria-label="Báo cáo">
+  <button role="tab" id="ta1" aria-controls="pa1" aria-selected="true">Tổng quan</button>
+  <button role="tab" id="ta2" aria-controls="pa2" aria-selected="false">Phân tích</button>
+  <button role="tab" id="ta3" aria-controls="pa3" aria-selected="false">Báo cáo</button>
+</div>
+<div role="tabpanel" id="pa1" aria-labelledby="ta1">Nội dung tổng quan</div>
+<div role="tabpanel" id="pa2" aria-labelledby="ta2" hidden>Nội dung phân tích</div>
+<div role="tabpanel" id="pa3" aria-labelledby="ta3" hidden>Nội dung báo cáo</div>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<div class="tabs" role="tablist" aria-label="Báo cáo">
+  <button role="tab" id="ta1" aria-controls="pa1" aria-selected="true">Tổng quan</button>
+  <button role="tab" id="ta2" aria-controls="pa2" aria-selected="false">Phân tích</button>
+  <button role="tab" id="ta3" aria-controls="pa3" aria-selected="false">Báo cáo</button>
+</div>
+<div role="tabpanel" id="pa1" aria-labelledby="ta1">Nội dung tổng quan</div>
+<div role="tabpanel" id="pa2" aria-labelledby="ta2" hidden>Nội dung phân tích</div>
+<div role="tabpanel" id="pa3" aria-labelledby="ta3" hidden>Nội dung báo cáo</div>
+```
+
+## Ví dụ
+
+### Mặc định[#](#docs-tabs)
+
+```html
+<div class="tabs" role="tablist" aria-label="Báo cáo">
+  <button role="tab" id="ta1" aria-controls="pa1" aria-selected="true">Tổng quan</button>
+  <button role="tab" id="ta2" aria-controls="pa2" aria-selected="false">Phân tích</button>
+  <button role="tab" id="ta3" aria-controls="pa3" aria-selected="false">Báo cáo</button>
+</div>
+<div role="tabpanel" id="pa1" aria-labelledby="ta1">Nội dung tổng quan</div>
+<div role="tabpanel" id="pa2" aria-labelledby="ta2" hidden>Nội dung phân tích</div>
+<div role="tabpanel" id="pa3" aria-labelledby="ta3" hidden>Nội dung báo cáo</div>
+```
+
+### Line[#](#docs-tabs)
+
+```html
+<div class="tabs line" role="tablist" aria-label="Chế độ xem">
+  <button role="tab" id="tb1" aria-controls="pb1" aria-selected="true">Tổng quan</button>
+  <button role="tab" id="tb2" aria-controls="pb2" aria-selected="false">Phân tích</button>
+</div>
+<div role="tabpanel" id="pb1" aria-labelledby="tb1">Tổng quan</div>
+<div role="tabpanel" id="pb2" aria-labelledby="tb2" hidden>Phân tích</div>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Danh sách** | `.tabs [role=tablist]` | Nền xám, padding 3, bo góc 8 | --muted, --radius-lg |
+| **2. Tab** | `button[role=tab]` | Cao 28, padding ngang 12, đậm 600 | --muted-foreground → --foreground |
+| **3. Tab đang chọn** | `aria-selected=true` | Nền nổi, bóng nhẹ (line: gạch dưới 2px) | --background, --primary |
+| **4. Panel** | `[role=tabpanel]` | Ẩn bằng hidden khi không chọn | — |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Tabs` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `variant` | default \| line | default | Variant |
+| `orientation` | horizontal \| vertical | horizontal | Orientation |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `role="tablist" / "tab" / "tabpanel"` | Bắt buộc, tab có aria-controls trỏ tới panel |
+| `← →` | Chuyển tab (↑ ↓ khi vertical) |
+| `Home / End` | Về tab đầu / cuối |
+| `Tab` | Roving tabindex: chỉ tab đang chọn nằm trong thứ tự Tab, rồi vào panel |
+| `hidden` | Panel không chọn có thuộc tính hidden |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (9 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--background`, `--border`, `--font-sans`, `--foreground`, `--muted`, `--muted-foreground`, `--primary`, `--radius-lg`, `--ring`
+
+---
+
+# Table
+
+Bảng hiển thị dữ liệu dạng hàng và cột.
+
+```html
+<table>
+  <thead><tr><th>Dự án</th><th>Phụ trách</th><th>Trạng thái</th></tr></thead>
+  <tbody>
+    <tr><td>Quản lý bay</td><td>Duy Anh</td><td><span class="badge">Đang chạy</span></td></tr>
+    <tr><td>Chatbot</td><td>Minh Hoàng</td><td><span class="badge secondary">Nháp</span></td></tr>
+  </tbody>
+</table>
+```
+
+## Cài đặt
+
+```
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+```
+
+## Sử dụng
+
+Chỉ dùng class của F2 và token. Không gõ mã màu: đổi theme là cả thành phần đổi theo.
+
+```html
+<table>
+  <thead><tr><th>Dự án</th><th>Phụ trách</th><th>Trạng thái</th></tr></thead>
+  <tbody>
+    <tr><td>Quản lý bay</td><td>Duy Anh</td><td><span class="badge">Đang chạy</span></td></tr>
+    <tr><td>Chatbot</td><td>Minh Hoàng</td><td><span class="badge secondary">Nháp</span></td></tr>
+  </tbody>
+</table>
+```
+
+## Ví dụ
+
+### Mặc định[#](#docs-table)
+
+```html
+<table>
+  <thead><tr><th>Dự án</th><th>Phụ trách</th><th>Trạng thái</th></tr></thead>
+  <tbody>
+    <tr><td>Quản lý bay</td><td>Duy Anh</td><td><span class="badge">Đang chạy</span></td></tr>
+    <tr><td>Chatbot</td><td>Minh Hoàng</td><td><span class="badge secondary">Nháp</span></td></tr>
+  </tbody>
+</table>
+```
+
+## Cấu tạo
+
+Các phần của thành phần, số đo lấy từ file Figma.
+
+| Phần | Phần tử / class | Kích thước | Token |
+| --- | --- | --- | --- |
+| **1. Khung cuộn** | `.table-wrap` | Bo góc 16, cuộn ngang khi hẹp | --border, --radius-2xl |
+| **2. Tiêu đề cột** | `th` | 12px, đậm 600, màu phụ, padding 8×12 | --muted-foreground |
+| **3. Ô** | `td` | Padding 10×12, đường kẻ dưới | --border |
+| **4. Hàng** | `tr` | Hover nền nhấn; chọn: aria-selected | --accent, --background-selected |
+
+## Tham chiếu API
+
+Thuộc tính lấy từ thành phần `Table` trong file Figma F2 và ánh xạ sang class trong `components.css`.
+
+| Thuộc tính | Giá trị | Mặc định | Theo Figma |
+| --- | --- | --- | --- |
+| `thead / tbody` | element | — | Table.Header, Table.Row |
+| `Align, Filter` | — | — | Chưa dựng trong CSS |
+
+## Bàn phím và ARIA
+
+| Phím / thuộc tính | Hành vi |
+| --- | --- |
+| `caption` | Có caption (có thể .sr-only) mô tả bảng |
+| `th scope` | Đặt scope="col" cho tiêu đề cột |
+| `Màn hẹp` | Bọc trong .table-wrap để cuộn ngang |
+| `Số` | Cột số dùng class num (căn phải, chữ số đều) |
+
+## Token sử dụng
+
+Trích tự động từ `components.css` (7 biến). Đổi giá trị ở `tokens.css` là thành phần đổi theo.
+
+`--accent`, `--background-selected`, `--border`, `--muted-foreground`, `--radius-2xl`, `--ring`, `--text-secondary`
+
+---
+

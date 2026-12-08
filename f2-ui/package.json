@@ -1,0 +1,39 @@
+{
+  "name": "f2-ui",
+  "version": "0.3.0",
+  "description": "F2 Design System — token và thành phần CSS dựng từ bảng biến Figma",
+  "files": [
+    "tokens.css",
+    "components.css",
+    "f2-ui.js",
+    "f2-charts.js",
+    "tailwind-theme.css",
+    "tokens.json",
+    "registry.json",
+    "r"
+  ],
+  "style": "components.css",
+  "main": "f2-ui.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "exports": {
+    ".": "./f2-ui.js",
+    "./tokens.css": "./tokens.css",
+    "./components.css": "./components.css",
+    "./tailwind-theme.css": "./tailwind-theme.css",
+    "./tokens.json": "./tokens.json",
+    "./charts": "./f2-charts.js",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css",
+    "./f2-ui.js"
+  ],
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "f2",
+    "css",
+    "tailwind"
+  ]
+}
