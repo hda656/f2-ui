@@ -1445,6 +1445,34 @@ dialog.pal{border:1px solid var(--border);border-radius:var(--radius-2xl);backgr
 .tk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.tk div{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;font-size:12px}.tk i{display:block;height:34px}.tk span{display:block;padding:6px 8px;line-height:16px}
 @media(max-width:1100px){.wrap{grid-template-columns:220px minmax(0,1fr)}.toc{display:none}}
 @media(max-width:820px){.wrap{grid-template-columns:1fr}.side{display:none;position:fixed;inset:56px 0 0 0;background:var(--background);z-index:var(--z-side);height:auto;padding:16px 24px}.side.open{display:block}.menu-btn{display:grid}.topnav,.search kbd,.search .lbl{display:none}.search{width:32px;padding:0;justify-content:center;flex:none}.g4{grid-template-columns:1fr 1fr}.shot .ct{grid-template-columns:1fr}.shot .sd{display:none}.ttl h1{font-size:28px}}
+/* lưới thẻ mẫu trang chủ, kiểu shadcn */
+.mz-sec{width:100vw;margin:24px 0 8px calc(50% - 50vw);overflow:hidden;position:relative;max-height:1040px;-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 82%,transparent),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.mz-grid{display:grid;grid-template-columns:repeat(6,272px);gap:16px;justify-content:center;align-items:start;padding:8px 0}
+.mz-col{display:grid;gap:16px;align-content:start}.mz-col:nth-child(odd){margin-top:40px}
+.mz-edge{opacity:.55}
+.mz{font-size:13px;line-height:18px;gap:12px}.mz h3{font:600 14px/18px var(--font-sans)}
+.mz .input{height:32px;font-size:13px}.mz textarea.input{height:auto;padding-top:6px}
+.mz-sub{color:var(--muted-foreground);font-size:12px;line-height:16px;margin:2px 0 0}
+.mz-big{font:600 22px/28px var(--font-sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mz-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mz-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mz-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mi{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.mz-search{position:relative}.mz-search .mi{position:absolute;left:10px;top:8px;color:var(--muted-foreground)}.mz-search .input{padding-left:32px;width:100%}
+.card.mz-nav{gap:0;font-size:13px;align-content:start}.mz-k{font-size:11px;font-weight:600;color:var(--muted-foreground);margin:0 0 4px 6px}
+.mz-nav a{display:flex;align-items:center;gap:8px;padding:6px;border-radius:var(--radius-md);text-decoration:none;color:var(--foreground)}.mz-nav a:hover{background:var(--accent)}
+.mz-person{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}.mz-person b{display:block;font-weight:600}.mz-person small{color:var(--muted-foreground)}
+.mz-goal{display:grid;gap:6px;padding:12px;border-radius:var(--radius-lg);background:var(--muted)}.mz-goal small,.mz-tile small{font-size:11px;font-weight:600;color:var(--muted-foreground)}
+.mz-tile{display:grid;gap:2px;padding:10px;border-radius:var(--radius-lg);background:var(--muted)}
+.mz-dl{margin:0;padding:12px;border:1px solid var(--border);border-radius:var(--radius-lg);display:grid;gap:8px}.mz-dl div{display:flex;justify-content:space-between;gap:8px}.mz-dl dt{color:var(--muted-foreground)}.mz-dl dd{margin:0}
+.mz-empty{justify-items:center;text-align:center;padding:28px 20px}.mz-ico{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center}
+.mz-msg{max-width:85%;padding:8px 10px;border-radius:var(--radius-lg);background:var(--muted)}.mz-msg.me{justify-self:end;background:var(--primary);color:var(--primary-foreground)}
+.mz-send{display:flex;gap:8px}.mz-send .input{flex:1;min-width:0}
+.mz-crumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted-foreground)}.mz-crumb a{color:inherit}.mz-crumb [aria-current]{color:var(--foreground)}.mz-crumb .mi{width:12px;height:12px}
+.mz-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:var(--radius-lg);text-decoration:none;color:var(--foreground)}.mz-item:hover{background:var(--accent)}.mz-item b{display:block;font-weight:600}.mz-item small{color:var(--muted-foreground)}.mz-item>.mi:last-child{color:var(--muted-foreground)}
+.mz .f2c-table{display:none}
+@media(max-width:1180px){.mz-grid{grid-template-columns:repeat(4,272px)}.mz-col:first-child,.mz-col:last-child{display:none}}
+@media(max-width:640px){.mz-sec{width:auto;margin:16px 0;max-height:1500px;-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent);mask-image:linear-gradient(to bottom,#000 88%,transparent)}.mz-grid{grid-template-columns:minmax(0,1fr)}.mz-col:nth-child(n){margin-top:0}.mz-col:nth-child(2),.mz-col:nth-child(5){display:none}}
 </style></head><body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="hdr">
@@ -1934,9 +1962,76 @@ Object.assign(PAGE,{
  ${blockDemo('Đăng nhập',BL.login,'b-login')}${blockDemo('Tổng quan số liệu',BL.stats,'b-stats')}${blockDemo('Bảng có lọc',BL.table,'b-table')}${blockDemo('Cài đặt',BL.settings,'b-settings')}${blockDemo('Trạng thái trống',BL.empty,'b-empty')}</div>`,after:addWidthSeg})
 });
 const trailUpdate=()=>{const t=document.querySelector('#trail code');if(t)t.textContent='--'+BRAND.b+(root.classList.contains('dark')?'-8':'-11')};
+function mosaic(){
+const I=d=>`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const P={doc:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5',wallet:'M3 7h18v12H3zM16 13h2M5 7l3-3h10l2 3',chart:'M4 20V10M10 20V4M16 20v-7M21 20H3',target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',cal:'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4',help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01',book:'M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM20 19v2H6',mail:'M3 6h18v12H3zM3 6l9 7 9-7',pulse:'M3 12h4l3-8 4 16 3-8h4',users:'M16 20v-2a4 4 0 0 0-8 0v2M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',plus:'M12 5v14M5 12h14',chev:'M9 6l6 6-6 6',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5',x:'M6 6l12 12M18 6 6 18',refresh:'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',up:'M12 19V5M5 12l7-7 7 7',right:'M5 12h14M13 6l6 6-6 6',swap:'M4 7h14l-3-3M20 17H6l3 3',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',plane:'M2 16l20-6-20-6 4 6zM6 10h8',bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .2-1.3-1.5.3-2-3-1-1 2h-2l-1-2-3 1 .3 2L5 8.2 3 8l-1 3 2 1v0l-2 1 1 3 2-.2 1.3 1.5-.3 2 3 1 1-2h2l1 2 3-1-.3-2 1.3-1.5 2 .2 1-3z'};
+const nav=(t,items)=>`<div class="card sm mz-nav"><p class="mz-k">${t}</p>${items.map(([i,l],k)=>`<a href="#docs-gioi-thieu" class="${k===0&&t==='Tổng quan'?'on':''}">${I(P[i])}${l}</a>`).join('')}</div>`;
+const J=o=>JSON.stringify(o);
+const c1=`
+<div class="card mz"><div class="mz-row"><h3>Lịch trực tuần này</h3><span class="badge secondary">HRM</span></div>
+${[['NL','Nguyễn Lan','Ca sáng','success','Đang trực'],['TM','Trần Minh','Ca chiều','secondary','Sắp tới'],['PH','Phạm Hà','Ca tối','secondary','Sắp tới'],['ĐK','Đỗ Khoa','Nghỉ phép','warning','Vắng']].map(([a,n,s,b,l])=>`<div class="mz-person"><span class="avatar">${a}</span><span><b>${n}</b><small>${s}</small></span><span class="badge ${b}">${l}</span></div>`).join('')}</div>
+<div class="card mz"><span class="mz-sub">Doanh thu tháng 11</span><span class="mz-big">482 triệu đ</span><div class="progress" role="progressbar" aria-label="Đạt chỉ tiêu tháng" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" style="--value:78%"><i></i></div><div class="mz-row mz-sub"><span>Đạt 78% chỉ tiêu</span><span class="num">620 triệu</span></div></div>
+<div class="card mz"><h3>Bộ lọc</h3>${['Đang mở','Chờ duyệt','Đã đóng'].map((l,i)=>`<label class="choice"><input class="check" type="checkbox"${i<2?' checked':''}> ${l}</label>`).join('')}<button class="btn outline sm">Áp dụng</button></div>`;
+const c2=`
+<div class="card mz">
+ <div class="mz-wrap"><button class="btn sm">Nút chính ${I(P.right)}</button><button class="btn secondary sm">Phụ</button><button class="btn outline sm">Viền</button></div>
+ <div class="mz-search">${I(P.search)}<input class="input" placeholder="Tên dự án" aria-label="Tìm tên dự án"></div>
+ <textarea class="input" rows="3" placeholder="Lời nhắn" aria-label="Lời nhắn"></textarea>
+ <div class="mz-wrap"><span class="badge">Mới</span><span class="badge secondary">Phụ</span><span class="badge outline">Viền</span><span class="badge success">Xong</span></div>
+ <div class="mz-wrap"><label class="choice"><input class="check" type="checkbox" checked> Ghi nhớ</label><label class="choice"><input class="radio" type="radio" name="hm-r" checked> Tuần</label><label class="choice"><input class="radio" type="radio" name="hm-r"> Tháng</label></div>
+ <div class="mz-wrap"><button class="btn outline sm" data-f2-open="#hm-dlg">Mở hộp thoại</button><button class="switch" role="switch" aria-checked="true" aria-label="Chế độ gọn"></button><span class="mz-sub">Chế độ gọn</span></div>
+</div>
+<div class="mz-2">${nav('Lập kế hoạch',[['doc','Tài liệu'],['wallet','Ngân sách'],['chart','Báo cáo'],['target','Mục tiêu'],['cal','Lịch']])}${nav('Hỗ trợ',[['help','Trợ giúp'],['book','Hướng dẫn'],['mail','Liên hệ'],['pulse','Trạng thái'],['users','Cộng đồng']])}</div>
+<div class="card mz"><div><h3>Mục tiêu tiết kiệm</h3><p class="mz-sub">3 mục tiêu đang theo dõi · FinPay</p></div>
+ <div class="mz-goal"><small>MUA NHÀ</small><span class="mz-big">420.000.000 đ</span><div class="progress" role="progressbar" aria-label="Tiến độ mua nhà" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" style="--value:65%"><i></i></div><div class="mz-row mz-sub"><span>Đạt 65%</span><span class="num">273.000.000 đ</span></div></div>
+ <div class="mz-goal"><small>QUỸ DỰ PHÒNG</small><span class="mz-big">85.000.000 đ</span><div class="progress" role="progressbar" aria-label="Tiến độ quỹ dự phòng" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--value:40%"><i></i></div></div>
+</div>`;
+const c3=`
+<div class="card mz"><div><h3>Lượt đặt bàn</h3><p class="mz-sub">6 tháng gần nhất · E-Menu</p></div>
+ <div data-f2-chart="bar"><script type="application/json">${J({name:'Lượt đặt bàn',labels:['T6','T7','T8','T9','T10','T11'],values:[820,1240,1080,1460,1190,1610],unit:'lượt',height:170})}<\/script></div>
+ <div class="mz-2"><div class="mz-tile"><small>SẮP TỚI</small><b>Tiệc 20/12</b><span class="mz-sub">Đã đặt cọc</span></div><div class="mz-tile"><small>GÓI DỊCH VỤ</small><b>Nâng cao</b><span class="mz-sub">Gia hạn hằng năm</span></div></div>
+ <button class="btn block">Xem báo cáo đầy đủ</button></div>
+<div class="card mz"><span class="mz-sub">Số dư có thể rút</span><span class="mz-big">12.112.900 đ</span><span class="badge warning" style="width:max-content">Chờ thiết lập</span>
+ <dl class="mz-dl"><div><dt>Doanh thu gộp</dt><dd class="num">12.487.500 đ</dd></div><div><dt>Phí xử lý</dt><dd class="num">−374.600 đ</dd></div><div><dt><b>Thực nhận</b></dt><dd class="num"><b>12.112.900 đ</b></dd></div></dl>
+ <p class="mz-sub">Khi liên kết ngân hàng, số dư trên 100.000 đ sẽ tự chuyển vào ngày 15 hằng tháng.</p></div>
+<div class="card mz"><div class="mz-row"><h3>Đội bay hôm nay</h3><span class="badge secondary">UTM</span></div>
+${[['DJI-M300 #07','Nông nghiệp A','','Đang bay'],['EVO-II #02','Trắc địa Bắc','secondary','Chờ cấp phép'],['DJI-M30 #11','Điện lực Nam','destructive','Bị từ chối']].map(([a,b,c,d])=>`<div class="mz-person">${I(P.plane)}<span><b>${a}</b><small>${b}</small></span><span class="badge ${c}">${d}</span></div>`).join('')}</div>`;
+const c4=`
+<div class="card mz"><div><h3>Đặt mục tiêu mới</h3><p class="mz-sub">Đặt số tiền và hạn chót, hệ thống sẽ nhắc bạn mỗi tháng.</p></div>
+ <div class="field"><label for="hm-g1">Tên mục tiêu</label><input class="input" id="hm-g1" placeholder="VD: Mua xe, du lịch"></div>
+ <div class="mz-2"><div class="field"><label for="hm-g2">Số tiền</label><input class="input" id="hm-g2" value="150.000.000"></div><div class="field"><label for="hm-g3">Hạn chót</label><input class="input" id="hm-g3" value="12/2027"></div></div>
+ <button class="btn block">Tạo mục tiêu</button><button class="btn outline block">Hủy</button></div>
+<div class="card mz"><div class="mz-row"><div><h3>Ngưỡng chi trả</h3><p class="mz-sub">Số dư tối thiểu để tự động chi trả.</p></div><button class="btn ghost icon sm" aria-label="Đóng thẻ ngưỡng chi trả">${I(P.x)}</button></div>
+ <div class="field"><label for="hm-cur">Tiền tệ</label><select class="input" id="hm-cur"><option>VND — Việt Nam đồng</option><option>USD — Đô la Mỹ</option></select></div>
+ <div class="mz-row"><b>Mức tối thiểu</b><span class="mz-big num">2.500.000 đ</span></div>
+ <div class="progress" role="progressbar" aria-label="Mức tối thiểu trong khoảng cho phép" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="--value:25%"><i></i></div>
+ <div class="mz-row mz-sub"><span>500.000 đ</span><span>10.000.000 đ</span></div>
+ <div class="field"><label for="hm-note">Ghi chú</label><textarea class="input" id="hm-note" rows="2" placeholder="Thêm ghi chú cho cấu hình này"></textarea></div>
+ <button class="btn block">Lưu ngưỡng</button></div>
+<div class="card mz"><div><h3>Bảo mật tài khoản</h3><p class="mz-sub">Cập nhật mật khẩu hoặc xác thực lại.</p></div>
+ <div class="field"><label for="hm-em">Email</label><input class="input" id="hm-em" value="lan.nguyen@truong.edu.vn"></div>
+ <div class="field"><div class="mz-row"><label for="hm-pw">Mật khẩu hiện tại</label><a class="mz-sub" href="#docs-input">Quên?</a></div><input class="input" id="hm-pw" type="password" value="matkhau123"></div>
+ <button class="btn block" disabled>${I(P.lock)} Cập nhật bảo mật</button></div>`;
+const c5=`
+<div class="card mz mz-empty"><span class="mz-ico">${I(P.plus)}</span><h3>Tạo dự án đầu tiên</h3><p class="mz-sub">Thêm dự án để mời thành viên và theo dõi tiến độ cùng nhau.</p><button class="btn sm">Tạo dự án</button></div>
+<div class="card mz mz-chat"><div class="mz-row"><div><h3>Trợ lý F2</h3><p class="mz-sub">Hỏi về đơn hàng, lịch hẹn, báo cáo</p></div><button class="btn ghost icon sm" aria-label="Cuộc trò chuyện mới">${I(P.refresh)}</button></div>
+ <div class="mz-msg them">Chào buổi tối! Hôm nay bạn cần xem gì?</div><div class="mz-msg me">Bàn số 12 đã gọi món chưa?</div><div class="mz-msg them">Đã gọi 4 món lúc 19:20, đang chế biến 2 món.</div>
+ <div class="mz-send"><input class="input" placeholder="Nhập tin nhắn…" aria-label="Tin nhắn cho trợ lý"><button class="btn icon sm" aria-label="Gửi tin nhắn">${I(P.up)}</button></div></div>
+<div class="card mz"><nav class="mz-crumb" aria-label="Đường dẫn mẫu"><a href="#home">Trang chủ</a>${I(P.chev)}<span>…</span>${I(P.chev)}<span aria-current="page">Thanh toán</span></nav>
+${[['swap','Đổi hạn mức chuyển','Điều chỉnh số tiền chuyển tối đa mỗi ngày.'],['clock','Chuyển khoản định kỳ','Đặt lịch chuyển vào một ngày cố định.'],['bell','Thông báo giao dịch','Nhận tin khi có tiền vào hoặc ra.']].map(([i,t,d])=>`<a class="mz-item" href="#docs-card">${I(P[i])}<span><b>${t}</b><small>${d}</small></span>${I(P.chev)}</a>`).join('')}</div>`;
+const c6=`
+<div class="card mz"><div><h3>Thông báo</h3><p class="mz-sub">Chọn loại email và thông báo bạn muốn nhận.</p></div>
+${[['Giao dịch','Tiền vào, tiền ra và hoàn tiền.',1],['Bảo mật','Đăng nhập lạ và thay đổi tài khoản.',1],['Mốc mục tiêu','Khi đạt 25%, 50%, 75% và 100%.',0],['Bản tin tuần','Tóm tắt hoạt động mỗi thứ Hai.',0]].map(([t,d,c],k)=>`<label class="choice"><input class="check" type="checkbox"${c?' checked':''} aria-describedby="hm-n${k}"><span>${t}<span class="desc" id="hm-n${k}">${d}</span></span></label>`).join('')}
+ <button class="btn block">Lưu lựa chọn</button></div>
+<div class="card mz"><div class="mz-row"><div><h3>Lượng truy cập</h3><p class="mz-sub">418.200 lượt · Trường học</p></div><span class="badge success">+10%</span></div>
+ <div data-f2-chart="line"><script type="application/json">${J({labels:['T6','T7','T8','T9','T10','T11'],series:[{name:'Truy cập',values:[52,61,48,70,66,82]}],unit:'nghìn',height:150,area:true})}<\/script></div></div>`;
+return `<section class="mz-sec" aria-labelledby="mz-t"><h2 class="sr-only" id="mz-t">Ví dụ giao diện dựng bằng F2 UI</h2><div class="mz-grid">
+<div class="mz-col mz-edge" inert>${c1}</div><div class="mz-col">${c2}</div><div class="mz-col">${c3}</div><div class="mz-col">${c4}</div><div class="mz-col">${c5}</div><div class="mz-col mz-edge" inert>${c6}</div>
+</div></section>
+<dialog class="dialog" id="hm-dlg" aria-labelledby="hm-dlg-t"><div class="hd"><h2 id="hm-dlg-t">Xóa dự án?</h2><button class="x" data-f2-close aria-label="Đóng">${I(P.x)}</button></div><div class="bd"><p>Dự án “Quản lý bay” và toàn bộ dữ liệu sẽ bị xóa. Không thể hoàn tác.</p></div><div class="ft"><button class="btn outline" data-f2-close>Hủy</button><button class="btn destructive" data-f2-close>Xóa dự án</button></div></dialog>`}
 function home(){CUR='';document.getElementById('app').innerHTML=`<main class="wrap home" id="main" tabindex="-1"><section class="hero"><a class="pill" href="#docs-token">Token đọc từ bảng biến Figma ›</a><h1>Từ bảng biến Figma đến giao diện chạy được</h1><p>F2 UI dựng từ 1.007 biến thiết kế của F2 Design System, có chế độ sáng và tối. Hiện có 14 thành phần đã dựng bằng HTML và CSS.</p><div class="cta"><a class="btn lg" href="#docs-gioi-thieu" style="text-decoration:none">Bắt đầu</a><a class="btn outline lg" href="#docs-button" style="text-decoration:none">Xem thành phần</a></div></section>
- <div class="shot"><div class="tb"><i></i><i></i><i></i></div><div class="ct"><div class="sd"><b style="padding:4px 10px 8px">Console</b><a class="on" href="#">Tổng quan</a><a href="#">Dự án</a><a href="#">Báo cáo</a><a href="#">Thành viên</a></div><div class="bd"><div class="g4"><div class="card"><span class="muted" style="color:var(--muted-foreground)">Dự án</span><span class="n">24</span></div><div class="card"><span class="muted" style="color:var(--muted-foreground)">Quá hạn</span><span class="n">7</span></div><div class="card"><span class="muted" style="color:var(--muted-foreground)">Thành viên</span><span class="n">58</span></div><div class="card"><span class="muted" style="color:var(--muted-foreground)">Hoàn thành</span><span class="n">86%</span></div></div><div class="tabs" style="width:max-content"><button aria-selected="true">Tất cả</button><button>Trễ hạn</button></div><table><thead><tr><th>Dự án</th><th>Phụ trách</th><th>Trạng thái</th></tr></thead><tbody><tr><td>Quản lý bay</td><td>Duy Anh</td><td><span class="badge">Đang chạy</span></td></tr><tr><td>Xét nghiệm</td><td>Lan Nguyễn</td><td><span class="badge secondary">Chờ duyệt</span></td></tr><tr><td>Tuyển sinh</td><td>Minh Hoàng</td><td><span class="badge destructive">Trễ hạn</span></td></tr></tbody></table></div></div></div>
- <section class="chain" aria-labelledby="ch-t"><h2 id="ch-t">Đổi một màu gốc, cả hệ thống đổi theo</h2><p>Màu thương hiệu đi qua ba tầng token rồi mới tới thành phần. Chọn một màu để xem.</p><div class="sw" id="homeSw" role="group" aria-label="Màu thương hiệu"></div><div class="trail" id="trail" aria-hidden="true"><code>--blue-11</code><span>→</span><code>--button-primary</code><span>→</span><code>--primary</code><span>→</span><code>.btn</code></div><div class="chainpv"><button class="btn">Lưu thay đổi</button><button class="btn outline">Hủy</button><span class="badge">Mới</span><button class="switch" role="switch" aria-checked="true" aria-label="Thông báo"></button><div class="tabs"><button aria-selected="true">Tổng quan</button><button>Báo cáo</button></div></div></section></main>`;$('#topnav a.on')?.classList.remove('on');document.title='F2 UI';
+ ${mosaic()}
+ <section class="chain" aria-labelledby="ch-t"><h2 id="ch-t">Đổi một màu gốc, cả hệ thống đổi theo</h2><p>Màu thương hiệu đi qua ba tầng token rồi mới tới thành phần. Chọn một màu để xem.</p><div class="sw" id="homeSw" role="group" aria-label="Màu thương hiệu"></div><div class="trail" id="trail" aria-hidden="true"><code>--blue-11</code><span>→</span><code>--button-primary</code><span>→</span><code>--primary</code><span>→</span><code>.btn</code></div><div class="chainpv"><button class="btn">Lưu thay đổi</button><button class="btn outline">Hủy</button><span class="badge">Mới</span><button class="switch" role="switch" aria-checked="true" aria-label="Thông báo"></button><div class="tabs"><button aria-selected="true">Tổng quan</button><button>Báo cáo</button></div></div></section></main>`;$('#topnav a.on')?.classList.remove('on');document.title='F2 UI';window.F2UI&&F2UI.init($('#app'));window.F2Chart&&F2Chart.init($('#app'));
  const drawHome=()=>{const el=$('#homeSw');el.innerHTML='';window.F2_BRANDS.forEach(f=>{const b=document.createElement('button');b.style.background=`var(--${f}-9)`;b.title=f;b.setAttribute('aria-label','Màu thương hiệu '+f);b.setAttribute('aria-pressed',BRAND.b===f);b.onclick=()=>{BRAND.b=f;applyBrand();drawHome()};el.appendChild(b)});trailUpdate()};drawHome();
  $$('.chainpv .switch').forEach(s=>s.onclick=()=>s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true'));
  $$('.chainpv .tabs button').forEach(b=>b.onclick=()=>$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-selected',x===b)))}
