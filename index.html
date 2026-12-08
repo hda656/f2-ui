@@ -1540,12 +1540,12 @@ dialog.pal{border:1px solid var(--border);border-radius:var(--radius-2xl);backgr
 .mz-person{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}.mz-person b{display:block;font-weight:600}.mz-person small{color:var(--muted-foreground)}
 .mz-ico{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;color:var(--muted-foreground)}
 .mz-msg{max-width:85%;padding:8px 10px;border-radius:var(--radius-lg);background:var(--muted)}.mz-msg.me{justify-self:end;background:var(--primary);color:var(--primary-foreground)}
-.mz-send{display:flex;gap:8px}.mz-send .input{flex:1;min-width:0}
+.mz-chatlog{display:grid;gap:12px}.mz-send{display:flex;gap:8px;margin:0}.mz-send .input{flex:1;min-width:0}
 .mz .f2c-table,.mz .f2c-legend{display:none}
 @media(max-width:1240px){.mz-grid{grid-template-columns:repeat(3,280px)}.mz-col:first-child,.mz-col:last-child{display:none}}
 @media(max-width:640px){.mz-sec{width:auto;margin:16px 0;max-height:1500px;-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent);mask-image:linear-gradient(to bottom,#000 88%,transparent)}.mz-grid{grid-template-columns:minmax(0,1fr)}.mz-col:nth-child(n+3){display:none}}
 .langb{width:auto;min-width:32px;padding:0 8px;font:600 12px var(--mono)}
-.mz-grid,.mz-grid *{cursor:default}.mz-grid{user-select:none}
+.mz-sent{display:none}.mz-done .mz-sent{display:inline}.mz-done .mz-go{display:none}
 .mz{transition:border-color .15s,box-shadow .15s}.mz:hover{border-color:var(--border-strong-01)}
 .mz-pos{font-weight:600}
 /* trang Danh mục */
@@ -2335,7 +2335,7 @@ const c2=`
  <div class="field"><label for="hm-to">${T('Recipient','Người nhận')}</label><input class="input" id="hm-to" value="${T('Jordan Lee','Nguyễn Minh Anh')}"></div>
  <div class="mz-2"><div class="field"><label for="hm-amt">${T('Amount','Số tiền')}</label><input class="input" id="hm-amt" value="${T('$250.00','2.500.000')}"></div><div class="field"><label for="hm-from">${T('From','Từ')}</label><select class="input" id="hm-from"><option>${T('Checking','Thanh toán')}</option></select></div></div>
  <label class="choice"><input class="check" type="checkbox" checked> ${T('Save as recurring','Lưu thành định kỳ')}</label>
- <button class="btn block">${T('Send money','Chuyển tiền')}</button></div>
+ <button class="btn block" type="button" id="hm-send"><span class="mz-go">${T('Send money','Chuyển tiền')}</span><span class="mz-sent">${T('Sent ✓','Đã chuyển ✓')}</span></button><p class="sr-only" role="status" id="hm-st"></p></div>
 <div class="card mz">${head(T('Recent transactions','Giao dịch gần đây'),'')}
  <div class="mz-list">${[[T('Coffee House','Cà phê Phố'),T('Today, 08:14','Hôm nay, 08:14'),T('−$4.80','−55.000 đ')],[T('Salary · Acme Co.','Lương · Công ty F2'),T('Yesterday','Hôm qua'),T('+$5,200.00','+52.000.000 đ')],[T('Electricity bill','Tiền điện'),T('Nov 28','28/11'),T('−$86.40','−864.000 đ')],[T('Grocery Mart','Siêu thị'),T('Nov 27','27/11'),T('−$142.15','−1.421.500 đ')]].map(([a,b,c])=>`<div class="mz-row"><span><b>${a}</b><small class="mz-sub">${b}</small></span><span class="num${c[0]==='+'?' mz-pos':''}">${c}</span></div>`).join('')}</div></div>`;
 const c3=`
@@ -2354,20 +2354,26 @@ ${[[T('Transactions','Giao dịch'),T('Deposits, withdrawals and refunds.','Ti�
 const c5=`
 <div class="card mz">${head(T('Portfolio value','Giá trị danh mục'),T('$86,420 · 6 months','2,16 tỷ đ · 6 tháng'),`<span class="badge secondary">+10%</span>`)}
  <div data-f2-chart="line"><script type="application/json">${J({labels:M,series:[{name:T('Portfolio','Danh mục'),values:LANG==='vi'?[1.96,2.01,1.94,2.08,2.05,2.16]:[78.4,80.2,77.6,83.1,82.0,86.4]}],unit:T('k USD','tỷ đ'),height:150,area:true})}<\/script></div></div>
-<div class="card mz">${head(T('Finance assistant','Trợ lý tài chính'),T('Ask about spending or bills','Hỏi về chi tiêu, hóa đơn'),`<button class="btn ghost icon sm" aria-label="${T('New chat','Cuộc trò chuyện mới')}">${I(P.refresh)}</button>`)}
- <div class="mz-msg me">${T('How much did I spend on dining in November?','Tháng 11 tôi chi bao nhiêu cho ăn uống?')}</div><div class="mz-msg them">${T('$412.30 across 14 transactions, 8% less than October.','4,1 triệu đ qua 14 giao dịch, ít hơn tháng 10 khoảng 8%.')}</div>
- <div class="mz-send"><input class="input" placeholder="${T('Ask a question…','Nhập câu hỏi…')}" aria-label="${T('Message','Tin nhắn')}"><button class="btn icon sm" aria-label="${T('Send','Gửi')}">${I(P.up)}</button></div></div>`;
-return `<section class="mz-sec" aria-labelledby="mz-t"><h2 class="sr-only" id="mz-t">${T('Example screens built with F2 UI','Ví dụ giao diện dựng bằng F2 UI')}</h2><div class="mz-grid" aria-hidden="true">
+<div class="card mz">${head(T('Finance assistant','Trợ lý tài chính'),T('Ask about spending or bills','Hỏi về chi tiêu, hóa đơn'),`<button class="btn ghost icon sm" type="button" id="hm-new" aria-label="${T('New chat','Cuộc trò chuyện mới')}">${I(P.refresh)}</button>`)}
+ <div class="mz-chatlog" id="hm-log" aria-live="polite"><div class="mz-msg me">${T('How much did I spend on dining in November?','Tháng 11 tôi chi bao nhiêu cho ăn uống?')}</div><div class="mz-msg them">${T('$412.30 across 14 transactions, 8% less than October.','4,1 triệu đ qua 14 giao dịch, ít hơn tháng 10 khoảng 8%.')}</div></div>
+ <form class="mz-send" id="hm-chat"><input class="input" id="hm-q" autocomplete="off" placeholder="${T('Ask a question…','Nhập câu hỏi…')}" aria-label="${T('Message','Tin nhắn')}"><button class="btn icon sm" aria-label="${T('Send','Gửi')}">${I(P.up)}</button></form></div>`;
+return `<section class="mz-sec" aria-labelledby="mz-t"><h2 class="sr-only" id="mz-t">${T('Example screens built with F2 UI','Ví dụ giao diện dựng bằng F2 UI')}</h2><div class="mz-grid">
 <div class="mz-col">${c1}</div><div class="mz-col">${c2}</div><div class="mz-col">${c3}</div><div class="mz-col">${c4}</div><div class="mz-col">${c5}</div>
 </div></section>`}
-function mzLock(){const g=$('.mz-grid');if(!g)return;
- $$('a,button,input,select,textarea',g).forEach(e=>{e.tabIndex=-1;if(e.matches('input,textarea'))e.readOnly=true});
- ['click','mousedown','keydown','change','submit','dblclick'].forEach(t=>g.addEventListener(t,e=>{e.preventDefault();e.stopPropagation()},true))}
+function mzLock(){const g=$('.mz-grid');if(!g)return;const T=(e,v)=>LANG==='vi'?v:e;
+
+ const sb=$('#hm-send');if(sb)sb.onclick=()=>{if(sb.classList.contains('mz-done'))return;sb.classList.add('mz-done');$('#hm-st').textContent=T('Money sent','Đã chuyển tiền');setTimeout(()=>{sb.classList.remove('mz-done');$('#hm-st').textContent=''},1800)};
+ const log=$('#hm-log'),first=log&&log.innerHTML,q=$('#hm-q');
+ const msg=(c,t)=>{const d=document.createElement('div');d.className='mz-msg '+c;d.textContent=t;log.appendChild(d);while(log.children.length>4)log.firstElementChild.remove()};
+ const ans=[T('Your largest bill this month is electricity at $86.40.','Hóa đơn lớn nhất tháng này là tiền điện, 864.000 đ.'),T('You are 12% under your grocery budget so far.','Bạn đang chi ít hơn ngân sách đi chợ 12%.'),T('Next payout of $12,112.90 arrives on Dec 12.','Khoản chi trả 121.129.000 đ sẽ về vào 12/12.')];let k=0;
+ const cf=$('#hm-chat');if(cf)cf.onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(!v)return;msg('me',v);q.value='';setTimeout(()=>msg('them',ans[k++%ans.length]),500)};
+ const nw=$('#hm-new');if(nw)nw.onclick=()=>{log.innerHTML=first;k=0;q.focus()};
+ $$('form',g).forEach(f=>f.addEventListener('submit',e=>e.preventDefault()))}
 function home(){CUR='';const T=(e,v)=>LANG==='vi'?v:e;document.getElementById('app').innerHTML=`<main class="wrap home" id="main" tabindex="-1"><section class="hero"><a class="pill" href="#docs-token">${T('Tokens read straight from Figma variables ›','Token đọc từ bảng biến Figma ›')}</a><h1>${T('From Figma variables to a working interface','Từ bảng biến Figma đến giao diện chạy được')}</h1><p>${T('F2 UI is built from the 1,007 design variables of the F2 Design System, in light and dark. 14 components and 19 blocks, written in plain HTML and CSS.','F2 UI dựng từ 1.007 biến thiết kế của F2 Design System, có chế độ sáng và tối. 14 thành phần và 19 khối, viết bằng HTML và CSS thuần.')}</p><div class="cta"><a class="btn lg" href="#docs-gioi-thieu" style="text-decoration:none">${T('Get started','Bắt đầu')}</a><a class="btn outline lg" href="#docs-khoi-mau" style="text-decoration:none">${T('Browse blocks','Xem Blocks')}</a></div></section>
  ${mosaic()}
  <section class="chain" aria-labelledby="ch-t"><h2 id="ch-t">${T('Change one base colour, the whole system follows','Đổi một màu gốc, cả hệ thống đổi theo')}</h2><p>${T('The brand colour passes through three token layers before it reaches a component. Pick a colour to see it.','Màu thương hiệu đi qua ba tầng token rồi mới tới thành phần. Chọn một màu để xem.')}</p><div class="sw" id="homeSw" role="group" aria-label="${T('Brand colour','Màu thương hiệu')}"></div><div class="trail" id="trail" aria-hidden="true"><code>--blue-11</code><span>→</span><code>--button-primary</code><span>→</span><code>--primary</code><span>→</span><code>.btn</code></div><div class="chainpv"><button class="btn">${T('Save changes','Lưu thay đổi')}</button><button class="btn outline">${T('Cancel','Hủy')}</button><span class="badge">${T('New','Mới')}</span><button class="switch" role="switch" aria-checked="true" aria-label="${T('Notifications','Thông báo')}"></button><div class="tabs"><button aria-selected="true">${T('Overview','Tổng quan')}</button><button>${T('Reports','Báo cáo')}</button></div></div></section></main>`;$('#topnav a.on')?.classList.remove('on');document.title='F2 UI';window.F2UI&&F2UI.init($('#app'));window.F2Chart&&F2Chart.init($('#app'));mzLock();
  const drawHome=()=>{const el=$('#homeSw');el.innerHTML='';window.F2_BRANDS.forEach(f=>{const b=document.createElement('button');b.style.background=`var(--${f}-9)`;b.title=f;b.setAttribute('aria-label',T('Brand colour ','Màu thương hiệu ')+f);b.setAttribute('aria-pressed',BRAND.b===f);b.onclick=()=>{BRAND.b=f;applyBrand();drawHome()};el.appendChild(b)});trailUpdate()};drawHome();
- $$('.chainpv .switch').forEach(s=>s.onclick=()=>s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true'));
+
  $$('.chainpv .tabs button').forEach(b=>b.onclick=()=>$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-selected',x===b)))}
 /* ===== NGÔN NGỮ: tiếng Anh mặc định, đổi sang tiếng Việt; lưu ở localStorage['f2-lang'] ===== */
 function langChrome(){const T=(e,v)=>LANG==='vi'?v:e;root.lang=LANG;
