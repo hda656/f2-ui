@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dashboard-02",
+  "type": "registry:block",
+  "title": "Bảng điều khiển thanh trên",
+  "description": "Thanh điều hướng trên, biểu đồ cột và danh sách hoạt động.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json"
+  ],
+  "files": [
+    {
+      "path": "blocks/dashboard-02.html",
+      "type": "registry:page",
+      "target": "f2-ui/blocks/dashboard-02.html",
+      "content": "<!doctype html>\n<html lang=\"vi\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Bảng điều khiển thanh trên · F2 UI Blocks</title>\n<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d74ce%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EF2%3C/text%3E%3C/svg%3E\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap\" rel=\"stylesheet\">\n<link rel=\"stylesheet\" href=\"../tokens.css\"><link rel=\"stylesheet\" href=\"../components.css\">\n<script>(function(){var q=new URLSearchParams(location.search),e=document.documentElement,m=q.get('theme');if(!m){try{m=localStorage.getItem('f2-theme')}catch(x){}}var d=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light';var b=q.get('b'),n=q.get('n'),ok=/^[a-z]+$/;for(var i=1;i<=12;i++){if(b&&ok.test(b)&&b!=='blue')e.style.setProperty('--blue-'+i,'var(--'+b+'-'+i+')');if(n&&ok.test(n)&&n!=='gray')e.style.setProperty('--gray-'+i,'var(--'+n+'-'+i+')')}})();</script>\n</head><body class=\"blk-page\">\n<div class=\"blk-main\" style=\"min-height:100vh\">\n  <header class=\"blk-top\"><span class=\"blk-logo\" aria-hidden=\"true\">F2</span><b>E-Menu</b>\n    <nav aria-label=\"Điều hướng chính\"><a href=\"#\" aria-current=\"page\">Tổng quan</a><a href=\"#\">Đơn hàng</a><a href=\"#\">Thực đơn</a><a href=\"#\">Bàn</a><a href=\"#\">Báo cáo</a></nav>\n    <span style=\"flex:1\"></span><span class=\"avatar\" aria-hidden=\"true\">TM</span>\n  </header>\n  <main class=\"blk-body\">\n    <h1>Tổng quan hôm nay</h1>\n    <div class=\"blk-stats\">\n      <div class=\"card sm\"><span class=\"desc\">Đơn hôm nay</span><b class=\"blk-n\">187</b></div>\n      <div class=\"card sm\"><span class=\"desc\">Đang chế biến</span><b class=\"blk-n\">12</b></div>\n      <div class=\"card sm\"><span class=\"desc\">Chờ thanh toán</span><b class=\"blk-n\">7</b></div>\n      <div class=\"card sm\"><span class=\"desc\">Doanh thu</span><b class=\"blk-n\">46,8 tr</b></div>\n    </div>\n    <div class=\"blk-grid2\">\n      <div class=\"card\"><h2>Doanh thu 6 tháng</h2>\n        <div data-f2-chart=\"bar\"><script type=\"application/json\">{\"name\":\"Doanh thu\",\"labels\":[\"T6\",\"T7\",\"T8\",\"T9\",\"T10\",\"T11\"],\"values\":[312,348,336,402,389,451],\"unit\":\"triệu đồng\",\"height\":220}</script></div>\n      </div>\n      <div class=\"card\"><h2>Hoạt động gần đây</h2>\n        <div>\n          <div class=\"blk-li\"><span><b>Bàn 03 gọi thêm món</b><small>2 phút trước</small></span><span class=\"badge \">Mới</span></div>\n          <div class=\"blk-li\"><span><b>Đơn #1047 đã thanh toán</b><small>9 phút trước</small></span><span class=\"badge success\">Xong</span></div>\n          <div class=\"blk-li\"><span><b>Bàn 11 yêu cầu hóa đơn</b><small>12 phút trước</small></span><span class=\"badge warning\">Chờ</span></div>\n          <div class=\"blk-li\"><span><b>Hết nguyên liệu: chanh</b><small>20 phút trước</small></span><span class=\"badge destructive\">Thiếu</span></div>\n        </div>\n      </div>\n    </div>\n  </main>\n</div>\n<script src=\"../f2-ui.js\"></script><script src=\"../f2-charts.js\"></script>\n</body></html>\n"
+    }
+  ]
+}

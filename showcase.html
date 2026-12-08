@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Showcase · F2 UI</title>
+<title>Tạo theme · F2 UI</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d74ce%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EF2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet"><style>/* F2 Design System — tokens.css
  * Sinh từ BẢNG BIẾN THẬT của file Figma (đọc 08/12/2026). Đừng sửa tay: sửa trong Figma rồi chạy lại build-tokens.mjs.
@@ -1366,6 +1366,68 @@ dialog.dialog{position:fixed}
 .blk-empty .desc{max-width:40ch}.blk-empty .blk-actions{justify-content:center;margin-top:8px}
 .blk-ico{width:48px;height:48px;border-radius:var(--radius-xl);display:grid;place-items:center;background:var(--layer-accent-01);color:var(--text-secondary);font-size:22px}
 @container (max-width:480px){.blk-toolbar .btn,.blk-toolbar select.input{flex:1 1 100%}.blk-pager{justify-content:center}}
+
+/* ===== Khối trang (Blocks): khung ứng dụng, thanh bên, trang đăng nhập/đăng ký =====
+   Dùng cho thư viện Blocks. Mỗi khối là một trang đầy đủ, đặt class blk-page lên <body>. */
+.blk-page{margin:0;min-height:100vh;background:var(--background);color:var(--foreground);font-family:var(--font-sans)}
+.blk-ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.blk-logo{width:28px;height:28px;border-radius:var(--radius-lg);background:var(--primary);color:var(--primary-foreground);display:grid;place-items:center;font:700 12px var(--font-sans);flex:none}
+.blk-app{display:flex;min-height:100vh;container-type:inline-size;position:relative}
+.blk-sb{width:240px;flex:none;display:flex;flex-direction:column;gap:2px;padding:12px;border-right:1px solid var(--sidebar-border);background:var(--sidebar);color:var(--sidebar-foreground)}
+.blk-sb .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 12px;font-weight:600;font-size:14px;line-height:18px}.blk-sb .brand small{display:block;font-weight:400;color:var(--muted-foreground);font-size:12px}
+.blk-sb .lbl{font-size:12px;font-weight:600;color:var(--muted-foreground);padding:12px 8px 4px}
+.blk-sb a,.blk-sb summary{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 8px;border-radius:var(--radius-md);color:inherit;text-decoration:none;font-size:14px;cursor:pointer}
+.blk-sb a:hover,.blk-sb summary:hover{background:var(--sidebar-accent)}
+.blk-sb a[aria-current=page]{background:var(--sidebar-accent);color:var(--sidebar-accent-foreground);font-weight:600}
+.blk-sb a:focus-visible,.blk-sb summary:focus-visible,.blk-menu:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+.blk-sb summary{list-style:none}.blk-sb summary::-webkit-details-marker{display:none}
+.blk-sb .chev{margin-left:auto;transition:transform .15s}.blk-sb details[open]>summary .chev{transform:rotate(90deg)}
+.blk-sb .count{margin-left:auto;font-size:12px;color:var(--muted-foreground)}
+.blk-sub{display:grid;gap:2px;margin:2px 0 4px 15px;padding-left:10px;border-left:1px solid var(--sidebar-border)}
+.blk-sub a{min-height:28px;font-size:13px;color:var(--muted-foreground)}.blk-sub a[aria-current=page]{color:var(--sidebar-accent-foreground)}
+.blk-sb .foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 6px 2px;border-top:1px solid var(--sidebar-border);font-size:13px;line-height:16px}.blk-sb .foot small{display:block;color:var(--muted-foreground);font-size:12px}
+.blk-ws{display:flex;align-items:center;gap:10px;width:100%;padding:6px;border:1px solid var(--sidebar-border);border-radius:var(--radius-lg);background:var(--background);color:inherit;font:inherit;font-size:13px;line-height:16px;text-align:left;cursor:pointer;margin-bottom:8px}.blk-ws small{display:block;color:var(--muted-foreground);font-size:12px}
+.blk-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.blk-hdr{min-height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--border)}
+.blk-hdr .crumb{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted-foreground)}.blk-hdr .crumb b{color:var(--foreground);font-weight:600}
+.blk-hdr .sp{flex:1}
+.blk-menu{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:var(--radius-md);background:transparent;color:var(--foreground);cursor:pointer}.blk-menu:hover{background:var(--accent)}
+.blk-body{padding:20px;display:grid;gap:16px;align-content:start}
+.blk-body h1{font:600 22px/28px var(--font-heading,var(--font-sans));margin:0;letter-spacing:-.01em}
+.blk-ph{border-radius:var(--radius-xl);min-height:140px;background:var(--muted)}
+.blk-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.blk-grid2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.blk-li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border-subtle-01)}.blk-li:first-of-type{border-top:0}.blk-li b{display:block;font-weight:600}.blk-li small{color:var(--muted-foreground)}.blk-li .badge{margin-left:auto}
+/* thu gọn thành biểu tượng */
+.blk-app.is-mini .blk-sb{width:60px;align-items:center}.blk-app.is-mini .blk-sb .t,.blk-app.is-mini .blk-sb .lbl,.blk-app.is-mini .blk-sb .chev,.blk-app.is-mini .blk-sb .count{display:none}.blk-app.is-mini .blk-sb a{width:36px;justify-content:center;padding:0}
+/* nổi (inset) */
+.blk-app.is-float{background:var(--layer-01);padding:8px;gap:8px}.blk-app.is-float .blk-sb{border:1px solid var(--sidebar-border);border-radius:var(--radius-xl)}.blk-app.is-float .blk-main{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--background)}
+/* thanh bên phải */
+.blk-app.is-right{flex-direction:row-reverse}.blk-app.is-right .blk-sb{border-right:0;border-left:1px solid var(--sidebar-border)}
+/* thanh trên */
+.blk-top{display:flex;align-items:center;gap:20px;min-height:56px;padding:0 20px;border-bottom:1px solid var(--border)}.blk-top nav{display:flex;gap:2px;overflow-x:auto}.blk-top nav a{padding:6px 10px;border-radius:var(--radius-md);color:var(--muted-foreground);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}.blk-top nav a:hover{color:var(--foreground)}.blk-top nav a[aria-current=page]{color:var(--foreground);background:var(--accent)}
+.blk-top nav a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+/* trang đăng nhập / đăng ký */
+.blk-authpage{min-height:100vh;display:grid;place-items:center;align-content:center;gap:20px;padding:24px;box-sizing:border-box}
+.blk-authpage.muted{background:var(--muted)}
+.blk-authpage .blk-brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.blk-split{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.blk-split>.blk-authpage{min-height:0}
+.blk-cover{background:var(--primary);color:var(--primary-foreground);padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.blk-cover .blk-logo{background:var(--primary-foreground);color:var(--primary)}
+.blk-cover blockquote{margin:0;font:500 20px/30px var(--font-sans);max-width:36ch}.blk-cover cite{display:block;margin-top:12px;font:400 14px/20px var(--font-sans);font-style:normal;opacity:.9}
+.blk-cover ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;font-size:15px;line-height:22px}.blk-cover li{display:flex;gap:10px}
+.blk-or{display:flex;align-items:center;gap:12px;color:var(--muted-foreground);font-size:12px}.blk-or::before,.blk-or::after{content:"";flex:1;height:1px;background:var(--border)}
+.blk-2col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.blk-otp{display:flex;gap:8px;justify-content:center}.blk-otp .input{width:44px;height:48px;padding:0;text-align:center;font:600 18px var(--font-mono)}
+.blk-steps{display:flex;gap:8px;list-style:none;padding:0;margin:0}.blk-steps li{flex:1;display:grid;gap:6px;font-size:12px;line-height:16px;color:var(--muted-foreground)}.blk-steps li::before{content:"";height:4px;border-radius:99px;background:var(--button-secondary)}.blk-steps li.done,.blk-steps li[aria-current]{color:var(--foreground)}.blk-steps li.done::before,.blk-steps li[aria-current]::before{background:var(--button-primary)}
+.blk-fine{font-size:12px;line-height:16px;color:var(--muted-foreground);text-align:center;margin:0}.blk-fine a,.blk-auth a{color:var(--foreground)}
+@container (max-width:760px){.blk-sb{display:none;position:absolute;inset:0 auto 0 0;z-index:5;box-shadow:0 8px 24px color-mix(in srgb,var(--base-black) 20%,transparent)}.blk-app.is-open .blk-sb{display:flex}.blk-app.is-mini .blk-sb{display:none}.blk-grid3,.blk-grid2{grid-template-columns:minmax(0,1fr)}.blk-app.is-float .blk-sb{inset:8px auto 8px 8px}}
+@container (min-width:761px){.blk-menu.only-sm{display:none}}
+@media (max-width:760px){.blk-split{grid-template-columns:1fr}.blk-cover{display:none}}
+@media (prefers-reduced-motion:reduce){.blk-sb .chev{transition:none}}
+.blk-auth h1{font:600 20px/26px var(--font-sans);margin:0}
+.blk-stats .badge{justify-self:start}
 </style>
 <style>
 html,body{height:100%}body{overflow:hidden}
@@ -1426,26 +1488,42 @@ html,body{height:100%}body{overflow:hidden}
 dialog{border:1px solid var(--border);border-radius:var(--radius-2xl);background:var(--card);color:var(--foreground);width:min(640px,92vw);padding:16px}
 dialog::backdrop{background:var(--misc-overlay)}dialog textarea{width:100%;height:280px;font:12px/16px var(--font-mono);background:var(--input);color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px}
 @media(max-width:900px){.shell{grid-template-columns:1fr;grid-template-rows:38vh minmax(0,1fr)}.panel{max-height:38vh;border-right:0;border-bottom:1px solid var(--border)}}
+.gl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font:600 12px/16px var(--font-sans);color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em}
+.lock{width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:var(--radius-md);background:transparent;color:var(--muted-foreground);cursor:pointer}.lock:hover{background:var(--accent);color:var(--foreground)}
+.lock svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lock .lk-c{display:none}.lock[aria-pressed=true]{color:var(--foreground);background:var(--accent)}.lock[aria-pressed=true] .lk-c{display:block}.lock[aria-pressed=true] .lk-o{display:none}
+.lock:focus-visible,.chip:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.prow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.prow code{flex:1 1 100%;font:500 12px/28px var(--font-mono);padding:0 8px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--background);color:var(--foreground);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:-16px;background:var(--layer-01);padding:10px 0 16px;border-top:1px solid var(--border)}
+#appRoot h1,#appRoot h2,#appRoot h3,#appRoot .side>b,#appRoot .topbar>b{font-family:var(--font-heading,var(--font-sans))}
+#appRoot.m-solid .side,#appRoot.m-solid .topbar{background:var(--gray-12);border-color:transparent;color:var(--gray-1)}
+#appRoot.m-solid .nav a{color:var(--gray-8)}#appRoot.m-solid .nav a:hover{background:color-mix(in srgb,var(--gray-1) 12%,transparent);color:var(--gray-1)}#appRoot.m-solid .nav a.on{background:color-mix(in srgb,var(--gray-1) 16%,transparent);color:var(--gray-1)}
+#appRoot.m-ghost .side,#appRoot.m-ghost .topbar{background:transparent}
+#appRoot.a-bold .nav a.on{background:var(--primary);color:var(--primary-foreground)}
 </style></head><body>
 <a class="skip" href="#panel">Bỏ qua tới nội dung</a>
 <header class="hdr">
  <a class="logo" href="index.html#home"><i>F2</i>F2 UI</a>
- <nav class="topnav" aria-label="Điều hướng chính"><a href="index.html#docs-gioi-thieu">Tài liệu</a><a href="index.html#docs-button">Thành phần</a><a href="index.html#docs-khoi-mau">Khối mẫu</a><a href="index.html#docs-bieu-do">Biểu đồ</a><a href="index.html#docs-theming">Giao diện</a><a href="index.html#docs-token">Màu sắc</a><a class="on" href="showcase.html" aria-current="page">Showcase</a></nav>
+ <nav class="topnav" aria-label="Điều hướng chính"><a href="index.html#docs-gioi-thieu">Tài liệu</a><a href="index.html#docs-button">Thành phần</a><a href="index.html#docs-khoi-mau">Blocks</a><a href="index.html#docs-bieu-do">Biểu đồ</a><a href="index.html#docs-danh-muc">Danh mục</a><a href="index.html#docs-token">Màu sắc</a><a href="showcase.html" class="on" aria-current="page">Tạo theme</a></nav>
 </header>
 <div class="shell">
 <aside class="panel" id="panel">
- <div><h1>F2 Design System</h1><p class="sub">Showcase · chỉnh theme và xem ngay trên giao diện. Dữ liệu là nội dung mẫu.</p></div>
- <div class="grp"><label>Mẫu theo dự án</label><div class="chips" id="presets"></div></div>
- <div class="grp"><label>Màu thương hiệu</label><div class="sw" id="brand"></div><div class="strip" id="stripB" style="margin-top:8px"></div></div>
- <div class="grp"><label>Màu trung tính</label><div class="chips" id="neutral"></div><div class="strip" id="stripN" style="margin-top:8px"></div></div>
- <div class="grp"><label>Chế độ màu</label><div class="chips" id="mode"></div></div>
- <div class="grp"><label>Bo góc</label><div class="chips" id="radius"></div></div>
- <div class="grp"><label>Mật độ</label><div class="chips" id="density"></div></div>
- <div class="grp"><label>Phông chữ</label><div class="chips" id="font"></div></div>
- <div class="grp"><label>Bố cục</label><div class="chips" id="layout"></div></div>
- <div class="grp"><label>Kiểu hiển thị dữ liệu</label><div class="chips" id="dview"></div></div>
- <div class="grp"><label>Thiết bị xem thử</label><div class="chips" id="device"></div></div>
- <div class="grp"><button class="btn block" id="exp">Xuất CSS của theme này</button></div>
+ <div><h1>Tạo bộ giao diện</h1><p class="sub">Chọn màu, phông, bo góc… xem ngay trên giao diện thật rồi lấy mã. Khóa mục muốn giữ, bấm Xáo ngẫu nhiên để thử phương án khác.</p></div>
+ <div class="grp"><div class="gl"><span id="gl-d">Mẫu theo dự án</span></div><div class="chips" id="presets" role="group" aria-labelledby="gl-d"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-brand">Màu thương hiệu</span><button class="lock" data-lock="brand" aria-pressed="false" aria-label="Khóa Màu thương hiệu" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="sw" id="brand" role="group" aria-labelledby="gl-brand"></div><div class="strip" id="stripB" style="margin-top:8px"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-neutral">Màu trung tính</span><button class="lock" data-lock="neutral" aria-pressed="false" aria-label="Khóa Màu trung tính" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="neutral" role="group" aria-labelledby="gl-neutral"></div><div class="strip" id="stripN" style="margin-top:8px"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-chart">Màu biểu đồ</span><button class="lock" data-lock="chart" aria-pressed="false" aria-label="Khóa Màu biểu đồ" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="chart" role="group" aria-labelledby="gl-chart"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-mode">Chế độ màu</span></div><div class="chips" id="mode" role="group" aria-labelledby="gl-mode"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-radius">Bo góc</span><button class="lock" data-lock="radius" aria-pressed="false" aria-label="Khóa Bo góc" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="radius" role="group" aria-labelledby="gl-radius"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-density">Mật độ</span><button class="lock" data-lock="density" aria-pressed="false" aria-label="Khóa Mật độ" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="density" role="group" aria-labelledby="gl-density"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-font">Phông chữ</span><button class="lock" data-lock="font" aria-pressed="false" aria-label="Khóa Phông chữ" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="font" role="group" aria-labelledby="gl-font"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-heading">Phông tiêu đề</span><button class="lock" data-lock="heading" aria-pressed="false" aria-label="Khóa Phông tiêu đề" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="heading" role="group" aria-labelledby="gl-heading"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-menu">Kiểu menu</span><button class="lock" data-lock="menu" aria-pressed="false" aria-label="Khóa Kiểu menu" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="menu" role="group" aria-labelledby="gl-menu"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-accent">Nhấn menu</span><button class="lock" data-lock="accent" aria-pressed="false" aria-label="Khóa Nhấn menu" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="accent" role="group" aria-labelledby="gl-accent"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-layout">Bố cục</span><button class="lock" data-lock="layout" aria-pressed="false" aria-label="Khóa Bố cục" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="layout" role="group" aria-labelledby="gl-layout"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-dview">Kiểu hiển thị dữ liệu</span><button class="lock" data-lock="dview" aria-pressed="false" aria-label="Khóa Kiểu hiển thị dữ liệu" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="dview" role="group" aria-labelledby="gl-dview"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-device">Thiết bị xem thử</span></div><div class="chips" id="device" role="group" aria-labelledby="gl-device"></div></div>
+ <div class="grp pre"><div class="gl"><span>Mã preset</span></div><div class="prow"><code id="pcode" title="Mã này nằm trên đường link, gửi link là người khác thấy đúng bộ giao diện này"></code><button class="btn outline sm" id="plink">Chép link</button><button class="btn outline sm" id="popen">Mở preset</button></div></div>
+ <div class="grp acts"><button class="btn outline" id="shuf">Xáo ngẫu nhiên</button><button class="btn" id="exp">Lấy mã</button></div>
 </aside>
 <main class="stage">
  <div class="top"><div class="tabs" id="tabs"><button aria-selected="true" data-v="app">Giao diện</button><button data-v="gal">Thành phần</button><button data-v="tok">Token</button></div><span class="muted" id="status" style="font-size:12px"></span></div>
@@ -1455,10 +1533,13 @@ dialog::backdrop{background:var(--misc-overlay)}dialog textarea{width:100%;heigh
   <div class="view" id="v-tok"><div class="gal" id="tokv"></div></div>
  </div>
 </main></div>
-<dialog id="dlg"><div class="stack" style="display:grid;gap:10px"><b>CSS ghi đè của theme hiện tại</b><span class="muted" style="font-size:12px">Dán sau tokens.css để dùng theme này. Giá trị lấy từ token F2, không có mã màu gõ tay.</span><textarea id="out" readonly></textarea><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn outline" id="cp">Sao chép</button><button class="btn" id="cl">Đóng</button></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dlg-t"><div style="display:grid;gap:12px"><div class="gl" style="margin:0"><b id="dlg-t" style="font-size:15px;text-transform:none;letter-spacing:0;color:var(--foreground)">Lấy mã bộ giao diện</b><button class="btn ghost icon sm" id="cl" aria-label="Đóng">✕</button></div>
+<div class="tabs" role="tablist" aria-label="Định dạng mã" id="ktabs"><button role="tab" aria-selected="true" data-k="f2">F2 (tokens.css)</button><button role="tab" aria-selected="false" data-k="shadcn">shadcn/ui</button><button role="tab" aria-selected="false" data-k="cli">Lệnh cài</button></div>
+<p class="muted" id="khint" style="font-size:12px;margin:0"></p><textarea id="out" readonly aria-label="Mã bộ giao diện"></textarea><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="cp">Sao chép</button></div></div></dialog>
+<dialog id="pdlg" aria-labelledby="pdlg-t"><form method="dialog" id="pform" style="display:grid;gap:12px"><b id="pdlg-t" style="font-size:15px">Mở preset</b><div class="field"><label for="pin">Dán mã preset hoặc đường link</label><input class="input" id="pin" placeholder="VD: 0b0010100000" autocomplete="off"><span class="err" id="perr" role="alert"></span></div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn outline" value="cancel" formnovalidate>Hủy</button><button class="btn" id="pok" value="ok">Mở</button></div></form></dialog>
 <script>window.F2_BRANDS=["amber","blue","bronze","brown","crimson","cyan","gold","grass","green","indigo","iris","jade","lime","mint","orange","pink","plum","purple","red","ruby","sky","teal","tomato","violet","yellow"];window.F2_NEUTRALS=["gray","slate","mauve","sage","sand","olive"];</script>
 <script>
-const $=s=>document.querySelector(s),root=document.documentElement;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const BR=window.F2_BRANDS,NE=window.F2_NEUTRALS;
 const VI={amber:'Hổ phách',blue:'Xanh dương',bronze:'Đồng',brown:'Nâu',crimson:'Đỏ thẫm',cyan:'Lơ',gold:'Vàng kim',grass:'Cỏ',green:'Xanh lá',indigo:'Chàm',iris:'Iris',jade:'Ngọc',lime:'Chanh',mint:'Bạc hà',orange:'Cam',pink:'Hồng',plum:'Mận',purple:'Tím',red:'Đỏ',ruby:'Ruby',sky:'Trời',teal:'Xanh ngọc',tomato:'Cà chua',violet:'Tím than',yellow:'Vàng'};
 const RADII={'Vuông':['2px','2px','4px'],'Chuẩn F2':['8px','6px','16px'],'Tròn':['14px','12px','24px']};
@@ -1499,12 +1580,18 @@ const PRESETS={
  'E-Menu':{scr:2,d:'emenu',brand:'red',neutral:'sand',radius:'Chuẩn F2',density:'Chuẩn F2',font:'Inter',layout:'Thanh trên',dview:'Kanban'},
  'FinPay':{scr:2,d:'fin',brand:'jade',neutral:'sage',radius:'Chuẩn F2',density:'Chuẩn F2',font:'Inter',layout:'Một cột',dview:'Danh sách'}
 };
-const st={d:'utm',brand:'blue',neutral:'gray',mode:'Sáng',radius:'Chuẩn F2',density:'Gọn',font:'Inter',layout:'Thanh bên',dview:'Bảng',device:'Máy tính',tab:'app',scr:0};
+const CHARTS={'Theo thương hiệu':null,'Xanh ngọc':'teal','Tím':'violet','Cam':'orange','Hồng':'pink','Trung tính':'gray'};
+const HEADS={'Như chữ thường':null,'Inter':FONTS['Inter'],'Be Vietnam Pro':FONTS['Be Vietnam Pro'],'Serif':FONTS['Serif'],'Mono':FONTS['Mono']};
+const MENUS={'Nền sáng':'','Nền đậm':'m-solid','Trong suốt':'m-ghost'},ACCENTS={'Nhẹ':'','Đậm':'a-bold'};
+const LOCK=new Set();
+const st={chart:'Theo thương hiệu',heading:'Như chữ thường',menu:'Nền sáng',accent:'Nhẹ',d:'utm',brand:'blue',neutral:'gray',mode:'Sáng',radius:'Chuẩn F2',density:'Gọn',font:'Inter',layout:'Thanh bên',dview:'Bảng',device:'Máy tính',tab:'app',scr:0};
 function chips(id,opts,key,labels){const el=$('#'+id);el.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.className='chip';b.textContent=labels?labels[o]||o:o;b.setAttribute('aria-pressed',st[key]===o);b.onclick=()=>{st[key]=o;apply()};el.appendChild(b)})}
 function steps(f){return Array.from({length:12},(_,i)=>`<i style="background:var(--${f}-${i+1})" title="${f}-${i+1}"></i>`).join('')}
 function themeVars(){const v={};for(let i=1;i<=12;i++){if(st.brand!=='blue')v['--blue-'+i]=`var(--${st.brand}-${i})`;if(st.neutral!=='gray')v['--gray-'+i]=`var(--${st.neutral}-${i})`}
  const r=RADII[st.radius];v['--radius-lg']=r[0];v['--radius-md']=r[1];v['--radius-2xl']=r[2];
- const d=DENS[st.density];v['--control-h']=d[0];v['--control-h-lg']=d[1];v['--font-sans']=FONTS[st.font];return v}
+ const d=DENS[st.density];v['--control-h']=d[0];v['--control-h-lg']=d[1];v['--font-sans']=FONTS[st.font];
+ const c=CHARTS[st.chart];if(c)[4,6,8,9,11].forEach((n,i)=>{v['--chart-0'+(i+1)]=`var(--${c}-${n})`;v['--chart-'+(i+1)]=`var(--${c}-${n})`});
+ if(HEADS[st.heading])v['--font-heading']=HEADS[st.heading];return v}
 /* ===== Màn hình theo dự án: mỗi mục điều hướng là một kiểu màn hình khác nhau ===== */
 DATA.emenu={name:'E-Menu · Nhà hàng',ent:'Đơn hàng',nav:[],
   stats:[['Đơn hôm nay','187'],['Đang chế biến','12'],['Chờ thanh toán','7'],['Doanh thu (triệu)','46,8']],
@@ -1593,13 +1680,37 @@ function apply(){
  $('#brand').innerHTML='';BR.forEach(f=>{const b=document.createElement('button');b.style.background=`var(--${f}-9)`;b.title=VI[f]||f;b.setAttribute('aria-pressed',st.brand===f);b.onclick=()=>{st.brand=f;apply()};$('#brand').appendChild(b)});
  $('#stripB').innerHTML=steps(st.brand);$('#stripN').innerHTML=steps(st.neutral);
  chips('neutral',NE,'neutral',{gray:'Xám',slate:'Slate',mauve:'Mauve',sage:'Sage',sand:'Cát',olive:'Olive'});
- chips('mode',['Sáng','Tối','Theo máy'],'mode');chips('radius',Object.keys(RADII),'radius');chips('density',Object.keys(DENS),'density');chips('font',Object.keys(FONTS),'font');chips('layout',Object.keys(LAYOUTS),'layout');chips('dview',Object.keys(DVIEWS),'dview');chips('device',Object.keys(DEVICES),'device');
+ chips('mode',['Sáng','Tối','Theo máy'],'mode');chips('radius',Object.keys(RADII),'radius');chips('density',Object.keys(DENS),'density');chips('font',Object.keys(FONTS),'font');chips('layout',Object.keys(LAYOUTS),'layout');chips('dview',Object.keys(DVIEWS),'dview');chips('device',Object.keys(DEVICES),'device');chips('chart',Object.keys(CHARTS),'chart');chips('heading',Object.keys(HEADS),'heading');chips('menu',Object.keys(MENUS),'menu');chips('accent',Object.keys(ACCENTS),'accent');
+ $('#appRoot').className=[MENUS[st.menu],ACCENTS[st.accent]].filter(Boolean).join(' ');
+ const code=encodeP();$('#pcode').textContent='--preset '+code;try{history.replaceState(null,'','#p='+code)}catch(e){}
+ $$('.lock').forEach(l=>l.setAttribute('aria-pressed',LOCK.has(l.dataset.lock)));
  const pe=$('#presets');pe.innerHTML='';Object.keys(PRESETS).forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',PRESETS[n].d===st.d);b.onclick=()=>{const p=PRESETS[n];Object.assign(st,{scr:p.scr,d:p.d,brand:p.brand,neutral:p.neutral,radius:p.radius,density:p.density,font:p.font,layout:p.layout,dview:p.dview});apply()};pe.appendChild(b)});
  $('#frame').style.width=DEVICES[st.device];$('#appRoot').innerHTML=appHTML();$('#gal').innerHTML=galHTML();$('#tokv').innerHTML=tokHTML();
  $('#status').textContent=`${DATA[st.d].name} · ${SCR[st.d][st.scr]?SCR[st.d][st.scr][0]:''} · ${VI[st.brand]||st.brand} · ${st.layout} · ${st.dview}`;
 }
 $('#appRoot').addEventListener('click',e=>{const a=e.target.closest('[data-scr]');if(!a)return;e.preventDefault();st.scr=+a.dataset.scr;apply()});
 $('#tabs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;st.tab=v;[...$('#tabs').children].forEach(b=>b.setAttribute('aria-selected',b===e.target));['app','gal','tok'].forEach(x=>$('#v-'+x).classList.toggle('on',x===v));if(v==='tok')$('#tokv').innerHTML=tokHTML()};
-$('#exp').onclick=()=>{$('#out').value=buildCSS();$('#dlg').showModal()};$('#cl').onclick=()=>$('#dlg').close();$('#cp').onclick=()=>{$('#out').select();navigator.clipboard&&navigator.clipboard.writeText($('#out').value)};
+const PK=[['d',()=>Object.keys(DATA)],['brand',()=>BR],['neutral',()=>NE],['chart',()=>Object.keys(CHARTS)],['radius',()=>Object.keys(RADII)],['density',()=>Object.keys(DENS)],['font',()=>Object.keys(FONTS)],['heading',()=>Object.keys(HEADS)],['menu',()=>Object.keys(MENUS)],['accent',()=>Object.keys(ACCENTS)],['layout',()=>Object.keys(LAYOUTS)],['dview',()=>Object.keys(DVIEWS)],['mode',()=>['Sáng','Tối','Theo máy']]];
+function encodeP(){return PK.map(([k,f])=>Math.max(0,f().indexOf(st[k])).toString(36)).join('')}
+function decodeP(c){c=String(c||'').trim().replace(/^.*[#&]p=/,'').replace(/^--preset\s*/,'');if(!/^[0-9a-z]+$/.test(c)||c.length!==PK.length)return null;const o={};for(let i=0;i<PK.length;i++){const L=PK[i][1](),n=parseInt(c[i],36);if(!(n<L.length))return null;o[PK[i][0]]=L[n]}return o}
+const SHN=["background","foreground","card","card-foreground","popover","popover-foreground","primary","primary-foreground","secondary","secondary-foreground","muted","muted-foreground","accent","accent-foreground","destructive","destructive-foreground","border","input","ring","sidebar","sidebar-foreground","sidebar-primary","sidebar-primary-foreground","sidebar-accent","sidebar-accent-foreground","sidebar-border","sidebar-ring","chart-1","chart-2","chart-3","chart-4","chart-5"];
+const SITE='https://hda656.github.io/f2-ui/';
+function probe(mode){const p=document.createElement('div');p.className=mode;p.style.cssText='position:absolute;width:0;height:0;overflow:hidden';Object.entries(themeVars()).forEach(([k,x])=>p.style.setProperty(k,x));document.body.appendChild(p);const cs=getComputedStyle(p),o={};SHN.forEach(n=>{const src=/^chart-\d$/.test(n)?(CHARTS[st.chart]?'--chart-0'+(6-n.slice(6)):'--viz-'+n.slice(6)):'--'+n;o[n]=cs.getPropertyValue(src).trim()});p.remove();return o}
+function shadCSS(){const L=probe('light'),D=probe('dark');const blk=(sel,V,r)=>sel+' {\n'+(r?'  --radius: '+RADII[st.radius][0]+';\n':'')+SHN.filter(n=>V[n]).map(n=>'  --'+n+': '+V[n]+';').join('\n')+'\n}';return '/* '+DATA[st.d].name+' — dán vào globals.css của dự án shadcn/ui (Tailwind v4) */\n'+blk(':root',L,1)+'\n\n'+blk('.dark',D)+'\n'}
+const KH={f2:'Dán sau tokens.css. Chỉ ghi đè những gì khác mặc định của F2; giá trị đều là token, không có mã màu gõ tay.',shadcn:'Dán vào globals.css của một dự án shadcn/ui bất kỳ. Giá trị đã giải mã cho cả sáng và tối.',cli:'Chạy trong thư mục dự án shadcn/ui. Lệnh chỉ cài màu (thương hiệu + trung tính); bo góc, phông và màu biểu đồ lấy ở tab shadcn/ui.'};
+function codeFor(k){if(k==='shadcn')return shadCSS();if(k==='cli')return 'npx shadcn@latest add '+SITE+'f2-ui/r/themes/'+st.brand+'-'+st.neutral+'.json\n';return buildCSS()}
+function showCode(k){$$('#ktabs [role=tab]').forEach(t=>{t.setAttribute('aria-selected',t.dataset.k===k);t.tabIndex=t.dataset.k===k?0:-1});$('#khint').textContent=KH[k];$('#out').value=codeFor(k);$('#dlg').dataset.k=k}
+$('#exp').onclick=()=>{showCode($('#dlg').dataset.k||'f2');$('#dlg').showModal()};$('#cl').onclick=()=>$('#dlg').close();
+$('#ktabs').onclick=e=>{const t=e.target.closest('[role=tab]');if(t)showCode(t.dataset.k)};
+$('#ktabs').onkeydown=e=>{const T=$$('#ktabs [role=tab]'),i=T.findIndex(t=>t.getAttribute('aria-selected')==='true');let n=null;if(e.key==='ArrowRight')n=(i+1)%T.length;if(e.key==='ArrowLeft')n=(i+T.length-1)%T.length;if(e.key==='Home')n=0;if(e.key==='End')n=T.length-1;if(n!==null){e.preventDefault();showCode(T[n].dataset.k);T[n].focus()}};
+const done=(btn,txt)=>{const o=btn.textContent;btn.textContent=txt;setTimeout(()=>btn.textContent=o,1400)};
+$('#cp').onclick=e=>{$('#out').select();navigator.clipboard&&navigator.clipboard.writeText($('#out').value);done(e.target,'Đã chép')};
+$('#plink').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(location.href);done(e.target,'Đã chép')};
+$('#popen').onclick=()=>{$('#pin').value='';$('#perr').textContent='';$('#pdlg').showModal()};
+$('#pform').onsubmit=e=>{if(e.submitter&&e.submitter.value==='cancel')return;const o=decodeP($('#pin').value);if(!o){e.preventDefault();$('#perr').textContent='Mã không hợp lệ. Mã gồm '+PK.length+' ký tự chữ và số, VD lấy từ ô Mã preset.';return}Object.assign(st,o,{scr:0});apply()};
+$('#panel').addEventListener('click',e=>{const l=e.target.closest('.lock');if(!l)return;const k=l.dataset.lock;LOCK.has(k)?LOCK.delete(k):LOCK.add(k);l.setAttribute('aria-pressed',LOCK.has(k))});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+$('#shuf').onclick=()=>{const R={brand:BR,neutral:NE,chart:Object.keys(CHARTS),radius:Object.keys(RADII),density:Object.keys(DENS),font:Object.keys(FONTS),heading:Object.keys(HEADS),menu:Object.keys(MENUS),accent:Object.keys(ACCENTS),layout:Object.keys(LAYOUTS),dview:Object.keys(DVIEWS)};Object.entries(R).forEach(([k,L])=>{if(!LOCK.has(k))st[k]=pick(L)});apply()};
+{const o=decodeP(location.hash);if(o)Object.assign(st,o)}
 apply();
 </script></body></html>

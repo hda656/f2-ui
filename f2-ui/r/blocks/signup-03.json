@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "signup-03",
+  "type": "registry:block",
+  "title": "Đăng ký nhiều bước",
+  "description": "Thanh tiến trình 3 bước, mỗi bước một nhóm thông tin.",
+  "categories": [
+    "signup"
+  ],
+  "registryDependencies": [
+    "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json"
+  ],
+  "files": [
+    {
+      "path": "blocks/signup-03.html",
+      "type": "registry:page",
+      "target": "f2-ui/blocks/signup-03.html",
+      "content": "<!doctype html>\n<html lang=\"vi\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Đăng ký nhiều bước · F2 UI Blocks</title>\n<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d74ce%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EF2%3C/text%3E%3C/svg%3E\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap\" rel=\"stylesheet\">\n<link rel=\"stylesheet\" href=\"../tokens.css\"><link rel=\"stylesheet\" href=\"../components.css\">\n<script>(function(){var q=new URLSearchParams(location.search),e=document.documentElement,m=q.get('theme');if(!m){try{m=localStorage.getItem('f2-theme')}catch(x){}}var d=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);e.classList.add(d?'dark':'light');e.style.colorScheme=d?'dark':'light';var b=q.get('b'),n=q.get('n'),ok=/^[a-z]+$/;for(var i=1;i<=12;i++){if(b&&ok.test(b)&&b!=='blue')e.style.setProperty('--blue-'+i,'var(--'+b+'-'+i+')');if(n&&ok.test(n)&&n!=='gray')e.style.setProperty('--gray-'+i,'var(--'+n+'-'+i+')')}})();</script>\n</head><body class=\"blk-page\">\n<div class=\"blk-authpage muted\">\n  <form class=\"card blk-auth\" onsubmit=\"event.preventDefault()\">\n    <ol class=\"blk-steps\" aria-label=\"Tiến trình đăng ký\"><li class=\"done\">1. Tài khoản</li><li aria-current=\"step\">2. Doanh nghiệp</li><li>3. Xác nhận</li></ol>\n    <div><h1>Thông tin doanh nghiệp</h1><p class=\"desc\">Bước 2 trên 3. Dùng để xuất hóa đơn.</p></div>\n    <div class=\"field\"><label for=\"s3-cty\">Tên doanh nghiệp</label><input class=\"input\" id=\"s3-cty\" autocomplete=\"organization\"></div>\n    <div class=\"field\"><label for=\"s3-mst\">Mã số thuế</label><input class=\"input\" id=\"s3-mst\" inputmode=\"numeric\"></div>\n    <div class=\"field\"><label for=\"s3-qm\">Quy mô</label><select class=\"input\" id=\"s3-qm\"><option>1–10 người</option><option>11–50 người</option><option>51–200 người</option><option>Trên 200 người</option></select></div>\n    <div class=\"blk-actions\"><button class=\"btn outline\" type=\"button\">Quay lại</button><button class=\"btn\">Tiếp tục</button></div>\n  </form>\n</div>\n<script src=\"../f2-ui.js\"></script><script src=\"../f2-charts.js\"></script>\n</body></html>\n"
+    }
+  ]
+}

@@ -88,7 +88,7 @@ Mã cập nhật theo màu bạn chọn ở trên. Bản **F2** dán sau `tokens
 
 ```
 
-Dùng nút **Showcase** trên thanh trên để chỉnh bo góc, mật độ, phông và bố cục theo từng dự án.
+Dùng trang [Tạo theme](showcase.html) để chỉnh bo góc, mật độ, phông và bố cục theo từng dự án.
 
 ---
 
@@ -221,82 +221,789 @@ Chart 5
 
 ---
 
-# Khối mẫu
+# Blocks
 
-Khối giao diện dựng sẵn bằng thành phần F2. Sao chép rồi sửa nội dung. Đổi bề rộng để xem trên máy tính bảng và điện thoại.
+19 khối giao diện dựng sẵn bằng thành phần F2. Mỗi khối là một trang đầy đủ: xem trước ở nhiều bề rộng, chép mã, mở tab mới hoặc cài bằng lệnh shadcn.
 
-## Đăng nhập[#](#docs-token)
+2
 
-```html
-<div class="blk-center">
-  <form class="card blk-auth" onsubmit="event.preventDefault()">
-    <div><h2>Đăng nhập</h2><p class="desc">Dùng email công ty để tiếp tục.</p></div>
-    <div class="field"><label for="bl-em">Email</label><input class="input" id="bl-em" type="email" autocomplete="email" placeholder="ten@congty.vn"></div>
-    <div class="field"><label for="bl-pw">Mật khẩu</label><input class="input" id="bl-pw" type="password" autocomplete="current-password"></div>
-    <label class="choice"><input class="check" type="checkbox"> Ghi nhớ đăng nhập</label>
-    <button class="btn block lg">Đăng nhập</button>
-    <button class="btn outline block lg" type="button">Đăng nhập bằng mã gửi qua email</button>
-  </form>
-</div>
-```
+6
 
-## Tổng quan số liệu[#](#docs-token)
+4
 
-```html
-<div class="blk-stack">
-  <div class="blk-stats">
-    <div class="card sm"><span class="desc">Doanh thu tháng</span><b class="blk-n">81 tr</b><span class="badge secondary">+17% so với T7</span></div>
-    <div class="card sm"><span class="desc">Đơn hàng</span><b class="blk-n">1.204</b><span class="badge secondary">+6%</span></div>
-    <div class="card sm"><span class="desc">Khách mới</span><b class="blk-n">312</b><span class="badge destructive">−4%</span></div>
-  </div>
-  <div class="card"><h2>Doanh thu 8 tháng</h2>
-    <div data-f2-chart="bar"><script type="application/json">{"name":"Doanh thu","unit":"triệu đồng","labels":["T1","T2","T3","T4","T5","T6","T7","T8"],"values":[42,51,47,63,58,72,69,81],"height":200}</script></div>
-  </div>
-</div>
-```
+3
 
-## Bảng có lọc[#](#docs-token)
+4
 
-```html
-<div class="card blk-stack">
-  <div class="blk-toolbar">
-    <label class="sr-only" for="bl-q">Tìm đơn hàng</label><input class="input" id="bl-q" type="search" placeholder="Tìm mã đơn, khách hàng…">
-    <label class="sr-only" for="bl-st">Trạng thái</label><select class="input" id="bl-st"><option value="">Tất cả trạng thái</option><option>Đang giao</option><option>Đã giao</option><option>Đã hủy</option></select>
-    <button class="btn">Tạo đơn</button>
-  </div>
-  <div class="table-wrap"><table><caption class="sr-only">Danh sách đơn hàng</caption>
-    <thead><tr><th scope="col">Mã đơn</th><th scope="col">Khách hàng</th><th scope="col">Trạng thái</th><th scope="col" class="num">Giá trị</th></tr></thead>
-    <tbody>
-      <tr><td><b>#1048</b></td><td>Nguyễn Minh An</td><td><span class="badge">Đang giao</span></td><td class="num">1.250.000đ</td></tr>
-      <tr><td><b>#1047</b></td><td>Trần Hải Bình</td><td><span class="badge secondary">Đã giao</span></td><td class="num">480.000đ</td></tr>
-      <tr><td><b>#1046</b></td><td>Lê Thu Cúc</td><td><span class="badge destructive">Đã hủy</span></td><td class="num">320.000đ</td></tr>
-    </tbody></table></div>
-  <nav class="blk-pager" aria-label="Phân trang"><span class="desc">1–3 trên 48 đơn</span><div><button class="btn outline sm" disabled>Trước</button> <button class="btn outline sm">Sau</button></div></nav>
-</div>
-```
+## Dashboard
 
-## Cài đặt[#](#docs-token)
+### Bảng điều khiển có thanh bên
 
-```html
-<form class="card blk-stack blk-settings" onsubmit="event.preventDefault()">
-  <div><h2>Cài đặt thông báo</h2><p class="desc">Chọn cách bạn muốn nhận cập nhật.</p></div>
-  <div class="blk-row"><div><b>Email hằng ngày</b><p class="desc">Tóm tắt hoạt động lúc 8 giờ sáng.</p></div><button class="switch" role="switch" aria-checked="true" aria-label="Email hằng ngày" type="button"></button></div>
-  <div class="blk-row"><div><b>Thông báo đẩy</b><p class="desc">Khi có người nhắc đến bạn.</p></div><button class="switch" role="switch" aria-checked="false" aria-label="Thông báo đẩy" type="button"></button></div>
-  <div class="field"><label for="bl-lang">Ngôn ngữ</label><select class="input" id="bl-lang"><option>Tiếng Việt</option><option>English</option></select></div>
-  <div class="blk-actions"><button class="btn outline" type="button">Hủy</button><button class="btn">Lưu thay đổi</button></div>
-</form>
-```
+dashboard-01
 
-## Trạng thái trống[#](#docs-token)
+Thanh bên, chỉ số, biểu đồ đường hai chuỗi và bảng dữ liệu.
 
-```html
-<div class="blk-empty">
-  <div class="blk-ico" aria-hidden="true">＋</div>
-  <h2>Chưa có dự án nào</h2>
-  <p class="desc">Tạo dự án đầu tiên để bắt đầu theo dõi công việc của nhóm.</p>
-  <div class="blk-actions"><button class="btn">Tạo dự án</button><button class="btn outline">Nhập từ Excel</button></div>
-</div>
-```
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Bảng điều khiển có thanh bên)
+
+Tệp
+
+- blocks/dashboard-01.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/dashboard-01.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-app"> <nav class="blk-sb" aria-label="Điều hướng chính"> <div class="brand"><span class="blk-logo" aria-hidden="true">F2</span><span class="t">UTM<small>Quản lý bay</small></span></div> <p class="lbl">Vận hành</p> <a href="#" aria-current="page"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span class="t">Tổng quan</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-6-20-6 4 6zM6 10h8"/></svg><span class="t">Chuyến bay</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span class="t">Vùng bay</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span class="t">Cảnh báo</span><span class="count">3</span></a> <p class="lbl">Quản trị</p> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-8 0v2M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="t">Đơn vị</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span class="t">Báo cáo</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="t">Cài đặt</span></a> <div class="foot"><span class="avatar" aria-hidden="true">NL</span><span class="t">Nguyễn Lan<small>lan@f2.vn</small></span></div> </nav> <main class="blk-main"> <header class="blk-hdr"><button class="blk-menu only-sm" type="button" aria-label="Mở thanh bên" onclick="this.closest('.blk-app').classList.toggle('is-open')"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="crumb" aria-label="Đường dẫn">UTM<svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b aria-current="page">Tổng quan</b></nav><span class="sp"></span><button class="btn sm">Tạo chuyến bay</button></header> <div class="blk-body"> <h1>Tổng quan</h1> <div class="blk-stats"> <div class="card sm"><span class="desc">Chuyến bay hôm nay</span><b class="blk-n">128</b><span class="badge ">+12%</span></div> <div class="card sm"><span class="desc">Đang bay</span><b class="blk-n">14</b><span class="badge secondary">Ổn định</span></div> <div class="card sm"><span class="desc">Chờ cấp phép</span><b class="blk-n">9</b><span class="badge warning">+3 hồ sơ</span></div> <div class="card sm"><span class="desc">Vi phạm vùng cấm</span><b class="blk-n">2</b><span class="badge destructive">−1 so với hôm qua</span></div> </div> <div class="card"><h2>Chuyến bay theo tháng</h2> <div data-f2-chart="line"><script type="application/json">{"labels":["T6","T7","T8","T9","T10","T11"],"series":[{"name":"Chuyến bay","values":[620,710,680,820,790,940]},{"name":"Bị từ chối","values":[40,38,52,33,30,26]}],"unit":"chuyến","height":220}</script></div> </div> <div class="card"> <h2>Chuyến bay gần đây</h2> <div class="table-wrap"><table><caption class="sr-only">Chuyến bay gần đây</caption> <thead><tr><th scope="col">Mã</th><th scope="col">Thiết bị</th><th scope="col">Đơn vị</th><th scope="col">Trạng thái</th></tr></thead> <tbody> <tr><td><b>FL-2041</b></td><td>DJI-M300 #07</td><td>Nông nghiệp A</td><td><span class="badge ">Đang bay</span></td></tr> <tr><td><b>FL-2042</b></td><td>EVO-II #02</td><td>Trắc địa Bắc</td><td><span class="badge secondary">Chờ cấp phép</span></td></tr> <tr><td><b>FL-2043</b></td><td>DJI-M30 #11</td><td>Điện lực Nam</td><td><span class="badge destructive">Bị từ chối</span></td></tr> <tr><td><b>FL-2044</b></td><td>Mavic-3 #05</td><td>Truyền thông X</td><td><span class="badge outline">Hoàn tất</span></td></tr> </tbody></table></div> </div> </div> </main> </div>
+
+### Bảng điều khiển thanh trên
+
+dashboard-02
+
+Thanh điều hướng trên, biểu đồ cột và danh sách hoạt động.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Bảng điều khiển thanh trên)
+
+Tệp
+
+- blocks/dashboard-02.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/dashboard-02.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-main" style="min-height:100vh"> <header class="blk-top"><span class="blk-logo" aria-hidden="true">F2</span><b>E-Menu</b> <nav aria-label="Điều hướng chính"><a href="#" aria-current="page">Tổng quan</a><a href="#">Đơn hàng</a><a href="#">Thực đơn</a><a href="#">Bàn</a><a href="#">Báo cáo</a></nav> <span style="flex:1"></span><span class="avatar" aria-hidden="true">TM</span> </header> <main class="blk-body"> <h1>Tổng quan hôm nay</h1> <div class="blk-stats"> <div class="card sm"><span class="desc">Đơn hôm nay</span><b class="blk-n">187</b></div> <div class="card sm"><span class="desc">Đang chế biến</span><b class="blk-n">12</b></div> <div class="card sm"><span class="desc">Chờ thanh toán</span><b class="blk-n">7</b></div> <div class="card sm"><span class="desc">Doanh thu</span><b class="blk-n">46,8 tr</b></div> </div> <div class="blk-grid2"> <div class="card"><h2>Doanh thu 6 tháng</h2> <div data-f2-chart="bar"><script type="application/json">{"name":"Doanh thu","labels":["T6","T7","T8","T9","T10","T11"],"values":[312,348,336,402,389,451],"unit":"triệu đồng","height":220}</script></div> </div> <div class="card"><h2>Hoạt động gần đây</h2> <div> <div class="blk-li"><span><b>Bàn 03 gọi thêm món</b><small>2 phút trước</small></span><span class="badge ">Mới</span></div> <div class="blk-li"><span><b>Đơn #1047 đã thanh toán</b><small>9 phút trước</small></span><span class="badge success">Xong</span></div> <div class="blk-li"><span><b>Bàn 11 yêu cầu hóa đơn</b><small>12 phút trước</small></span><span class="badge warning">Chờ</span></div> <div class="blk-li"><span><b>Hết nguyên liệu: chanh</b><small>20 phút trước</small></span><span class="badge destructive">Thiếu</span></div> </div> </div> </div> </main> </div>
+
+## Thanh bên
+
+### Thanh bên chia nhóm
+
+sidebar-01
+
+Thanh bên đơn giản, liên kết chia theo nhóm.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Thanh bên chia nhóm)
+
+Tệp
+
+- blocks/sidebar-01.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/sidebar-01.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-app"> <nav class="blk-sb" aria-label="Điều hướng chính"> <div class="brand"><span class="blk-logo" aria-hidden="true">F2</span><span class="t">HRM<small>Nhân sự</small></span></div> <p class="lbl">Chung</p> <a href="#" aria-current="page"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span class="t">Bảng tin</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/></svg><span class="t">Chấm công</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-8 0v2M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="t">Nhân viên</span></a> <p class="lbl">Tiền lương</p> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span class="t">Bảng lương</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span class="t">Báo cáo</span></a> <p class="lbl">Hệ thống</p> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="t">Cài đặt</span></a> </nav> <main class="blk-main"> <header class="blk-hdr"><button class="blk-menu only-sm" type="button" aria-label="Mở thanh bên" onclick="this.closest('.blk-app').classList.toggle('is-open')"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="crumb" aria-label="Đường dẫn">HRM<svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b aria-current="page">Bảng tin</b></nav><span class="sp"></span></header> <div class="blk-body"> <h1>Tổng quan</h1> <div class="blk-grid3"><div class="blk-ph"></div><div class="blk-ph"></div><div class="blk-ph"></div></div> <div class="blk-ph" style="min-height:320px"></div> </div> </main> </div>
+
+### Nhóm thu gọn được
+
+sidebar-02
+
+Mỗi nhóm mở hoặc thu gọn, dùng thẻ details gốc nên không cần JavaScript.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Nhóm thu gọn được)
+
+Tệp
+
+- blocks/sidebar-02.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/sidebar-02.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-app"> <nav class="blk-sb" aria-label="Điều hướng chính"> <div class="brand"><span class="blk-logo" aria-hidden="true">F2</span><span class="t">HRM<small>Nhân sự</small></span></div> <details open><summary><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-8 0v2M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="t">Nhân viên</span><svg class="blk-ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary> <div class="blk-sub"><a href="#" aria-current="page">Danh sách</a><a href="#">Hợp đồng</a><a href="#">Phòng ban</a></div> </details> <details><summary><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/></svg><span class="t">Chấm công</span><svg class="blk-ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary> <div class="blk-sub"><a href="#">Bảng công</a><a href="#">Nghỉ phép</a><a href="#">Tăng ca</a></div> </details> <details><summary><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span class="t">Tiền lương</span><svg class="blk-ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary> <div class="blk-sub"><a href="#">Bảng lương</a><a href="#">Phụ cấp</a></div> </details> <div class="foot"><span class="avatar" aria-hidden="true">NL</span><span class="t">Nguyễn Lan<small>lan@f2.vn</small></span></div> </nav> <main class="blk-main"> <header class="blk-hdr"><button class="blk-menu only-sm" type="button" aria-label="Mở thanh bên" onclick="this.closest('.blk-app').classList.toggle('is-open')"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="crumb" aria-label="Đường dẫn">Nhân viên<svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b aria-current="page">Danh sách</b></nav><span class="sp"></span></header> <div class="blk-body"> <h1>Tổng quan</h1> <div class="blk-grid3"><div class="blk-ph"></div><div class="blk-ph"></div><div class="blk-ph"></div></div> <div class="blk-ph" style="min-height:320px"></div> </div> </main> </div>
+
+### Thanh bên có menu con
+
+sidebar-03
+
+Menu con luôn hiện, đường kẻ dọc thể hiện cấp.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Thanh bên có menu con)
+
+Tệp
+
+- blocks/sidebar-03.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/sidebar-03.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-app"> <nav class="blk-sb" aria-label="Điều hướng chính"> <div class="brand"><span class="blk-logo" aria-hidden="true">F2</span><span class="t">Maple<small>Trường học</small></span></div> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span class="t">Tổng quan</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/></svg><span class="t">Thời khóa biểu</span></a> <div class="blk-sub"><a href="#">Khối 10</a><a href="#" aria-current="page">Khối 11</a><a href="#">Khối 12</a></div> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-8 0v2M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="t">Giáo viên</span></a> <div class="blk-sub"><a href="#">Danh sách</a><a href="#">Phân công</a></div> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM20 19v2H6"/></svg><span class="t">Phòng học</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="t">Cài đặt</span></a> </nav> <main class="blk-main"> <header class="blk-hdr"><button class="blk-menu only-sm" type="button" aria-label="Mở thanh bên" onclick="this.closest('.blk-app').classList.toggle('is-open')"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="crumb" aria-label="Đường dẫn">Thời khóa biểu<svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b aria-current="page">Khối 11</b></nav><span class="sp"></span></header> <div class="blk-body"> <h1>Tổng quan</h1> <div class="blk-grid3"><div class="blk-ph"></div><div class="blk-ph"></div><div class="blk-ph"></div></div> <div class="blk-ph" style="min-height:320px"></div> </div> </main> </div>
+
+### Thu gọn thành biểu tượng
+
+sidebar-04
+
+Bấm nút ở thanh trên để thu thanh bên còn biểu tượng.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Thu gọn thành biểu tượng)
+
+Tệp
+
+- blocks/sidebar-04.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/sidebar-04.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-app"> <nav class="blk-sb" aria-label="Điều hướng chính"> <div class="brand"><span class="blk-logo" aria-hidden="true">F2</span><span class="t">FinPay<small>Ví điện tử</small></span></div> <a href="#" aria-current="page"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span class="t">Tổng quan</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><span class="t">Giao dịch</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="t">Thanh toán</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span class="t">Báo cáo</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="t">Cài đặt</span></a> <div class="foot"><span class="avatar" aria-hidden="true">NL</span><span class="t">Nguyễn Lan<small>lan@f2.vn</small></span></div> </nav> <main class="blk-main"> <header class="blk-hdr"><button class="blk-menu" type="button" aria-label="Thu gọn thanh bên" aria-pressed="false" onclick="var a=this.closest('.blk-app');a.classList.toggle('is-mini');a.classList.toggle('is-open');this.setAttribute('aria-pressed',a.classList.contains('is-mini'))"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM9 4v16"/></svg></button><nav class="crumb" aria-label="Đường dẫn"><b aria-current="page">Tổng quan</b></nav></header> <div class="blk-body"> <h1>Tổng quan</h1> <div class="blk-grid3"><div class="blk-ph"></div><div class="blk-ph"></div><div class="blk-ph"></div></div> <div class="blk-ph" style="min-height:320px"></div> </div> </main> </div>
+
+### Thanh bên nổi
+
+sidebar-05
+
+Thanh bên và nội dung tách thành hai khung bo góc trên nền xám.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Thanh bên nổi)
+
+Tệp
+
+- blocks/sidebar-05.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/sidebar-05.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-app is-float"> <nav class="blk-sb" aria-label="Điều hướng chính"> <div class="brand"><span class="blk-logo" aria-hidden="true">F2</span><span class="t">ChatBot<small>Tuyển sinh</small></span></div> <a href="#" aria-current="page"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/></svg><span class="t">Hội thoại</span><span class="count">24</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span class="t">Kịch bản</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM20 19v2H6"/></svg><span class="t">Tri thức</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span class="t">Thống kê</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="t">Cài đặt</span></a> </nav> <main class="blk-main"> <header class="blk-hdr"><button class="blk-menu only-sm" type="button" aria-label="Mở thanh bên" onclick="this.closest('.blk-app').classList.toggle('is-open')"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="crumb" aria-label="Đường dẫn">ChatBot<svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b aria-current="page">Hội thoại</b></nav><span class="sp"></span></header> <div class="blk-body"> <h1>Tổng quan</h1> <div class="blk-grid3"><div class="blk-ph"></div><div class="blk-ph"></div><div class="blk-ph"></div></div> <div class="blk-ph" style="min-height:320px"></div> </div> </main> </div>
+
+### Chọn không gian làm việc
+
+sidebar-06
+
+Nút chọn không gian làm việc ở đầu, ô tìm kiếm và tài khoản ở chân.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Chọn không gian làm việc)
+
+Tệp
+
+- blocks/sidebar-06.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/sidebar-06.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-app"> <nav class="blk-sb" aria-label="Điều hướng chính"> <button class="blk-ws" type="button" aria-haspopup="menu"><span class="blk-logo" aria-hidden="true">F2</span><span class="t">Công ty F2<small>Gói Doanh nghiệp</small></span><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></button> <label class="sr-only" for="sb6-q">Tìm trong menu</label><input class="input" id="sb6-q" type="search" placeholder="Tìm…" style="margin-bottom:8px"> <a href="#" aria-current="page"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span class="t">Tổng quan</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/></svg><span class="t">Hộp thư</span><span class="count">8</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/></svg><span class="t">Lịch</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-8 0v2M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="t">Thành viên</span></a> <p class="lbl">Dự án</p> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span class="t">Quản lý bay</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span class="t">Xét nghiệm</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span class="t">Tuyển sinh</span></a> <a href="#"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg><span class="t">Trợ giúp</span></a> <div class="foot"><span class="avatar" aria-hidden="true">NL</span><span class="t">Nguyễn Lan<small>lan@f2.vn</small></span></div> </nav> <main class="blk-main"> <header class="blk-hdr"><button class="blk-menu only-sm" type="button" aria-label="Mở thanh bên" onclick="this.closest('.blk-app').classList.toggle('is-open')"><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="crumb" aria-label="Đường dẫn">Công ty F2<svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b aria-current="page">Tổng quan</b></nav><span class="sp"></span></header> <div class="blk-body"> <h1>Tổng quan</h1> <div class="blk-grid3"><div class="blk-ph"></div><div class="blk-ph"></div><div class="blk-ph"></div></div> <div class="blk-ph" style="min-height:320px"></div> </div> </main> </div>
+
+## Đăng nhập
+
+### Đăng nhập đơn giản
+
+login-01
+
+Một thẻ đăng nhập ở giữa trang.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Đăng nhập đơn giản)
+
+Tệp
+
+- blocks/login-01.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/login-01.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-authpage"> <form class="card blk-auth" onsubmit="event.preventDefault()"> <div><h1>Đăng nhập</h1><p class="desc">Nhập email công ty để tiếp tục.</p></div> <div class="field"><label for="l1-em">Email</label><input class="input" id="l1-em" type="email" autocomplete="email" placeholder="ten@congty.vn" required></div> <div class="field"><label for="l1-pw">Mật khẩu</label><input class="input" id="l1-pw" type="password" autocomplete="current-password" required></div> <label class="choice"><input class="check" type="checkbox"> Ghi nhớ đăng nhập</label> <button class="btn block lg">Đăng nhập</button> <div class="blk-or">hoặc</div> <button class="btn outline block lg" type="button">Đăng nhập bằng tài khoản Google</button> <p class="blk-fine">Chưa có tài khoản? <a href="#">Đăng ký</a></p> </form> </div>
+
+### Đăng nhập hai cột
+
+login-02
+
+Cột trái mang màu thương hiệu và lời giới thiệu, cột phải là form.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Đăng nhập hai cột)
+
+Tệp
+
+- blocks/login-02.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/login-02.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-split"> <aside class="blk-cover"><div class="blk-brand" style="display:flex;gap:10px;align-items:center;font-weight:600"><span class="blk-logo" aria-hidden="true">F2</span>UTM · Quản lý bay</div> <blockquote>“Cấp phép một chuyến bay giờ chỉ mất vài phút thay vì vài ngày.”<cite>Trần Minh, Điều phối viên vùng bay</cite></blockquote> </aside> <div class="blk-authpage"> <form class="card blk-auth" onsubmit="event.preventDefault()"> <div><h1>Đăng nhập</h1><p class="desc">Nhập email công ty để tiếp tục.</p></div> <div class="field"><label for="l2-em">Email</label><input class="input" id="l2-em" type="email" autocomplete="email" placeholder="ten@congty.vn" required></div> <div class="field"><label for="l2-pw">Mật khẩu</label><input class="input" id="l2-pw" type="password" autocomplete="current-password" required></div> <label class="choice"><input class="check" type="checkbox"> Ghi nhớ đăng nhập</label> <button class="btn block lg">Đăng nhập</button> <div class="blk-or">hoặc</div> <button class="btn outline block lg" type="button">Đăng nhập bằng tài khoản Google</button> <p class="blk-fine">Chưa có tài khoản? <a href="#">Đăng ký</a></p> </form> </div> </div>
+
+### Đăng nhập nền xám
+
+login-03
+
+Nền xám nhạt, logo phía trên thẻ đăng nhập.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Đăng nhập nền xám)
+
+Tệp
+
+- blocks/login-03.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/login-03.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-authpage muted"> <div class="blk-brand"><span class="blk-logo" aria-hidden="true">F2</span>F2 Workspace</div> <form class="card blk-auth" onsubmit="event.preventDefault()"> <div><h1>Đăng nhập</h1><p class="desc">Nhập email công ty để tiếp tục.</p></div> <div class="field"><label for="l3-em">Email</label><input class="input" id="l3-em" type="email" autocomplete="email" placeholder="ten@congty.vn" required></div> <div class="field"><label for="l3-pw">Mật khẩu</label><input class="input" id="l3-pw" type="password" autocomplete="current-password" required></div> <label class="choice"><input class="check" type="checkbox"> Ghi nhớ đăng nhập</label> <button class="btn block lg">Đăng nhập</button> <div class="blk-or">hoặc</div> <button class="btn outline block lg" type="button">Đăng nhập bằng tài khoản Google</button> <p class="blk-fine">Chưa có tài khoản? <a href="#">Đăng ký</a></p> </form> <p class="blk-fine">Khi tiếp tục, bạn đồng ý với <a href="#">Điều khoản</a> và <a href="#">Chính sách quyền riêng tư</a>.</p> </div>
+
+### Đăng nhập bằng mã
+
+login-04
+
+Nhập mã 6 số gửi qua email, không cần mật khẩu.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Đăng nhập bằng mã)
+
+Tệp
+
+- blocks/login-04.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/login-04.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-authpage"> <form class="card blk-auth" onsubmit="event.preventDefault()" style="text-align:center"> <div><h1>Nhập mã xác thực</h1><p class="desc">Mã 6 số đã gửi tới lan@f2.vn. Mã có hiệu lực 10 phút.</p></div> <fieldset style="border:0;padding:0;margin:0"><legend class="sr-only">Mã xác thực 6 số</legend><div class="blk-otp"><input class="input" inputmode="numeric" maxlength="1" aria-label="Số thứ 1" autocomplete="one-time-code"><input class="input" inputmode="numeric" maxlength="1" aria-label="Số thứ 2" autocomplete="off"><input class="input" inputmode="numeric" maxlength="1" aria-label="Số thứ 3" autocomplete="off"><input class="input" inputmode="numeric" maxlength="1" aria-label="Số thứ 4" autocomplete="off"><input class="input" inputmode="numeric" maxlength="1" aria-label="Số thứ 5" autocomplete="off"><input class="input" inputmode="numeric" maxlength="1" aria-label="Số thứ 6" autocomplete="off"></div></fieldset> <button class="btn block lg">Xác nhận</button> <p class="blk-fine">Chưa nhận được mã? <a href="#">Gửi lại</a></p> </form> </div>
+
+## Đăng ký
+
+### Đăng ký đơn giản
+
+signup-01
+
+Form đăng ký ở giữa trang, họ tên chia hai cột.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Đăng ký đơn giản)
+
+Tệp
+
+- blocks/signup-01.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/signup-01.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-authpage"> <form class="card blk-auth" onsubmit="event.preventDefault()"> <div><h1>Tạo tài khoản</h1><p class="desc">Dùng thử miễn phí 14 ngày, không cần thẻ.</p></div> <div class="blk-2col"><div class="field"><label for="s1-ho">Họ</label><input class="input" id="s1-ho" autocomplete="family-name"></div><div class="field"><label for="s1-ten">Tên</label><input class="input" id="s1-ten" autocomplete="given-name"></div></div> <div class="field"><label for="s1-em">Email công ty</label><input class="input" id="s1-em" type="email" autocomplete="email" required></div> <div class="field"><label for="s1-pw">Mật khẩu</label><input class="input" id="s1-pw" type="password" autocomplete="new-password" aria-describedby="s1-pwh" required><span class="hint" id="s1-pwh">Ít nhất 8 ký tự, có chữ và số.</span></div> <button class="btn block lg">Tạo tài khoản</button> <p class="blk-fine">Đã có tài khoản? <a href="#">Đăng nhập</a></p> </form> </div>
+
+### Đăng ký hai cột
+
+signup-02
+
+Cột trái liệt kê lợi ích, cột phải là form.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Đăng ký hai cột)
+
+Tệp
+
+- blocks/signup-02.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/signup-02.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-split"> <aside class="blk-cover"><div style="display:flex;gap:10px;align-items:center;font-weight:600"><span class="blk-logo" aria-hidden="true">F2</span>FinPay</div> <ul><li><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Mở ví trong 2 phút bằng CCCD gắn chip</li><li><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Chuyển tiền miễn phí tới mọi ngân hàng</li><li><svg class="blk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Theo dõi chi tiêu theo danh mục</li></ul> <p style="margin:0;opacity:.9;font-size:14px">Hơn 120.000 người dùng tin tưởng.</p> </aside> <div class="blk-authpage"> <form class="card blk-auth" onsubmit="event.preventDefault()"> <div><h1>Tạo tài khoản</h1><p class="desc">Dùng thử miễn phí 14 ngày, không cần thẻ.</p></div> <div class="blk-2col"><div class="field"><label for="s2-ho">Họ</label><input class="input" id="s2-ho" autocomplete="family-name"></div><div class="field"><label for="s2-ten">Tên</label><input class="input" id="s2-ten" autocomplete="given-name"></div></div> <div class="field"><label for="s2-em">Email công ty</label><input class="input" id="s2-em" type="email" autocomplete="email" required></div> <div class="field"><label for="s2-pw">Mật khẩu</label><input class="input" id="s2-pw" type="password" autocomplete="new-password" aria-describedby="s2-pwh" required><span class="hint" id="s2-pwh">Ít nhất 8 ký tự, có chữ và số.</span></div> <button class="btn block lg">Tạo tài khoản</button> <p class="blk-fine">Đã có tài khoản? <a href="#">Đăng nhập</a></p> </form> </div> </div>
+
+### Đăng ký nhiều bước
+
+signup-03
+
+Thanh tiến trình 3 bước, mỗi bước một nhóm thông tin.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Đăng ký nhiều bước)
+
+Tệp
+
+- blocks/signup-03.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/signup-03.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <div class="blk-authpage muted"> <form class="card blk-auth" onsubmit="event.preventDefault()"> <ol class="blk-steps" aria-label="Tiến trình đăng ký"><li class="done">1. Tài khoản</li><li aria-current="step">2. Doanh nghiệp</li><li>3. Xác nhận</li></ol> <div><h1>Thông tin doanh nghiệp</h1><p class="desc">Bước 2 trên 3. Dùng để xuất hóa đơn.</p></div> <div class="field"><label for="s3-cty">Tên doanh nghiệp</label><input class="input" id="s3-cty" autocomplete="organization"></div> <div class="field"><label for="s3-mst">Mã số thuế</label><input class="input" id="s3-mst" inputmode="numeric"></div> <div class="field"><label for="s3-qm">Quy mô</label><select class="input" id="s3-qm"><option>1–10 người</option><option>11–50 người</option><option>51–200 người</option><option>Trên 200 người</option></select></div> <div class="blk-actions"><button class="btn outline" type="button">Quay lại</button><button class="btn">Tiếp tục</button></div> </form> </div>
+
+## Khác
+
+### Tổng quan số liệu
+
+stats-01
+
+Ba thẻ chỉ số và biểu đồ cột.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Tổng quan số liệu)
+
+Tệp
+
+- blocks/stats-01.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/stats-01.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <main class="blk-body" style="max-width:960px;margin:0 auto"> <h1 class="sr-only">Tổng quan số liệu</h1> <div class="blk-stack"> <div class="blk-stats"> <div class="card sm"><span class="desc">Doanh thu tháng</span><b class="blk-n">81 tr</b><span class="badge secondary">+17% so với T7</span></div> <div class="card sm"><span class="desc">Đơn hàng</span><b class="blk-n">1.204</b><span class="badge secondary">+6%</span></div> <div class="card sm"><span class="desc">Khách mới</span><b class="blk-n">312</b><span class="badge destructive">−4%</span></div> </div> <div class="card"><h2>Doanh thu 6 tháng</h2> <div data-f2-chart="bar"><script type="application/json">{"name":"Doanh thu","labels":["T6","T7","T8","T9","T10","T11"],"values":[312,348,336,402,389,451],"unit":"triệu đồng","height":220}</script></div> </div> </div> </main>
+
+### Bảng có lọc
+
+table-01
+
+Ô tìm kiếm, lọc trạng thái, bảng và phân trang.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Bảng có lọc)
+
+Tệp
+
+- blocks/table-01.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/table-01.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <main class="blk-body" style="max-width:960px;margin:0 auto"> <h1 class="sr-only">Bảng có lọc</h1> <div class="card blk-stack"> <div class="blk-toolbar"> <label class="sr-only" for="t1-q">Tìm đơn hàng</label><input class="input" id="t1-q" type="search" placeholder="Tìm mã đơn, khách hàng…"> <label class="sr-only" for="t1-st">Trạng thái</label><select class="input" id="t1-st"><option value="">Tất cả trạng thái</option><option>Đang giao</option><option>Đã giao</option><option>Đã hủy</option></select> <button class="btn">Tạo đơn</button> </div> <div class="table-wrap"><table><caption class="sr-only">Danh sách đơn hàng</caption> <thead><tr><th scope="col">Mã đơn</th><th scope="col">Khách hàng</th><th scope="col">Trạng thái</th><th scope="col" class="num">Giá trị</th></tr></thead> <tbody> <tr><td><b>#1048</b></td><td>Nguyễn Minh An</td><td><span class="badge">Đang giao</span></td><td class="num">1.250.000đ</td></tr> <tr><td><b>#1047</b></td><td>Trần Hải Bình</td><td><span class="badge secondary">Đã giao</span></td><td class="num">480.000đ</td></tr> <tr><td><b>#1046</b></td><td>Lê Thu Cúc</td><td><span class="badge destructive">Đã hủy</span></td><td class="num">320.000đ</td></tr> </tbody></table></div> <nav class="blk-pager" aria-label="Phân trang"><span class="desc">1–3 trên 48 đơn</span><div><button class="btn outline sm" disabled>Trước</button> <button class="btn outline sm">Sau</button></div></nav> </div> </main>
+
+### Cài đặt thông báo
+
+settings-01
+
+Công tắc bật tắt, chọn ngôn ngữ và nút lưu.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Cài đặt thông báo)
+
+Tệp
+
+- blocks/settings-01.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/settings-01.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <main class="blk-body" style="max-width:960px;margin:0 auto"> <h1 class="sr-only">Cài đặt thông báo</h1> <form class="card blk-stack blk-settings" onsubmit="event.preventDefault()"> <div><h2>Cài đặt thông báo</h2><p class="desc">Chọn cách bạn muốn nhận cập nhật.</p></div> <div class="blk-row"><div><b>Email hằng ngày</b><p class="desc">Tóm tắt hoạt động lúc 8 giờ sáng.</p></div><button class="switch" role="switch" aria-checked="true" aria-label="Email hằng ngày" type="button"></button></div> <div class="blk-row"><div><b>Thông báo đẩy</b><p class="desc">Khi có người nhắc đến bạn.</p></div><button class="switch" role="switch" aria-checked="false" aria-label="Thông báo đẩy" type="button"></button></div> <div class="field"><label for="st1-lang">Ngôn ngữ</label><select class="input" id="st1-lang"><option>Tiếng Việt</option><option>English</option></select></div> <div class="blk-actions"><button class="btn outline" type="button">Hủy</button><button class="btn">Lưu thay đổi</button></div> </form> </main>
+
+### Trạng thái trống
+
+empty-01
+
+Màn hình chưa có dữ liệu, kèm hai hành động.
+
+Xem trước
+
+Mã
+
+Máy tính
+
+Máy tính bảng
+
+Điện thoại
+
+$
+
+(Trạng thái trống)
+
+Tệp
+
+- blocks/empty-01.html
+
+- tokens.css
+
+- components.css
+
+- f2-ui.js
+
+- f2-charts.js
+
+f2-ui/blocks/empty-01.html
+
+Tải về
+
+Sao chép
+
+<!-- Đặt trong <body class="blk-page">, nạp tokens.css, components.css, f2-ui.js, f2-charts.js --> <main class="blk-body" style="max-width:960px;margin:0 auto"> <h1 class="sr-only">Trạng thái trống</h1> <div class="blk-empty"> <div class="blk-ico" aria-hidden="true">＋</div> <h2>Chưa có dự án nào</h2> <p class="desc">Tạo dự án đầu tiên để bắt đầu theo dõi công việc của nhóm.</p> <div class="blk-actions"><button class="btn">Tạo dự án</button><button class="btn outline">Nhập từ Excel</button></div> </div> </main>
 
 ---
 
@@ -369,6 +1076,106 @@ Hai loại màu, mỗi loại một việc:
 - Màu trạng thái (thành công, cảnh báo, lỗi) không dùng làm màu nhóm.
 
 - Mỗi biểu đồ có "Xem dạng bảng" để đọc số liệu bằng bàn phím và trình đọc màn hình.
+
+---
+
+# Danh mục
+
+Mọi thứ cài được từ F2 UI: theme màu, gói CSS, khối dựng sẵn và thành phần. Mỗi mục có lệnh cài kiểu shadcn và trang xem.
+
+Lệnh shadcn cần một dự án shadcn/ui
+
+f2-ui
+
+Cài đặt
+
+f2-ui/r/index.json
+
+Tìm trong danh mục
+
+Tất cả
+
+Theme
+
+Gói
+
+Khối
+
+Thành phần
+
+36 mục
+
+- **f2-theme**ThemeTheme F2 mặc địnhMàu F2 (xanh dương, xám) sáng và tối cho dự án shadcn/ui.[Xem Theme F2 mặc định](#docs-theming)
+
+- **f2-blue-gray**ThemeTheme đang chọn: blue / grayMột trong 150 tổ hợp dựng sẵn. Đổi màu ở trang Giao diện hoặc Tạo theme, mục này đổi theo.[Xem Theme đang chọn: blue / gray](showcase.html)
+
+- **f2-ui**GóiF2 UI (CSS + JS)tokens.css, components.css, f2-ui.js và f2-charts.js. Cài một lần là dùng được mọi khối.[Xem F2 UI (CSS + JS)](#docs-cai-dat)
+
+- **dashboard-01**KhốiBảng điều khiển có thanh bênThanh bên, chỉ số, biểu đồ đường hai chuỗi và bảng dữ liệu.[Xem Bảng điều khiển có thanh bên](view/dashboard-01.html)
+
+- **dashboard-02**KhốiBảng điều khiển thanh trênThanh điều hướng trên, biểu đồ cột và danh sách hoạt động.[Xem Bảng điều khiển thanh trên](view/dashboard-02.html)
+
+- **sidebar-01**KhốiThanh bên chia nhómThanh bên đơn giản, liên kết chia theo nhóm.[Xem Thanh bên chia nhóm](view/sidebar-01.html)
+
+- **sidebar-02**KhốiNhóm thu gọn đượcMỗi nhóm mở hoặc thu gọn, dùng thẻ details gốc nên không cần JavaScript.[Xem Nhóm thu gọn được](view/sidebar-02.html)
+
+- **sidebar-03**KhốiThanh bên có menu conMenu con luôn hiện, đường kẻ dọc thể hiện cấp.[Xem Thanh bên có menu con](view/sidebar-03.html)
+
+- **sidebar-04**KhốiThu gọn thành biểu tượngBấm nút ở thanh trên để thu thanh bên còn biểu tượng.[Xem Thu gọn thành biểu tượng](view/sidebar-04.html)
+
+- **sidebar-05**KhốiThanh bên nổiThanh bên và nội dung tách thành hai khung bo góc trên nền xám.[Xem Thanh bên nổi](view/sidebar-05.html)
+
+- **sidebar-06**KhốiChọn không gian làm việcNút chọn không gian làm việc ở đầu, ô tìm kiếm và tài khoản ở chân.[Xem Chọn không gian làm việc](view/sidebar-06.html)
+
+- **login-01**KhốiĐăng nhập đơn giảnMột thẻ đăng nhập ở giữa trang.[Xem Đăng nhập đơn giản](view/login-01.html)
+
+- **login-02**KhốiĐăng nhập hai cộtCột trái mang màu thương hiệu và lời giới thiệu, cột phải là form.[Xem Đăng nhập hai cột](view/login-02.html)
+
+- **login-03**KhốiĐăng nhập nền xámNền xám nhạt, logo phía trên thẻ đăng nhập.[Xem Đăng nhập nền xám](view/login-03.html)
+
+- **login-04**KhốiĐăng nhập bằng mãNhập mã 6 số gửi qua email, không cần mật khẩu.[Xem Đăng nhập bằng mã](view/login-04.html)
+
+- **signup-01**KhốiĐăng ký đơn giảnForm đăng ký ở giữa trang, họ tên chia hai cột.[Xem Đăng ký đơn giản](view/signup-01.html)
+
+- **signup-02**KhốiĐăng ký hai cộtCột trái liệt kê lợi ích, cột phải là form.[Xem Đăng ký hai cột](view/signup-02.html)
+
+- **signup-03**KhốiĐăng ký nhiều bướcThanh tiến trình 3 bước, mỗi bước một nhóm thông tin.[Xem Đăng ký nhiều bước](view/signup-03.html)
+
+- **stats-01**KhốiTổng quan số liệuBa thẻ chỉ số và biểu đồ cột.[Xem Tổng quan số liệu](view/stats-01.html)
+
+- **table-01**KhốiBảng có lọcÔ tìm kiếm, lọc trạng thái, bảng và phân trang.[Xem Bảng có lọc](view/table-01.html)
+
+- **settings-01**KhốiCài đặt thông báoCông tắc bật tắt, chọn ngôn ngữ và nút lưu.[Xem Cài đặt thông báo](view/settings-01.html)
+
+- **empty-01**KhốiTrạng thái trốngMàn hình chưa có dữ liệu, kèm hai hành động.[Xem Trạng thái trống](view/empty-01.html)
+
+- **button**Thành phầnButtonHiển thị nút bấm hoặc thành phần trông giống nút bấm. Cài cùng gói f2-ui.[Xem Button](#docs-button)
+
+- **badge**Thành phầnBadgeNhãn nhỏ hiển thị trạng thái hoặc phân loại. Cài cùng gói f2-ui.[Xem Badge](#docs-badge)
+
+- **input**Thành phầnInputÔ nhập văn bản một dòng, có trạng thái lỗi và vô hiệu. Cài cùng gói f2-ui.[Xem Input](#docs-input)
+
+- **card**Thành phầnCardKhung chứa nội dung có tiêu đề, mô tả và hành động. Cài cùng gói f2-ui.[Xem Card](#docs-card)
+
+- **switch**Thành phầnSwitchCông tắc bật tắt một tùy chọn. Cài cùng gói f2-ui.[Xem Switch](#docs-switch)
+
+- **checkbox**Thành phầnCheckboxChọn một hoặc nhiều tùy chọn trong danh sách. Cài cùng gói f2-ui.[Xem Checkbox](#docs-checkbox)
+
+- **radio**Thành phầnRadioChọn đúng một tùy chọn trong nhóm. Cài cùng gói f2-ui.[Xem Radio](#docs-radio)
+
+- **select**Thành phầnSelectChọn một giá trị từ danh sách xổ xuống. Dùng thẻ select gốc nên chạy tốt trên điện thoại. Cài cùng gói f2-ui.[Xem Select](#docs-select)
+
+- **dialog**Thành phầnDialogHộp thoại modal dùng thẻ dialog gốc: tự khóa nội dung phía sau, giữ tiêu điểm bên trong và đóng bằng Esc. Cài cùng gói f2-ui.[Xem Dialog](#docs-dialog)
+
+- **tooltip**Thành phầnTooltipChú thích ngắn hiện khi rê chuột hoặc focus. Chỉ để bổ sung, không đặt thông tin thiết yếu trong tooltip. Cài cùng gói f2-ui.[Xem Tooltip](#docs-tooltip)
+
+- **progress**Thành phầnProgressThanh tiến độ của một tác vụ có thể đo được. Cài cùng gói f2-ui.[Xem Progress](#docs-progress)
+
+- **alert**Thành phầnAlertHiển thị thông báo ngắn thu hút sự chú ý của người dùng. Cài cùng gói f2-ui.[Xem Alert](#docs-alert)
+
+- **tabs**Thành phầnTabsNhóm các tab để chuyển giữa các vùng nội dung. Cài cùng gói f2-ui.[Xem Tabs](#docs-tabs)
+
+- **table**Thành phầnTableBảng hiển thị dữ liệu dạng hàng và cột. Cài cùng gói f2-ui.[Xem Table](#docs-table)
 
 ---
 

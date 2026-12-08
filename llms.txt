@@ -11,8 +11,9 @@
 
 ## Mẫu dựng sẵn
 
-- [Khối mẫu](index.html#docs-khoi-mau): Khối giao diện dựng sẵn bằng thành phần F2. Sao chép rồi sửa nội dung. Đổi bề rộng để xem trên máy tính bảng và điện thoại.
+- [Blocks](index.html#docs-khoi-mau): 19 khối giao diện dựng sẵn bằng thành phần F2. Mỗi khối là một trang đầy đủ: xem trước ở nhiều bề rộng, chép mã, mở tab mới hoặc cài bằng lệnh shadcn.
 - [Biểu đồ](index.html#docs-bieu-do): Biểu đồ SVG nhẹ bằng f2-charts.js, màu lấy từ token F2. Có tooltip, chú giải và bảng dữ liệu cho trình đọc màn hình. Không cần thư viện ngoài.
+- [Danh mục](index.html#docs-danh-muc): Mọi thứ cài được từ F2 UI: theme màu, gói CSS, khối dựng sẵn và thành phần. Mỗi mục có lệnh cài kiểu shadcn và trang xem.
 
 ## Dành cho dev
 

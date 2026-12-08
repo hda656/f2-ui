@@ -1,0 +1,313 @@
+{
+  "name": "f2",
+  "homepage": "https://hda656.github.io/f2-ui/",
+  "items": [
+    {
+      "name": "f2-theme",
+      "type": "theme",
+      "title": "Theme F2 mặc định",
+      "desc": "Màu F2 (xanh dương, xám) sáng và tối cho dự án shadcn/ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-theme.json",
+      "view": "index.html#docs-theming"
+    },
+    {
+      "name": "f2-themes",
+      "type": "theme",
+      "title": "150 theme màu",
+      "desc": "25 màu thương hiệu × 6 màu trung tính. Chọn tổ hợp ở trang Tạo theme.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/themes/<màu>-<trung tính>.json",
+      "view": "showcase.html"
+    },
+    {
+      "name": "f2-ui",
+      "type": "style",
+      "title": "F2 UI (CSS + JS)",
+      "desc": "tokens.css, components.css, f2-ui.js, f2-charts.js.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-cai-dat"
+    },
+    {
+      "name": "dashboard-01",
+      "type": "block",
+      "cat": "dashboard",
+      "title": "Bảng điều khiển có thanh bên",
+      "desc": "Thanh bên, chỉ số, biểu đồ đường hai chuỗi và bảng dữ liệu.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/dashboard-01.json",
+      "view": "view/dashboard-01.html"
+    },
+    {
+      "name": "dashboard-02",
+      "type": "block",
+      "cat": "dashboard",
+      "title": "Bảng điều khiển thanh trên",
+      "desc": "Thanh điều hướng trên, biểu đồ cột và danh sách hoạt động.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/dashboard-02.json",
+      "view": "view/dashboard-02.html"
+    },
+    {
+      "name": "sidebar-01",
+      "type": "block",
+      "cat": "sidebar",
+      "title": "Thanh bên chia nhóm",
+      "desc": "Thanh bên đơn giản, liên kết chia theo nhóm.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/sidebar-01.json",
+      "view": "view/sidebar-01.html"
+    },
+    {
+      "name": "sidebar-02",
+      "type": "block",
+      "cat": "sidebar",
+      "title": "Nhóm thu gọn được",
+      "desc": "Mỗi nhóm mở hoặc thu gọn, dùng thẻ details gốc nên không cần JavaScript.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/sidebar-02.json",
+      "view": "view/sidebar-02.html"
+    },
+    {
+      "name": "sidebar-03",
+      "type": "block",
+      "cat": "sidebar",
+      "title": "Thanh bên có menu con",
+      "desc": "Menu con luôn hiện, đường kẻ dọc thể hiện cấp.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/sidebar-03.json",
+      "view": "view/sidebar-03.html"
+    },
+    {
+      "name": "sidebar-04",
+      "type": "block",
+      "cat": "sidebar",
+      "title": "Thu gọn thành biểu tượng",
+      "desc": "Bấm nút ở thanh trên để thu thanh bên còn biểu tượng.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/sidebar-04.json",
+      "view": "view/sidebar-04.html"
+    },
+    {
+      "name": "sidebar-05",
+      "type": "block",
+      "cat": "sidebar",
+      "title": "Thanh bên nổi",
+      "desc": "Thanh bên và nội dung tách thành hai khung bo góc trên nền xám.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/sidebar-05.json",
+      "view": "view/sidebar-05.html"
+    },
+    {
+      "name": "sidebar-06",
+      "type": "block",
+      "cat": "sidebar",
+      "title": "Chọn không gian làm việc",
+      "desc": "Nút chọn không gian làm việc ở đầu, ô tìm kiếm và tài khoản ở chân.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/sidebar-06.json",
+      "view": "view/sidebar-06.html"
+    },
+    {
+      "name": "login-01",
+      "type": "block",
+      "cat": "login",
+      "title": "Đăng nhập đơn giản",
+      "desc": "Một thẻ đăng nhập ở giữa trang.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/login-01.json",
+      "view": "view/login-01.html"
+    },
+    {
+      "name": "login-02",
+      "type": "block",
+      "cat": "login",
+      "title": "Đăng nhập hai cột",
+      "desc": "Cột trái mang màu thương hiệu và lời giới thiệu, cột phải là form.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/login-02.json",
+      "view": "view/login-02.html"
+    },
+    {
+      "name": "login-03",
+      "type": "block",
+      "cat": "login",
+      "title": "Đăng nhập nền xám",
+      "desc": "Nền xám nhạt, logo phía trên thẻ đăng nhập.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/login-03.json",
+      "view": "view/login-03.html"
+    },
+    {
+      "name": "login-04",
+      "type": "block",
+      "cat": "login",
+      "title": "Đăng nhập bằng mã",
+      "desc": "Nhập mã 6 số gửi qua email, không cần mật khẩu.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/login-04.json",
+      "view": "view/login-04.html"
+    },
+    {
+      "name": "signup-01",
+      "type": "block",
+      "cat": "signup",
+      "title": "Đăng ký đơn giản",
+      "desc": "Form đăng ký ở giữa trang, họ tên chia hai cột.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/signup-01.json",
+      "view": "view/signup-01.html"
+    },
+    {
+      "name": "signup-02",
+      "type": "block",
+      "cat": "signup",
+      "title": "Đăng ký hai cột",
+      "desc": "Cột trái liệt kê lợi ích, cột phải là form.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/signup-02.json",
+      "view": "view/signup-02.html"
+    },
+    {
+      "name": "signup-03",
+      "type": "block",
+      "cat": "signup",
+      "title": "Đăng ký nhiều bước",
+      "desc": "Thanh tiến trình 3 bước, mỗi bước một nhóm thông tin.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/signup-03.json",
+      "view": "view/signup-03.html"
+    },
+    {
+      "name": "stats-01",
+      "type": "block",
+      "cat": "other",
+      "title": "Tổng quan số liệu",
+      "desc": "Ba thẻ chỉ số và biểu đồ cột.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/stats-01.json",
+      "view": "view/stats-01.html"
+    },
+    {
+      "name": "table-01",
+      "type": "block",
+      "cat": "other",
+      "title": "Bảng có lọc",
+      "desc": "Ô tìm kiếm, lọc trạng thái, bảng và phân trang.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/table-01.json",
+      "view": "view/table-01.html"
+    },
+    {
+      "name": "settings-01",
+      "type": "block",
+      "cat": "other",
+      "title": "Cài đặt thông báo",
+      "desc": "Công tắc bật tắt, chọn ngôn ngữ và nút lưu.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/settings-01.json",
+      "view": "view/settings-01.html"
+    },
+    {
+      "name": "empty-01",
+      "type": "block",
+      "cat": "other",
+      "title": "Trạng thái trống",
+      "desc": "Màn hình chưa có dữ liệu, kèm hai hành động.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/blocks/empty-01.json",
+      "view": "view/empty-01.html"
+    },
+    {
+      "name": "button",
+      "type": "component",
+      "title": "Button",
+      "desc": "Thành phần Button trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-button"
+    },
+    {
+      "name": "badge",
+      "type": "component",
+      "title": "Badge",
+      "desc": "Thành phần Badge trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-badge"
+    },
+    {
+      "name": "input",
+      "type": "component",
+      "title": "Input",
+      "desc": "Thành phần Input trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-input"
+    },
+    {
+      "name": "checkbox",
+      "type": "component",
+      "title": "Checkbox",
+      "desc": "Thành phần Checkbox trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-checkbox"
+    },
+    {
+      "name": "radio",
+      "type": "component",
+      "title": "Radio",
+      "desc": "Thành phần Radio trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-radio"
+    },
+    {
+      "name": "select",
+      "type": "component",
+      "title": "Select",
+      "desc": "Thành phần Select trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-select"
+    },
+    {
+      "name": "card",
+      "type": "component",
+      "title": "Card",
+      "desc": "Thành phần Card trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-card"
+    },
+    {
+      "name": "switch",
+      "type": "component",
+      "title": "Switch",
+      "desc": "Thành phần Switch trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-switch"
+    },
+    {
+      "name": "tooltip",
+      "type": "component",
+      "title": "Tooltip",
+      "desc": "Thành phần Tooltip trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-tooltip"
+    },
+    {
+      "name": "progress",
+      "type": "component",
+      "title": "Progress",
+      "desc": "Thành phần Progress trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-progress"
+    },
+    {
+      "name": "alert",
+      "type": "component",
+      "title": "Alert",
+      "desc": "Thành phần Alert trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-alert"
+    },
+    {
+      "name": "dialog",
+      "type": "component",
+      "title": "Dialog",
+      "desc": "Thành phần Dialog trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-dialog"
+    },
+    {
+      "name": "tabs",
+      "type": "component",
+      "title": "Tabs",
+      "desc": "Thành phần Tabs trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-tabs"
+    },
+    {
+      "name": "table",
+      "type": "component",
+      "title": "Table",
+      "desc": "Thành phần Table trong components.css. Cài cùng gói f2-ui.",
+      "url": "https://hda656.github.io/f2-ui/f2-ui/r/f2-ui.json",
+      "view": "index.html#docs-table"
+    }
+  ]
+}
