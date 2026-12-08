@@ -248,3 +248,20 @@ dialog.dialog{position:fixed}
 @media (prefers-reduced-motion:reduce){.blk-sb .chev{transition:none}}
 .blk-auth h1{font:600 20px/26px var(--font-sans);margin:0}
 .blk-stats .badge{justify-self:start}
+
+/* ===== Kiểu shadcn (tùy chọn) =====
+   Mặc định F2 đi theo số đo Figma. Thêm class "style-shadcn" lên <html> (hoặc một khung bất kỳ) để có dáng kiểu shadcn/ui:
+   nền trắng, nút chính màu chữ (đen/trắng), viền nhạt, chữ đậm 500, phông Geist.
+   Thêm "brand-primary" để giữ màu thương hiệu cho nút chính. Viền ô nhập, công tắc và vòng tiêu điểm giữ nguyên để đủ tương phản 3:1. */
+.style-shadcn{--font-sans:"Geist","Inter",ui-sans-serif,system-ui,sans-serif;
+  --background:var(--base-white);--card:var(--base-white);--popover:var(--base-white);--background-default:var(--base-white);--layer-02:var(--base-white);
+  --border:var(--gray-4);--border-subtle-01:var(--gray-5);--sidebar:var(--gray-2);--sidebar-border:var(--gray-4);
+  --secondary:var(--gray-3);--secondary-foreground:var(--gray-12);--accent:var(--gray-3);--accent-foreground:var(--gray-12);--layer-accent-01:var(--gray-2)}
+.dark.style-shadcn,.dark .style-shadcn{--background:var(--gray-1);--card:var(--gray-2);--popover:var(--gray-2);--background-default:var(--gray-1);--layer-02:var(--gray-2);--sidebar:var(--gray-2)}
+.style-shadcn:not(.brand-primary){--primary:var(--gray-12);--primary-foreground:var(--gray-1);--sidebar-primary:var(--gray-12);--sidebar-primary-foreground:var(--gray-1);--button-primary-active:var(--gray-11)}
+.style-shadcn .btn,.style-shadcn .badge,.style-shadcn .tabs button,.style-shadcn .blk-sb a,.style-shadcn .blk-sb summary{font-weight:500}
+.style-shadcn .btn:not(.secondary):not(.outline):not(.ghost):not(.destructive):not(.link):hover{background:color-mix(in srgb,var(--primary) 88%,var(--background))}
+.style-shadcn .btn.outline,.style-shadcn .badge.outline{border-color:var(--border)}
+.style-shadcn .btn.outline,.style-shadcn .input{box-shadow:0 1px 2px color-mix(in srgb,var(--foreground) 6%,transparent)}
+.style-shadcn .card{border-color:var(--border);box-shadow:0 1px 2px color-mix(in srgb,var(--foreground) 5%,transparent)}
+.style-shadcn .blk-body h1,.style-shadcn .blk-auth h1{letter-spacing:-.025em}

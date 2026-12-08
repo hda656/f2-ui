@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tạo theme · F2 UI</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d74ce%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EF2%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet"><style>/* F2 Design System — tokens.css
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet"><style>/* F2 Design System — tokens.css
  * Sinh từ BẢNG BIẾN THẬT của file Figma (đọc 08/12/2026). Đừng sửa tay: sửa trong Figma rồi chạy lại build-tokens.mjs.
  * Ba tầng giống Figma: 1. Raw (màu gốc Radix) → 2. Semantic (tên Carbon) → 3. tên shadcn/ui (từ nhóm Component — States).
  * Vai trò: brand=blue, neutral=gray, error=red, success=green, warning=amber, link=purple.
@@ -1428,6 +1428,23 @@ dialog.dialog{position:fixed}
 @media (prefers-reduced-motion:reduce){.blk-sb .chev{transition:none}}
 .blk-auth h1{font:600 20px/26px var(--font-sans);margin:0}
 .blk-stats .badge{justify-self:start}
+
+/* ===== Kiểu shadcn (tùy chọn) =====
+   Mặc định F2 đi theo số đo Figma. Thêm class "style-shadcn" lên <html> (hoặc một khung bất kỳ) để có dáng kiểu shadcn/ui:
+   nền trắng, nút chính màu chữ (đen/trắng), viền nhạt, chữ đậm 500, phông Geist.
+   Thêm "brand-primary" để giữ màu thương hiệu cho nút chính. Viền ô nhập, công tắc và vòng tiêu điểm giữ nguyên để đủ tương phản 3:1. */
+.style-shadcn{--font-sans:"Geist","Inter",ui-sans-serif,system-ui,sans-serif;
+  --background:var(--base-white);--card:var(--base-white);--popover:var(--base-white);--background-default:var(--base-white);--layer-02:var(--base-white);
+  --border:var(--gray-4);--border-subtle-01:var(--gray-5);--sidebar:var(--gray-2);--sidebar-border:var(--gray-4);
+  --secondary:var(--gray-3);--secondary-foreground:var(--gray-12);--accent:var(--gray-3);--accent-foreground:var(--gray-12);--layer-accent-01:var(--gray-2)}
+.dark.style-shadcn,.dark .style-shadcn{--background:var(--gray-1);--card:var(--gray-2);--popover:var(--gray-2);--background-default:var(--gray-1);--layer-02:var(--gray-2);--sidebar:var(--gray-2)}
+.style-shadcn:not(.brand-primary){--primary:var(--gray-12);--primary-foreground:var(--gray-1);--sidebar-primary:var(--gray-12);--sidebar-primary-foreground:var(--gray-1);--button-primary-active:var(--gray-11)}
+.style-shadcn .btn,.style-shadcn .badge,.style-shadcn .tabs button,.style-shadcn .blk-sb a,.style-shadcn .blk-sb summary{font-weight:500}
+.style-shadcn .btn:not(.secondary):not(.outline):not(.ghost):not(.destructive):not(.link):hover{background:color-mix(in srgb,var(--primary) 88%,var(--background))}
+.style-shadcn .btn.outline,.style-shadcn .badge.outline{border-color:var(--border)}
+.style-shadcn .btn.outline,.style-shadcn .input{box-shadow:0 1px 2px color-mix(in srgb,var(--foreground) 6%,transparent)}
+.style-shadcn .card{border-color:var(--border);box-shadow:0 1px 2px color-mix(in srgb,var(--foreground) 5%,transparent)}
+.style-shadcn .blk-body h1,.style-shadcn .blk-auth h1{letter-spacing:-.025em}
 </style>
 <style>
 html,body{height:100%}body{overflow:hidden}
@@ -1509,6 +1526,7 @@ dialog::backdrop{background:var(--misc-overlay)}dialog textarea{width:100%;heigh
 <aside class="panel" id="panel">
  <div><h1>Tạo bộ giao diện</h1><p class="sub">Chọn màu, phông, bo góc… xem ngay trên giao diện thật rồi lấy mã. Khóa mục muốn giữ, bấm Xáo ngẫu nhiên để thử phương án khác.</p></div>
  <div class="grp"><div class="gl"><span id="gl-d">Mẫu theo dự án</span></div><div class="chips" id="presets" role="group" aria-labelledby="gl-d"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-style">Kiểu giao diện</span><button class="lock" data-lock="style" aria-pressed="false" aria-label="Khóa Kiểu giao diện" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="style" role="group" aria-labelledby="gl-style"></div><p class="sub" id="styleHint" style="margin:6px 0 0;font-size:12px"></p></div>
  <div class="grp"><div class="gl"><span id="gl-brand">Màu thương hiệu</span><button class="lock" data-lock="brand" aria-pressed="false" aria-label="Khóa Màu thương hiệu" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="sw" id="brand" role="group" aria-labelledby="gl-brand"></div><div class="strip" id="stripB" style="margin-top:8px"></div></div>
  <div class="grp"><div class="gl"><span id="gl-neutral">Màu trung tính</span><button class="lock" data-lock="neutral" aria-pressed="false" aria-label="Khóa Màu trung tính" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="neutral" role="group" aria-labelledby="gl-neutral"></div><div class="strip" id="stripN" style="margin-top:8px"></div></div>
  <div class="grp"><div class="gl"><span id="gl-chart">Màu biểu đồ</span><button class="lock" data-lock="chart" aria-pressed="false" aria-label="Khóa Màu biểu đồ" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="chart" role="group" aria-labelledby="gl-chart"></div></div>
@@ -1544,7 +1562,7 @@ const BR=window.F2_BRANDS,NE=window.F2_NEUTRALS;
 const VI={amber:'Hổ phách',blue:'Xanh dương',bronze:'Đồng',brown:'Nâu',crimson:'Đỏ thẫm',cyan:'Lơ',gold:'Vàng kim',grass:'Cỏ',green:'Xanh lá',indigo:'Chàm',iris:'Iris',jade:'Ngọc',lime:'Chanh',mint:'Bạc hà',orange:'Cam',pink:'Hồng',plum:'Mận',purple:'Tím',red:'Đỏ',ruby:'Ruby',sky:'Trời',teal:'Xanh ngọc',tomato:'Cà chua',violet:'Tím than',yellow:'Vàng'};
 const RADII={'Vuông':['2px','2px','4px'],'Chuẩn F2':['8px','6px','16px'],'Tròn':['14px','12px','24px']};
 const DENS={'Gọn':['28px','32px'],'Chuẩn F2':['32px','36px'],'Thoáng':['38px','42px']};
-const FONTS={'Inter':'"Inter",ui-sans-serif,system-ui,sans-serif','Be Vietnam Pro':'"Be Vietnam Pro","Inter",sans-serif','Serif':'"Times New Roman",serif','Mono':'"Space Mono",ui-monospace,monospace'};
+const FONTS={'Inter':'"Inter",ui-sans-serif,system-ui,sans-serif','Geist':'"Geist","Inter",ui-sans-serif,system-ui,sans-serif','Be Vietnam Pro':'"Be Vietnam Pro","Inter",sans-serif','Serif':'"Times New Roman",serif','Mono':'"Space Mono",ui-monospace,monospace'};
 const LAYOUTS={'Thanh bên':'side','Thanh trên':'top','Một cột':'centered'};
 const DVIEWS={'Bảng':'table','Thẻ':'cards','Danh sách':'list','Kanban':'kanban'};
 const DEVICES={'Máy tính':'100%','Máy tính bảng':'768px','Điện thoại':'390px'};
@@ -1583,8 +1601,11 @@ const PRESETS={
 const CHARTS={'Theo thương hiệu':null,'Xanh ngọc':'teal','Tím':'violet','Cam':'orange','Hồng':'pink','Trung tính':'gray'};
 const HEADS={'Như chữ thường':null,'Inter':FONTS['Inter'],'Be Vietnam Pro':FONTS['Be Vietnam Pro'],'Serif':FONTS['Serif'],'Mono':FONTS['Mono']};
 const MENUS={'Nền sáng':'','Nền đậm':'m-solid','Trong suốt':'m-ghost'},ACCENTS={'Nhẹ':'','Đậm':'a-bold'};
+const STYLES={'F2 (theo Figma)':'','shadcn':'style-shadcn','shadcn + màu thương hiệu':'style-shadcn brand-primary'};
+const STYLE_HINT={'F2 (theo Figma)':'Đúng số đo và màu của file Figma F2.','shadcn':'Nền trắng, nút chính đen, viền nhạt, chữ đậm 500, phông Geist. Thêm class style-shadcn lên <html>.','shadcn + màu thương hiệu':'Dáng shadcn nhưng nút chính giữ màu thương hiệu. Thêm class "style-shadcn brand-primary" lên <html>.'};
+let lastStyle='F2 (theo Figma)';
 const LOCK=new Set();
-const st={chart:'Theo thương hiệu',heading:'Như chữ thường',menu:'Nền sáng',accent:'Nhẹ',d:'utm',brand:'blue',neutral:'gray',mode:'Sáng',radius:'Chuẩn F2',density:'Gọn',font:'Inter',layout:'Thanh bên',dview:'Bảng',device:'Máy tính',tab:'app',scr:0};
+const st={style:'F2 (theo Figma)',chart:'Theo thương hiệu',heading:'Như chữ thường',menu:'Nền sáng',accent:'Nhẹ',d:'utm',brand:'blue',neutral:'gray',mode:'Sáng',radius:'Chuẩn F2',density:'Gọn',font:'Inter',layout:'Thanh bên',dview:'Bảng',device:'Máy tính',tab:'app',scr:0};
 function chips(id,opts,key,labels){const el=$('#'+id);el.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.className='chip';b.textContent=labels?labels[o]||o:o;b.setAttribute('aria-pressed',st[key]===o);b.onclick=()=>{st[key]=o;apply()};el.appendChild(b)})}
 function steps(f){return Array.from({length:12},(_,i)=>`<i style="background:var(--${f}-${i+1})" title="${f}-${i+1}"></i>`).join('')}
 function themeVars(){const v={};for(let i=1;i<=12;i++){if(st.brand!=='blue')v['--blue-'+i]=`var(--${st.brand}-${i})`;if(st.neutral!=='gray')v['--gray-'+i]=`var(--${st.neutral}-${i})`}
@@ -1670,10 +1691,12 @@ function galHTML(){return `
 <section><h3>Tooltip · Dialog</h3><div class="r" style="padding-top:28px"><button class="btn outline icon" data-tip="Thêm mới" aria-label="Thêm mới">+</button><button class="btn" onclick="document.getElementById('gdlg').showModal()">Mở dialog</button></div>
 <dialog class="dialog" id="gdlg" aria-labelledby="gdlgt"><div class="hd"><h2 id="gdlgt">Lưu thay đổi?</h2><p class="desc">Thay đổi sẽ áp dụng cho toàn bộ dự án.</p></div><div class="bd"><label class="choice"><input class="check" type="checkbox"> Không hỏi lại</label></div><div class="ft"><button class="btn outline" onclick="this.closest('dialog').close()">Hủy</button><button class="btn" onclick="this.closest('dialog').close()">Lưu</button></div><button class="btn ghost icon lg x" aria-label="Đóng" onclick="this.closest('dialog').close()">✕</button></dialog></section>`}
 function tokHTML(){const keys=[['Background','--background'],['Layer 01','--layer-01'],['Layer 02','--layer-02'],['Field 01','--field-01'],['Border subtle','--border-subtle-01'],['Border strong','--border-strong-01'],['Text primary','--text-primary'],['Text secondary','--text-secondary'],['Button primary','--button-primary'],['Button primary hover','--button-primary-hover'],['Button danger','--button-danger'],['Support success','--support-success'],['Support warning','--support-warning'],['Support error','--support-error'],['Support info','--support-info'],['Focus','--focus-default'],['Link','--link-primary'],['Chart 1','--chart-1'],['Chart 3','--chart-3'],['Chart 5','--chart-5']];
- const cs=getComputedStyle(root);
+ const cs=getComputedStyle($('.stage'));
  return `<section><h3>Thang màu thương hiệu (${st.brand}) và trung tính (${st.neutral})</h3><div class="strip">${steps(st.brand)}</div><div class="strip">${steps(st.neutral)}</div></section><section><h3>Màu theo công dụng (Semantic) — ${st.mode}</h3><div class="tk">${keys.map(([n,v])=>`<div><i style="background:var(${v})"></i><span><b>${n}</b><br>${v}<br><span class="muted">${cs.getPropertyValue(v).trim()||''}</span></span></div>`).join('')}</div></section>`}
-function buildCSS(){const v=themeVars();return `/* Theme: ${DATA[st.d].name} — ${st.mode} */\n:root {\n${Object.entries(v).map(([k,x])=>`  ${k}: ${x};`).join('\n')}\n}\n/* Chế độ tối: thêm class "dark" vào <html> */\n`}
+function buildCSS(){const v=themeVars();return `/* Theme: ${DATA[st.d].name} — ${st.mode} */\n:root {\n${Object.entries(v).map(([k,x])=>`  ${k}: ${x};`).join('\n')}\n}\n/* Chế độ tối: thêm class "dark" vào <html> */\n`+(STYLES[st.style]?`/* Kiểu shadcn: thêm class "${STYLES[st.style]}" vào <html>. CSS kiểu này có sẵn trong components.css; nạp thêm phông Geist nếu dùng. */`+String.fromCharCode(10):'')}
 function apply(){
+ if(st.style!==lastStyle){const was=!!STYLES[lastStyle],now=!!STYLES[st.style];if(now&&!was&&st.font==='Inter')st.font='Geist';if(!now&&was&&st.font==='Geist')st.font='Inter';lastStyle=st.style}
+ const stg=$('.stage');stg.className='stage '+STYLES[st.style];stg.style.setProperty('--font-sans',FONTS[st.font]);$('#styleHint').textContent=STYLE_HINT[st.style];chips('style',Object.keys(STYLES),'style');
  const mode=st.mode==='Tối'||(st.mode==='Theo máy'&&matchMedia('(prefers-color-scheme: dark)').matches);root.classList.toggle('dark',mode);root.classList.toggle('light',!mode);
  for(let i=1;i<=12;i++){root.style.removeProperty('--blue-'+i);root.style.removeProperty('--gray-'+i)}
  Object.entries(themeVars()).forEach(([k,x])=>root.style.setProperty(k,x));
@@ -1690,12 +1713,12 @@ function apply(){
 }
 $('#appRoot').addEventListener('click',e=>{const a=e.target.closest('[data-scr]');if(!a)return;e.preventDefault();st.scr=+a.dataset.scr;apply()});
 $('#tabs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;st.tab=v;[...$('#tabs').children].forEach(b=>b.setAttribute('aria-selected',b===e.target));['app','gal','tok'].forEach(x=>$('#v-'+x).classList.toggle('on',x===v));if(v==='tok')$('#tokv').innerHTML=tokHTML()};
-const PK=[['d',()=>Object.keys(DATA)],['brand',()=>BR],['neutral',()=>NE],['chart',()=>Object.keys(CHARTS)],['radius',()=>Object.keys(RADII)],['density',()=>Object.keys(DENS)],['font',()=>Object.keys(FONTS)],['heading',()=>Object.keys(HEADS)],['menu',()=>Object.keys(MENUS)],['accent',()=>Object.keys(ACCENTS)],['layout',()=>Object.keys(LAYOUTS)],['dview',()=>Object.keys(DVIEWS)],['mode',()=>['Sáng','Tối','Theo máy']]];
+const PK=[['d',()=>Object.keys(DATA)],['brand',()=>BR],['neutral',()=>NE],['chart',()=>Object.keys(CHARTS)],['radius',()=>Object.keys(RADII)],['density',()=>Object.keys(DENS)],['font',()=>Object.keys(FONTS)],['heading',()=>Object.keys(HEADS)],['menu',()=>Object.keys(MENUS)],['accent',()=>Object.keys(ACCENTS)],['layout',()=>Object.keys(LAYOUTS)],['dview',()=>Object.keys(DVIEWS)],['mode',()=>['Sáng','Tối','Theo máy']],['style',()=>Object.keys(STYLES)]];
 function encodeP(){return PK.map(([k,f])=>Math.max(0,f().indexOf(st[k])).toString(36)).join('')}
-function decodeP(c){c=String(c||'').trim().replace(/^.*[#&]p=/,'').replace(/^--preset\s*/,'');if(!/^[0-9a-z]+$/.test(c)||c.length!==PK.length)return null;const o={};for(let i=0;i<PK.length;i++){const L=PK[i][1](),n=parseInt(c[i],36);if(!(n<L.length))return null;o[PK[i][0]]=L[n]}return o}
+function decodeP(c){c=String(c||'').trim().replace(/^.*[#&]p=/,'').replace(/^--preset\s*/,'');if(/^[0-9a-z]+$/.test(c)&&c.length===PK.length-1)c+='0';if(!/^[0-9a-z]+$/.test(c)||c.length!==PK.length)return null;const o={};for(let i=0;i<PK.length;i++){const L=PK[i][1](),n=parseInt(c[i],36);if(!(n<L.length))return null;o[PK[i][0]]=L[n]}return o}
 const SHN=["background","foreground","card","card-foreground","popover","popover-foreground","primary","primary-foreground","secondary","secondary-foreground","muted","muted-foreground","accent","accent-foreground","destructive","destructive-foreground","border","input","ring","sidebar","sidebar-foreground","sidebar-primary","sidebar-primary-foreground","sidebar-accent","sidebar-accent-foreground","sidebar-border","sidebar-ring","chart-1","chart-2","chart-3","chart-4","chart-5"];
 const SITE='https://hda656.github.io/f2-ui/';
-function probe(mode){const p=document.createElement('div');p.className=mode;p.style.cssText='position:absolute;width:0;height:0;overflow:hidden';Object.entries(themeVars()).forEach(([k,x])=>p.style.setProperty(k,x));document.body.appendChild(p);const cs=getComputedStyle(p),o={};SHN.forEach(n=>{const src=/^chart-\d$/.test(n)?(CHARTS[st.chart]?'--chart-0'+(6-n.slice(6)):'--viz-'+n.slice(6)):'--'+n;o[n]=cs.getPropertyValue(src).trim()});p.remove();return o}
+function probe(mode){const p=document.createElement('div');p.className=mode+' '+STYLES[st.style];p.style.cssText='position:absolute;width:0;height:0;overflow:hidden';Object.entries(themeVars()).forEach(([k,x])=>p.style.setProperty(k,x));document.body.appendChild(p);const cs=getComputedStyle(p),o={};SHN.forEach(n=>{const src=/^chart-\d$/.test(n)?(CHARTS[st.chart]?'--chart-0'+(6-n.slice(6)):'--viz-'+n.slice(6)):'--'+n;o[n]=cs.getPropertyValue(src).trim()});p.remove();return o}
 function shadCSS(){const L=probe('light'),D=probe('dark');const blk=(sel,V,r)=>sel+' {\n'+(r?'  --radius: '+RADII[st.radius][0]+';\n':'')+SHN.filter(n=>V[n]).map(n=>'  --'+n+': '+V[n]+';').join('\n')+'\n}';return '/* '+DATA[st.d].name+' — dán vào globals.css của dự án shadcn/ui (Tailwind v4) */\n'+blk(':root',L,1)+'\n\n'+blk('.dark',D)+'\n'}
 const KH={f2:'Dán sau tokens.css. Chỉ ghi đè những gì khác mặc định của F2; giá trị đều là token, không có mã màu gõ tay.',shadcn:'Dán vào globals.css của một dự án shadcn/ui bất kỳ. Giá trị đã giải mã cho cả sáng và tối.',cli:'Chạy trong thư mục dự án shadcn/ui. Lệnh chỉ cài màu (thương hiệu + trung tính); bo góc, phông và màu biểu đồ lấy ở tab shadcn/ui.'};
 function codeFor(k){if(k==='shadcn')return shadCSS();if(k==='cli')return 'npx shadcn@latest add '+SITE+'f2-ui/r/themes/'+st.brand+'-'+st.neutral+'.json\n';return buildCSS()}
@@ -1710,7 +1733,7 @@ $('#popen').onclick=()=>{$('#pin').value='';$('#perr').textContent='';$('#pdlg')
 $('#pform').onsubmit=e=>{if(e.submitter&&e.submitter.value==='cancel')return;const o=decodeP($('#pin').value);if(!o){e.preventDefault();$('#perr').textContent='Mã không hợp lệ. Mã gồm '+PK.length+' ký tự chữ và số, VD lấy từ ô Mã preset.';return}Object.assign(st,o,{scr:0});apply()};
 $('#panel').addEventListener('click',e=>{const l=e.target.closest('.lock');if(!l)return;const k=l.dataset.lock;LOCK.has(k)?LOCK.delete(k):LOCK.add(k);l.setAttribute('aria-pressed',LOCK.has(k))});
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-$('#shuf').onclick=()=>{const R={brand:BR,neutral:NE,chart:Object.keys(CHARTS),radius:Object.keys(RADII),density:Object.keys(DENS),font:Object.keys(FONTS),heading:Object.keys(HEADS),menu:Object.keys(MENUS),accent:Object.keys(ACCENTS),layout:Object.keys(LAYOUTS),dview:Object.keys(DVIEWS)};Object.entries(R).forEach(([k,L])=>{if(!LOCK.has(k))st[k]=pick(L)});apply()};
+$('#shuf').onclick=()=>{const R={style:Object.keys(STYLES),brand:BR,neutral:NE,chart:Object.keys(CHARTS),radius:Object.keys(RADII),density:Object.keys(DENS),font:Object.keys(FONTS),heading:Object.keys(HEADS),menu:Object.keys(MENUS),accent:Object.keys(ACCENTS),layout:Object.keys(LAYOUTS),dview:Object.keys(DVIEWS)};Object.entries(R).forEach(([k,L])=>{if(!LOCK.has(k))st[k]=pick(L)});apply()};
 {const o=decodeP(location.hash);if(o)Object.assign(st,o)}
 apply();
 (function(){var L;try{L=localStorage.getItem('f2-lang')||'en'}catch(e){L='en'}if(L!=='en')return;var M={'Tài liệu':'Docs','Thành phần':'Components','Biểu đồ':'Charts','Danh mục':'Directory','Màu sắc':'Colors','Tạo theme':'Create'};[].forEach.call(document.querySelectorAll('.topnav a'),function(a){if(M[a.textContent])a.textContent=M[a.textContent]})})();
