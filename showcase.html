@@ -1186,7 +1186,7 @@ h1,h2,h3,p{margin:0}
 .btn:hover{background:var(--interactive-hover)}
 .btn:focus-visible,.input:focus-visible,select:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .btn.lg{height:var(--control-h-lg)}
-.btn.secondary{background:var(--secondary);color:var(--secondary-foreground)}.btn.secondary:hover{background:var(--layer-hover-01)}
+.btn.secondary{background:var(--secondary);color:var(--secondary-foreground)}.btn.secondary:hover{background:var(--accent)} /* layer-hover-01 trùng màu nền nút phụ trong Figma nên dùng accent */
 .btn.outline{background:transparent;color:var(--foreground);border-color:var(--border-strong-01)}.btn.outline:hover{background:var(--accent)}
 .btn.ghost{background:transparent;color:var(--foreground)}.btn.ghost:hover{background:var(--accent)}
 .btn.destructive{background:var(--destructive);color:var(--destructive-foreground)}
@@ -1713,4 +1713,5 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 $('#shuf').onclick=()=>{const R={brand:BR,neutral:NE,chart:Object.keys(CHARTS),radius:Object.keys(RADII),density:Object.keys(DENS),font:Object.keys(FONTS),heading:Object.keys(HEADS),menu:Object.keys(MENUS),accent:Object.keys(ACCENTS),layout:Object.keys(LAYOUTS),dview:Object.keys(DVIEWS)};Object.entries(R).forEach(([k,L])=>{if(!LOCK.has(k))st[k]=pick(L)});apply()};
 {const o=decodeP(location.hash);if(o)Object.assign(st,o)}
 apply();
+(function(){var L;try{L=localStorage.getItem('f2-lang')||'en'}catch(e){L='en'}if(L!=='en')return;var M={'Tài liệu':'Docs','Thành phần':'Components','Biểu đồ':'Charts','Danh mục':'Directory','Màu sắc':'Colors','Tạo theme':'Create'};[].forEach.call(document.querySelectorAll('.topnav a'),function(a){if(M[a.textContent])a.textContent=M[a.textContent]})})();
 </script></body></html>

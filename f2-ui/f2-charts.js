@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
-  var fmt = function (v) { return typeof v === 'number' ? v.toLocaleString('vi-VN') : String(v); };
+  var fmt = function (v) { return typeof v === 'number' ? v.toLocaleString((document.documentElement.lang||'vi').slice(0,2)==='en'?'en-US':'vi-VN') : String(v); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function niceMax(m) { if (m <= 0) return 1; var p = Math.pow(10, Math.floor(Math.log10(m))), n = m / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
   function ticks(max) { var out = []; for (var i = 0; i <= 4; i++) out.push(max * i / 4); return out; }
