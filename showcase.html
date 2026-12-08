@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F2 Design System — Showcase</title>
+<title>Showcase · F2 UI</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d74ce%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EF2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet"><style>/* F2 Design System — tokens.css
  * Sinh từ BẢNG BIẾN THẬT của file Figma (đọc 08/12/2026). Đừng sửa tay: sửa trong Figma rồi chạy lại build-tokens.mjs.
@@ -1369,7 +1369,17 @@ dialog.dialog{position:fixed}
 </style>
 <style>
 html,body{height:100%}body{overflow:hidden}
-.shell{display:grid;grid-template-columns:320px 1fr;height:100vh}
+.shell{display:grid;grid-template-columns:320px 1fr;height:calc(100vh - 57px)}
+/* thanh menu chung của site */
+.hdr{position:relative;z-index:5;height:56px;display:flex;align-items:center;gap:20px;padding:0 24px;border-bottom:1px solid var(--border);background:var(--background);font-family:var(--font-sans)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;color:var(--foreground);flex:none}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--primary);display:grid;place-items:center;color:var(--primary-foreground);font:700 12px var(--font-sans);font-style:normal}
+.topnav{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}.topnav::-webkit-scrollbar{display:none}
+.topnav a{padding:6px 10px;border-radius:var(--radius-lg);text-decoration:none;color:var(--muted-foreground);font-weight:500;font-size:14px;white-space:nowrap}.topnav a:hover,.topnav a.on{color:var(--foreground)}
+.topnav a:focus-visible,.logo:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-40px;z-index:10;padding:8px 12px;background:var(--background);border:1px solid var(--border);border-radius:var(--radius-md)}.skip:focus{top:8px}
+@media(max-width:820px){.hdr{gap:12px;padding:0 12px}}
+
 .panel{border-right:1px solid var(--border);background:var(--layer-01);overflow:auto;padding:16px;display:grid;gap:18px;align-content:start}
 .panel h1{font:700 16px/20px var(--font-sans)}.panel .sub{color:var(--muted-foreground);font-size:12px}
 .grp>label{display:block;font:600 12px/16px var(--font-sans);color:var(--muted-foreground);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
@@ -1415,8 +1425,13 @@ html,body{height:100%}body{overflow:hidden}
 .tk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.tk div{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;font-size:12px}.tk i{display:block;height:36px}.tk span{display:block;padding:6px 8px}
 dialog{border:1px solid var(--border);border-radius:var(--radius-2xl);background:var(--card);color:var(--foreground);width:min(640px,92vw);padding:16px}
 dialog::backdrop{background:var(--misc-overlay)}dialog textarea{width:100%;height:280px;font:12px/16px var(--font-mono);background:var(--input);color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px}
-@media(max-width:900px){.shell{grid-template-columns:1fr;grid-template-rows:auto 1fr}.panel{max-height:42vh;border-right:0;border-bottom:1px solid var(--border)}}
+@media(max-width:900px){.shell{grid-template-columns:1fr;grid-template-rows:38vh minmax(0,1fr)}.panel{max-height:38vh;border-right:0;border-bottom:1px solid var(--border)}}
 </style></head><body>
+<a class="skip" href="#panel">Bỏ qua tới nội dung</a>
+<header class="hdr">
+ <a class="logo" href="index.html#home"><i>F2</i>F2 UI</a>
+ <nav class="topnav" aria-label="Điều hướng chính"><a href="index.html#docs-gioi-thieu">Tài liệu</a><a href="index.html#docs-button">Thành phần</a><a href="index.html#docs-khoi-mau">Khối mẫu</a><a href="index.html#docs-bieu-do">Biểu đồ</a><a href="index.html#docs-theming">Giao diện</a><a href="index.html#docs-token">Màu sắc</a><a class="on" href="showcase.html" aria-current="page">Showcase</a></nav>
+</header>
 <div class="shell">
 <aside class="panel" id="panel">
  <div><h1>F2 Design System</h1><p class="sub">Showcase · chỉnh theme và xem ngay trên giao diện. Dữ liệu là nội dung mẫu.</p></div>
