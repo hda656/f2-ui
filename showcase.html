@@ -1471,9 +1471,9 @@ html,body{height:100%}body{overflow:hidden}
 .sw button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;outline-offset:2px}
 .sw button[aria-pressed=true]{border-color:var(--foreground)}
 .strip{display:flex;border-radius:6px;overflow:hidden;border:1px solid var(--border)}.strip i{flex:1;height:18px}
-.stage{display:grid;grid-template-rows:auto 1fr;min-width:0;background:var(--background)}
+.stage{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0;overflow:hidden;background:var(--background)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border)}
-.canvas{overflow:auto;padding:20px;background:var(--layer-02)}
+.canvas{overflow:auto;min-height:0;overscroll-behavior:contain;padding:20px;background:var(--layer-02)}
 .frame{margin:0 auto;border:1px solid var(--border);border-radius:var(--radius-2xl);background:var(--background);overflow:hidden;transition:width .2s;container-type:inline-size;min-height:560px}
 /* ứng dụng mẫu */
 .app{display:flex;min-height:560px}.app.top-nav{flex-direction:column}
@@ -1497,7 +1497,7 @@ html,body{height:100%}body{overflow:hidden}
 .mt .bar{height:8px;border-radius:99px;background:var(--muted);overflow:hidden;margin-top:8px}.mt .bar i{display:block;height:100%;border-radius:99px}
 .chat{display:grid;gap:8px;max-height:300px;overflow:auto}.bub{max-width:80%;padding:8px 12px;border-radius:var(--radius-2xl);line-height:20px}.bub.me{justify-self:end;background:var(--primary);color:var(--primary-foreground)}.bub.bot{justify-self:start;background:var(--secondary);color:var(--secondary-foreground)}
 .frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tgl{display:flex;align-items:center;gap:10px}
-.ov2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:stretch}.ov2>.card{align-content:start}.ov2>.st-card{grid-template-rows:auto auto 1fr}.st-card .hb{align-content:space-evenly}.ov2.eq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.ov2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:stretch}.ov2>.card{align-content:start}.ov2>.st-card{grid-template-rows:auto auto 1fr}.st-card .hb{align-content:space-evenly}.ov2.eq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.tl{list-style:none;margin:0;padding:0;display:grid;gap:14px}.tl li{display:flex;gap:10px;align-items:flex-start;line-height:20px}.tl .badge{vertical-align:middle}
 .tr-card .hd{align-items:flex-start}.tr-tabs button{font-size:12px;padding:0 10px;height:28px}
 .tr{display:grid;grid-template-columns:auto 1fr;grid-template-rows:240px auto;column-gap:10px;row-gap:6px}.tr[hidden]{display:none}
 .tr-y{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--muted-foreground);text-align:right;margin:-7px 0}
@@ -1728,8 +1728,8 @@ function appHTML(){const D=DATA[st.d];const b=(i)=>`<span class="badge${[ '',' s
  const stats=`<div class="stats">${D.stats.map(s=>`<div class="card stat"><span class="muted">${s[0]}</span><span class="n">${s[1]}</span></div>`).join('')}</div>`;
  const recent=`<div class="card"><h3>Gần đây</h3><div class="list">${D.rows.slice(0,4).map(r=>`<div class="it"><div class="grow"><b>${r[0]}</b><div class="muted">${r[1]} · ${r[2]}</div></div>${b(r[3])}</div>`).join('')}</div></div>`;
  const plain=`<div class="hd"><div><h2>${cur[0]}</h2><span class="muted">${D.name}${TL(' · sample data',' · dữ liệu mẫu')}</span></div></div>`;
- const extra=SC.filter(x=>!['overview','data'].includes(x[1])).slice(0,2);const viewAll=`<div class="card"><div class="hd"><h3>${D.ent}</h3><button class="btn ghost sm" data-scr="${SC.findIndex(x=>x[1]==='data')}">${TL('View all','Xem tất cả')}</button></div>${body}</div>`;
- const inner=cur[1]==='overview'?head+stats+`<div class="ov2">${trendHTML(st.d)}${chart}</div>`+`<div class="ov2 eq">${recent}${extra[0]?kindHTML(extra[0][1],extra[0][2],D):''}</div>`+(SC.some(x=>x[1]==='data')?viewAll:'')+(extra[1]?kindHTML(extra[1][1],extra[1][2],D):''):cur[1]==='data'?head+body:plain+kindHTML(cur[1],cur[2],D);
+ const extra=SC.filter(x=>!['overview','data'].includes(x[1]));const AGO=TL(['2 min ago','18 min ago','1 hour ago','3 hours ago','Yesterday','2 days ago'],['2 phút trước','18 phút trước','1 giờ trước','3 giờ trước','Hôm qua','2 ngày trước']);const WHO=['Minh An','Thu Cúc','Hải Bình','Lan Anh','Quốc Huy','Bảo Ngọc'];const activity=`<div class="card"><h3>${TL('Activity','Hoạt động')}</h3><ol class="tl">${D.rows.map((r,i)=>`<li><span class="avatar">${WHO[i%6].split(' ').map(w=>w[0]).join('')}</span><div><b>${WHO[i%6]}</b> ${TL('updated','đã cập nhật')} <b>${r[0]}</b> → ${b(r[3])}<div class="muted" style="font-size:12px">${AGO[i%6]}</div></div></li>`).join('')}</ol></div>`;const pairs=[];const rest=[...extra.slice(1).map(x=>kindHTML(x[1],x[2],D)),activity];for(let i=0;i<rest.length;i+=2)pairs.push(rest[i+1]?`<div class="ov2 eq">${rest[i]}${rest[i+1]}</div>`:rest[i]);const viewAll=`<div class="card"><div class="hd"><h3>${D.ent}</h3><button class="btn ghost sm" data-scr="${SC.findIndex(x=>x[1]==='data')}">${TL('View all','Xem tất cả')}</button></div>${body}</div>`;
+ const inner=cur[1]==='overview'?head+stats+`<div class="ov2">${trendHTML(st.d)}${chart}</div>`+`<div class="ov2 eq">${recent}${extra[0]?kindHTML(extra[0][1],extra[0][2],D):''}</div>`+(SC.some(x=>x[1]==='data')?viewAll:'')+pairs.join(''):cur[1]==='data'?head+body:plain+kindHTML(cur[1],cur[2],D);
  const stabs=st.layout==='Một cột'?`<div class="tabs" role="group" aria-label="Màn hình" style="overflow-x:auto;max-width:100%">${SC.map((x,i)=>`<button data-scr="${i}" aria-selected="${i===st.scr}">${x[0]}</button>`).join('')}</div>`:'';
  const main=`<div class="content">${stabs}${inner}</div>`;
  if(st.layout==='Thanh trên')return `<div class="app top-nav"><div class="topbar"><b>${D.name.split(' · ')[0]}</b><nav class="nav">${nav}</nav><span style="flex:1"></span><span class="avatar">DA</span></div>${main}</div>`;
