@@ -1276,7 +1276,7 @@ caption.sr-only{position:absolute}
 
 /* ===== Đợt 2 (0.2.0): checkbox, radio, select, dialog, tooltip, progress =====
    Đo từ file Figma F2 ngày 08/12/2026 (trang Checkbox, Radio Group, Select, Dialog, Tooltip, Process). */
-.choice{display:inline-flex;align-items:flex-start;gap:8px;cursor:pointer;font-weight:500}
+.choice{display:inline-flex;align-items:flex-start;gap:8px;cursor:pointer;font-weight:500;font-size:14px;line-height:20px} /* cố định 14/20 để ô chọn luôn nằm giữa dòng đầu, không phụ thuộc cỡ chữ của trang chứa */
 .choice .desc{display:block;font-weight:400;color:var(--text-secondary);line-height:22px}
 /* Checkbox: 18×18, bo 4, viền Border/subtle-01; Checked: nền Button/primary, dấu Text/on-color */
 input.check,input.radio{appearance:none;margin:1px 0 0;flex:none;display:inline-grid;place-content:center;border:1px solid var(--border-subtle-01);background:var(--field-01);cursor:pointer}
@@ -1286,7 +1286,7 @@ input.radio{width:16px;height:16px;border-radius:50%;margin-top:2px}
 input.check:checked,input.check:indeterminate,input.radio:checked{background:var(--button-primary);border-color:var(--button-primary)}
 input.check:checked::after{content:"";width:12px;height:9px;background:var(--text-on-color);clip-path:polygon(0 52%,13% 39%,36% 62%,87% 0,100% 13%,36% 88%)}
 input.check:indeterminate::after{content:"";width:9px;height:2px;border-radius:1px;background:var(--text-on-color)}
-input.radio:checked::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--text-on-color)}
+input.radio:checked{background:radial-gradient(circle closest-side,var(--text-on-color) 0 64%,var(--button-primary) 70%)} /* lõi trắng vẽ bằng gradient nên luôn đúng tâm ở mọi mức thu phóng */
 input.check:hover:not(:disabled):not(:checked),input.radio:hover:not(:disabled):not(:checked){border-color:var(--border-strong-01)}
 input.check:focus-visible,input.radio:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 input.check:disabled,input.radio:disabled{opacity:.5;cursor:not-allowed}
