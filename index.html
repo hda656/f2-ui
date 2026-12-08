@@ -1546,7 +1546,7 @@ dialog.pal{border:1px solid var(--border);border-radius:var(--radius-2xl);backgr
 .mz .f2c-table,.mz .f2c-legend{display:none}
 @media(max-width:1240px){.mz-grid{grid-template-columns:repeat(3,280px)}.mz-col:first-child,.mz-col:last-child{display:none}}
 @media(max-width:640px){.mz-sec{width:auto;margin:16px 0;max-height:1500px;-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent);mask-image:linear-gradient(to bottom,#000 88%,transparent)}.mz-grid{grid-template-columns:minmax(0,1fr)}.mz-col:nth-child(n+3){display:none}}
-.langb{width:auto;min-width:32px;padding:0 8px;font:600 12px var(--mono)}
+.langb{width:auto;min-width:32px;padding:0 8px;font:600 12px var(--mono)}#styleBtn{font:600 13px var(--font-sans)}
 .mz-sent{display:none}.mz-done .mz-sent{display:inline}.mz-done .mz-go{display:none}
 .mz{transition:border-color .15s,box-shadow .15s}.mz:hover{border-color:var(--border-strong-01)}
 .mz-pos{font-weight:600}
@@ -2428,7 +2428,7 @@ const root=document.documentElement;const setTheme=d=>{root.classList.toggle('da
 setTheme((()=>{try{const s=localStorage.getItem('f2doc');if(s)return s==='d'}catch(_){}return matchMedia('(prefers-color-scheme: dark)').matches})());
 /* Kiểu shadcn: lưu ở localStorage['f2-style'] ('' | 'shadcn' | 'shadcn-brand'), dùng chung với trang Tạo theme và khung xem Blocks */
 const getStyle=()=>{try{return localStorage.getItem('f2-style')||''}catch(_){return ''}};
-const applyStyle=()=>{const v=getStyle();root.classList.toggle('style-shadcn',!!v);root.classList.toggle('brand-primary',v==='shadcn-brand');const b=$('#styleBtn');if(b){b.textContent=v?'shadcn':'F2';b.setAttribute('aria-pressed',!!v);b.setAttribute('aria-label',TT('shadcn style','Kiểu shadcn'));b.title=TT('Switch between the F2 style (from Figma) and the shadcn style','Đổi giữa kiểu F2 (theo Figma) và kiểu shadcn')}};applyStyle();
+const applyStyle=()=>{const v=getStyle();root.classList.toggle('style-shadcn',!!v);root.classList.toggle('brand-primary',v==='shadcn-brand');const b=$('#styleBtn');if(b){b.textContent=v==='shadcn-brand'?TT('Minimal + brand','Tối giản có màu'):v?TT('Minimal','Tối giản'):TT('Default','Mặc định');b.setAttribute('aria-pressed',!!v);b.setAttribute('aria-label',TT('Interface style','Kiểu giao diện'));b.title=TT('Switch between Default (F2, from Figma) and Minimal (shadcn-like)','Đổi giữa Mặc định (F2, theo Figma) và Tối giản (giống shadcn)')}};applyStyle();
 $('#styleBtn').onclick=()=>{try{localStorage.setItem('f2-style',getStyle()?'':'shadcn')}catch(_){}applyStyle();if(['token'].includes(CUR))route()};
 const syncTheme=()=>{const d=root.classList.contains('dark');$('#themeBtn').setAttribute('aria-pressed',d)};syncTheme();
 $('#themeBtn').onclick=()=>{setTheme(!root.classList.contains('dark'));syncTheme();trailUpdate();if(['token'].includes(CUR))route()};
