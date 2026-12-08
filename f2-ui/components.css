@@ -18,12 +18,14 @@ h1,h2,h3,p{margin:0}
 .field{display:grid;gap:6px}.field label{font-weight:600}.field .hint{color:var(--muted-foreground);font-size:12px;line-height:15px}.field .err{color:var(--text-error);font-size:12px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-2xl);padding:16px;display:grid;gap:16px}
 .card h2,.card h3{font:600 16px/19px var(--font-sans)}.card .desc{color:var(--muted-foreground)}
-.badge{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 8px;border-radius:var(--radius-full);font:600 12px/15px var(--font-sans);background:var(--primary);color:var(--primary-foreground)}
-.badge.secondary{background:var(--secondary);color:var(--secondary-foreground)}
-.badge.destructive{background:var(--destructive);color:var(--destructive-foreground)}
-.badge.success{background:var(--support-success);color:var(--text-on-color)}
-.badge.warning{background:var(--support-warning);color:var(--text-on-support-warning)}
-.badge.outline{background:transparent;color:var(--foreground);border:1px solid var(--border-strong-01)}
+/* badge kiểu nhạt: nền bậc 3, viền bậc 6, chữ bậc 11 pha 30% bậc 12 (tương phản ≥ 5,6:1 cả sáng lẫn tối) */
+.badge{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 8px;border-radius:var(--radius-full);font:500 12px/15px var(--font-sans);background:var(--blue-3);color:color-mix(in srgb,var(--blue-11) 70%,var(--blue-12));box-shadow:inset 0 0 0 1px var(--blue-6)}
+.badge.secondary{background:var(--gray-3);color:color-mix(in srgb,var(--gray-11) 70%,var(--gray-12));box-shadow:inset 0 0 0 1px var(--gray-6)}
+.badge.destructive{background:var(--red-3);color:color-mix(in srgb,var(--red-11) 70%,var(--red-12));box-shadow:inset 0 0 0 1px var(--red-6)}
+.badge.success{background:var(--green-3);color:color-mix(in srgb,var(--green-11) 70%,var(--green-12));box-shadow:inset 0 0 0 1px var(--green-6)}
+.badge.warning{background:var(--amber-3);color:color-mix(in srgb,var(--amber-11) 70%,var(--amber-12));box-shadow:inset 0 0 0 1px var(--amber-6)}
+.style-shadcn:not(.brand-primary) .badge:not(.destructive):not(.success):not(.warning):not(.outline):not(.ghost):not(.link){background:var(--gray-3);color:color-mix(in srgb,var(--gray-11) 70%,var(--gray-12));box-shadow:inset 0 0 0 1px var(--gray-6)}
+.badge.outline{background:transparent;color:var(--foreground);box-shadow:inset 0 0 0 1px var(--border-strong-01)}
 .alert{display:flex;gap:12px;padding:12px 16px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--card)}
 .alert.destructive{border-color:var(--support-error);color:var(--text-error)}
 .alert strong{display:block}
@@ -47,8 +49,8 @@ td{padding:10px 12px;border-bottom:1px solid var(--border)}tr:hover td{backgroun
 .btn.xs{height:24px;padding:0 6px;font-size:12px;gap:2px}
 .btn:disabled{opacity:.5;pointer-events:none}
 .btn[aria-busy=true]{opacity:.7;cursor:progress}
-.badge.ghost{background:transparent;color:var(--foreground)}
-.badge.link{background:transparent;color:var(--link-primary);text-decoration:underline}
+.badge.ghost{background:transparent;color:var(--foreground);box-shadow:none}
+.badge.link{background:transparent;color:var(--link-primary);text-decoration:underline;box-shadow:none}
 .card.sm{padding:12px;gap:12px}
 .tabs.line{background:transparent;border-radius:0;border-bottom:1px solid var(--border);padding:0}
 .tabs.line button{border-radius:0;box-shadow:none;border-bottom:2px solid transparent}
@@ -261,7 +263,7 @@ dialog.dialog{position:fixed}
 .style-shadcn:not(.brand-primary){--primary:var(--gray-12);--primary-foreground:var(--gray-1);--sidebar-primary:var(--gray-12);--sidebar-primary-foreground:var(--gray-1);--button-primary-active:var(--gray-11)}
 .style-shadcn .btn,.style-shadcn .badge,.style-shadcn .tabs button,.style-shadcn .blk-sb a,.style-shadcn .blk-sb summary{font-weight:500}
 .style-shadcn .btn:not(.secondary):not(.outline):not(.ghost):not(.destructive):not(.link):hover{background:color-mix(in srgb,var(--primary) 88%,var(--background))}
-.style-shadcn .btn.outline,.style-shadcn .badge.outline{border-color:var(--border)}
+.style-shadcn .btn.outline{border-color:var(--border)}.style-shadcn .badge.outline{box-shadow:inset 0 0 0 1px var(--border)}
 .style-shadcn .btn.outline,.style-shadcn .input{box-shadow:0 1px 2px color-mix(in srgb,var(--foreground) 6%,transparent)}
 .style-shadcn .card{border-color:var(--border);box-shadow:0 1px 2px color-mix(in srgb,var(--foreground) 5%,transparent)}
 .style-shadcn .blk-body h1,.style-shadcn .blk-auth h1{letter-spacing:-.025em}

@@ -1678,9 +1678,9 @@ Properties come from the `Badge` component in the F2 Figma file and map to class
 
 ## Tokens used
 
-Extracted automatically from `components.css` (16 variables). Change values in `tokens.css` and the component follows.
+Extracted automatically from `components.css` (25 variables). Change values in `tokens.css` and the component follows.
 
-`--border`, `--border-strong-01`, `--destructive`, `--destructive-foreground`, `--font-sans`, `--foreground`, `--link-primary`, `--primary`, `--primary-foreground`, `--radius-full`, `--secondary`, `--secondary-foreground`, `--support-success`, `--support-warning`, `--text-on-color`, `--text-on-support-warning`
+`--amber-11`, `--amber-12`, `--amber-3`, `--amber-6`, `--blue-11`, `--blue-12`, `--blue-3`, `--blue-6`, `--border-strong-01`, `--font-sans`, `--foreground`, `--gray-11`, `--gray-12`, `--gray-3`, `--gray-6`, `--green-11`, `--green-12`, `--green-3`, `--green-6`, `--link-primary`, `--radius-full`, `--red-11`, `--red-12`, `--red-3`, `--red-6`
 
 ---
 
