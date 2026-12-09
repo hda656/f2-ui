@@ -1535,6 +1535,9 @@ dialog::backdrop{background:var(--misc-overlay)}dialog textarea{width:100%;heigh
 #appRoot.m-solid .nav a{color:var(--gray-8)}#appRoot.m-solid .nav a:hover{background:color-mix(in srgb,var(--gray-1) 12%,transparent);color:var(--gray-1)}#appRoot.m-solid .nav a.on{background:color-mix(in srgb,var(--gray-1) 16%,transparent);color:var(--gray-1)}
 #appRoot.m-ghost .side,#appRoot.m-ghost .topbar{background:transparent}
 #appRoot.a-bold .nav a.on{background:var(--primary);color:var(--primary-foreground)}
+
+/* lớp màu của site cho khung trang (phần xem trước giữ đúng theme đang chọn) */
+html:not(.dark) :is(.hdr,.panel,.top){--background:#fff;--card:#fff;--border:var(--gray-5)}html:not(.dark) .panel{background:#fff}html:not(.dark) .top{background:#fff}
 </style></head><body>
 <a class="skip" href="#panel">Bỏ qua tới nội dung</a>
 <header class="hdr">
