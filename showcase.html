@@ -1476,6 +1476,14 @@ html,body{height:100%}body{overflow:hidden}
 .panel h1{font:700 16px/20px var(--font-sans)}.panel .sub{color:var(--muted-foreground);font-size:12px}
 .grp>label{display:block;font:600 12px/16px var(--font-sans);color:var(--muted-foreground);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pcard{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:8px;align-items:start;align-content:start;text-align:left;padding:8px 10px;min-height:48px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--background);color:var(--foreground);font:inherit;cursor:pointer;transition:border-color .15s,background-color .15s}
+.pcard i{grid-column:1;grid-row:1;align-self:center;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/.12)}
+.pcard b{grid-column:2;grid-row:1;justify-self:stretch;text-align:left;font:600 13px/18px var(--font-sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard span{grid-column:2;grid-row:2;text-align:left;font:400 12px/16px var(--font-sans);color:var(--muted-foreground);text-wrap:pretty}
+.pcard:hover{background:var(--accent);border-color:var(--border-strong-01)}
+.pcard[aria-pressed=true]{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,var(--background));box-shadow:inset 0 0 0 1px var(--primary)}
+@media(prefers-reduced-motion:reduce){.pcard{transition:none}}
 .psec{margin:6px 0 -6px;padding-top:14px;border-top:1px solid var(--border);font:600 14px/20px var(--font-sans);color:var(--foreground)}
 .chips.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding:2px;border-radius:var(--radius-md);background:var(--muted)}
 .chips.seg .chip{border:0;height:28px;padding:0 6px;border-radius:calc(var(--radius-md) - 2px);font-size:12px;color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1559,7 +1567,7 @@ html:not(.dark) :is(.hdr,.panel,.top){--background:#fff;--card:#fff;--border:var
 <div class="shell">
 <aside class="panel" id="panel">
  <div><h1>Tạo bộ giao diện</h1><p class="sub">Chọn màu, phông, bo góc… xem ngay trên giao diện thật rồi lấy mã. Khóa mục muốn giữ, bấm Xáo ngẫu nhiên để thử phương án khác.</p></div>
- <div class="grp"><div class="gl"><span id="gl-d">Mẫu theo dự án</span></div><div class="chips" id="presets" role="group" aria-labelledby="gl-d"></div></div>
+ <div class="grp"><div class="gl"><span id="gl-d">Mẫu theo dự án</span></div><div class="pgrid" id="presets" role="group" aria-labelledby="gl-d"></div></div>
  <h2 class="psec">Phong cách và màu</h2>
  <div class="grp"><div class="gl"><span id="gl-style">Kiểu giao diện</span><button class="lock" data-lock="style" aria-pressed="false" aria-label="Khóa Kiểu giao diện" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="chips" id="style" role="group" aria-labelledby="gl-style"></div><p class="sub" id="styleHint" style="margin:6px 0 0;font-size:12px"></p></div>
  <div class="grp"><div class="gl"><span id="gl-brand">Màu thương hiệu</span><button class="lock" data-lock="brand" aria-pressed="false" aria-label="Khóa Màu thương hiệu" title="Khóa để Xáo ngẫu nhiên không đổi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-c" d="M7 11V7a5 5 0 0 1 10 0v4"/><path class="lk-o" d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></button></div><div class="sw" id="brand" role="group" aria-labelledby="gl-brand"></div><div class="strip" id="stripB" style="margin-top:8px"></div></div>
@@ -1638,13 +1646,13 @@ const DATA={
   rows:[['TX-7712',TL('Transfer to Binh','Chuyển tiền cho Bình'),TL('−$20.00','−500.000đ'),0],['TX-7711',TL('Top-up from bank','Nạp từ ngân hàng'),TL('+$80.00','+2.000.000đ'),0],['TX-7710',TL('Electricity, November','Thanh toán điện tháng 11'),TL('−$33.70','−842.000đ'),1],['TX-7709',TL('Withdraw to bank','Rút về ngân hàng'),TL('−$120.00','−3.000.000đ'),2],['TX-7708',TL('Refund for order #A19','Hoàn tiền đơn #A19'),TL('+$6.00','+150.000đ'),3],['TX-7707',TL('Mobile top-up','Nạp điện thoại'),TL('−$4.00','−100.000đ'),0]]}
 };
 const PRESETS={
- 'Ledger':{scr:3,d:'ledger',brand:'blue',neutral:'gray',radius:'Chuẩn F2',density:'Gọn',font:'Inter',layout:'Thanh bên',dview:'Bảng'},
- 'Northbank':{scr:2,d:'bank',brand:'teal',neutral:'slate',radius:'Vuông',density:'Gọn',font:'Inter',layout:'Thanh bên',dview:'Bảng'},
- 'Payday':{scr:2,d:'payroll',brand:'indigo',neutral:'mauve',radius:'Chuẩn F2',density:'Chuẩn F2',font:'Inter',layout:'Thanh trên',dview:'Thẻ'},
- 'Assist':{scr:1,d:'advisor',brand:'violet',neutral:'gray',radius:'Tròn',density:'Thoáng',font:'Be Vietnam Pro',layout:'Một cột',dview:'Danh sách'},
- 'Atlas':{scr:1,d:'invest',brand:'orange',neutral:'sand',radius:'Tròn',density:'Thoáng',font:'Be Vietnam Pro',layout:'Thanh bên',dview:'Kanban'},
- 'Billing':{scr:2,d:'billing',brand:'red',neutral:'sand',radius:'Chuẩn F2',density:'Chuẩn F2',font:'Inter',layout:'Thanh trên',dview:'Kanban'},
- 'FinPay':{scr:2,d:'fin',brand:'jade',neutral:'sage',radius:'Chuẩn F2',density:'Chuẩn F2',font:'Inter',layout:'Một cột',dview:'Danh sách'}
+ 'Ledger':{scr:0,d:'ledger',brand:'blue',neutral:'gray',radius:'Chuẩn F2',density:'Gọn',font:'Inter',layout:'Thanh bên',dview:'Bảng'},
+ 'Northbank':{scr:0,d:'bank',brand:'teal',neutral:'slate',radius:'Vuông',density:'Gọn',font:'Inter',layout:'Thanh bên',dview:'Bảng'},
+ 'Payday':{scr:0,d:'payroll',brand:'indigo',neutral:'mauve',radius:'Chuẩn F2',density:'Chuẩn F2',font:'Inter',layout:'Thanh trên',dview:'Thẻ'},
+ 'Assist':{scr:0,d:'advisor',brand:'violet',neutral:'gray',radius:'Tròn',density:'Thoáng',font:'Be Vietnam Pro',layout:'Một cột',dview:'Danh sách'},
+ 'Atlas':{scr:0,d:'invest',brand:'orange',neutral:'sand',radius:'Tròn',density:'Thoáng',font:'Be Vietnam Pro',layout:'Thanh bên',dview:'Kanban'},
+ 'Billing':{scr:0,d:'billing',brand:'red',neutral:'sand',radius:'Chuẩn F2',density:'Chuẩn F2',font:'Inter',layout:'Thanh trên',dview:'Kanban'},
+ 'FinPay':{scr:0,d:'fin',brand:'jade',neutral:'sage',radius:'Chuẩn F2',density:'Chuẩn F2',font:'Inter',layout:'Một cột',dview:'Danh sách'}
 };
 /* Bản tiếng Anh cho khung trang Tạo theme: đổi chữ theo từ điển, giữ khóa tiếng Việt bên trong để mã preset không đổi */
 const SD={'Bỏ qua tới nội dung':'Skip to content','Tạo bộ giao diện':'Create a theme','Chọn màu, phông, bo góc… xem ngay trên giao diện thật rồi lấy mã. Khóa mục muốn giữ, bấm Xáo ngẫu nhiên để thử phương án khác.':'Pick colors, fonts, radius… see them on a real interface, then get the code. Lock what you want to keep and press Shuffle to try other options.',
@@ -1808,7 +1816,7 @@ function apply(){
  $('#appRoot').className=[MENUS[st.menu],ACCENTS[st.accent]].filter(Boolean).join(' ');
  const code=encodeP();$('#pcode').textContent='--preset '+code;try{history.replaceState(null,'','#p='+code)}catch(e){}
  $$('.lock').forEach(l=>l.setAttribute('aria-pressed',LOCK.has(l.dataset.lock)));
- const pe=$('#presets');pe.innerHTML='';Object.keys(PRESETS).forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',PRESETS[n].d===st.d);b.onclick=()=>{const p=PRESETS[n];Object.assign(st,{scr:p.scr,d:p.d,brand:p.brand,neutral:p.neutral,radius:p.radius,density:p.density,font:p.font,layout:p.layout,dview:p.dview});apply()};pe.appendChild(b)});
+ const pe=$('#presets');const pf=pe.contains(document.activeElement)?document.activeElement.dataset.p:null;pe.innerHTML='';Object.keys(PRESETS).forEach(n=>{const p=PRESETS[n],b=document.createElement('button'),dm=String(DATA[p.d].name).split(' · ')[1]||'';b.type='button';b.className='pcard';b.dataset.p=n;b.innerHTML='<i style="background:var(--'+p.brand+'-9)" aria-hidden="true"></i><b>'+n+'</b><span>'+dm+'</span>';b.setAttribute('aria-pressed',p.d===st.d);b.onclick=()=>{Object.assign(st,{scr:0,d:p.d,brand:p.brand,neutral:p.neutral,radius:p.radius,density:p.density,font:p.font,layout:p.layout,dview:p.dview});apply()};pe.appendChild(b)});if(pf){const nb=pe.querySelector('[data-p="'+pf+'"]');if(nb)nb.focus()}
  $('#frame').style.width=DEVICES[st.device];$('#appRoot').innerHTML=appHTML();fitRows();$('#gal').innerHTML=galHTML();$('#tokv').innerHTML=tokHTML();
  $('#status').textContent=`${DATA[st.d].name} · ${SCR[st.d][st.scr]?SCR[st.d][st.scr][0]:''} · ${SDx(VI[st.brand]||st.brand)} · ${SDx(st.layout)} · ${SDx(st.dview)}`;trSC();
 }
