@@ -1321,7 +1321,7 @@ dialog.dialog{position:fixed}
 [data-tip][data-tip-off]::after,[data-tip][data-tip-off]::before{display:none}
 @media (prefers-reduced-motion:reduce){[data-tip]::after,[data-tip]::before{transition:none}}
 /* Progress (Figma: Process): cao 4, bo tròn đầy, rãnh Button/secondary, phần đã xong Button/primary */
-.progress{height:4px;border-radius:var(--radius-full);background:var(--button-secondary);overflow:hidden}
+.progress{width:100%;height:4px;border-radius:var(--radius-full);background:var(--button-secondary);overflow:hidden}
 .progress>i{display:block;height:100%;width:var(--value,0%);background:var(--button-primary);border-radius:inherit;transition:width .2s}
 .progress.destructive>i{background:var(--support-error)}
 @media (prefers-reduced-motion:reduce){.progress>i{transition:none}}

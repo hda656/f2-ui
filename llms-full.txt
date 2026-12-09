@@ -106,7 +106,7 @@ Background
 
 --background
 
-#fcfcfc
+#fff
 
 Layer 01
 

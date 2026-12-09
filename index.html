@@ -1323,7 +1323,7 @@ dialog.dialog{position:fixed}
 [data-tip][data-tip-off]::after,[data-tip][data-tip-off]::before{display:none}
 @media (prefers-reduced-motion:reduce){[data-tip]::after,[data-tip]::before{transition:none}}
 /* Progress (Figma: Process): cao 4, bo tròn đầy, rãnh Button/secondary, phần đã xong Button/primary */
-.progress{height:4px;border-radius:var(--radius-full);background:var(--button-secondary);overflow:hidden}
+.progress{width:100%;height:4px;border-radius:var(--radius-full);background:var(--button-secondary);overflow:hidden}
 .progress>i{display:block;height:100%;width:var(--value,0%);background:var(--button-primary);border-radius:inherit;transition:width .2s}
 .progress.destructive>i{background:var(--support-error)}
 @media (prefers-reduced-motion:reduce){.progress>i{transition:none}}
@@ -1493,7 +1493,7 @@ code.i{font:500 13px var(--mono);background:var(--muted);padding:2px 6px;border-
 .demo{border:1px solid var(--border);border-radius:var(--radius-2xl);overflow:hidden;margin:12px 0 20px;background:var(--background)}
 .demo .bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 10px;border-bottom:1px solid var(--border);background:var(--layer-01)}
 .seg{display:inline-flex;gap:2px}.seg button{height:28px;padding:0 10px;border:0;border-radius:var(--radius-lg);background:transparent;color:var(--muted-foreground);font:500 13px var(--font-sans);cursor:pointer}.seg button[aria-pressed=true]{background:var(--background);color:var(--foreground);box-shadow:0 0 0 1px var(--border)}
-.pv{padding:44px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;min-height:150px}
+.pv>.progress{max-width:360px}.pv{padding:44px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;min-height:150px}
 .pv.col{flex-direction:column;align-items:stretch;max-width:520px;margin:0 auto}.pv.wide{display:block}.pv.chart,.pv.blk{display:block;padding:24px;margin:0 auto;transition:max-width .2s}.pv.blk{background:var(--layer-01)}.wseg{margin-left:auto;margin-right:8px}@media (max-width:640px){.wseg{display:none}}@media (prefers-reduced-motion:reduce){.pv.blk{transition:none}}
 pre.code{margin:0;padding:16px;overflow:auto;font:400 13px/20px var(--mono);background:var(--layer-01);max-height:420px}
 .demo .cp,.cmd .cp{height:28px;padding:0 8px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--background);color:var(--muted-foreground);font:500 12px var(--font-sans);cursor:pointer}.cp:hover{color:var(--foreground)}
