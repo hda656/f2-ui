@@ -1480,7 +1480,7 @@ html,body{height:100%}body{overflow:hidden}
 .strip{display:flex;border-radius:6px;overflow:hidden;border:1px solid var(--border)}.strip i{flex:1;height:18px}
 .stage{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0;overflow:hidden;background:var(--background)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border)}
-.canvas{overflow:auto;min-height:0;overscroll-behavior:contain;padding:20px;background:var(--layer-02)}
+.canvas{position:relative;overflow:auto;min-height:0;overscroll-behavior:contain;padding:20px;background:var(--layer-02)}
 .frame{margin:0 auto;border:1px solid var(--border);border-radius:var(--radius-2xl);background:var(--background);overflow:hidden;transition:width .2s;container-type:inline-size;min-height:560px}
 /* ứng dụng mẫu */
 .app{display:flex;min-height:560px}.app.top-nav{flex-direction:column}
@@ -1516,7 +1516,7 @@ html,body{height:100%}body{overflow:hidden}
 .hb{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:14px;margin-top:4px;font-size:13px}.hb-r{display:contents}.hb-r .num{min-width:24px}.hb-t{height:10px;border-radius:99px;background:var(--muted);overflow:hidden}.hb-t i{display:block;height:100%;border-radius:99px;background:var(--chart-4)}
 @container (max-width:900px){.ov2,.ov2.eq{grid-template-columns:minmax(0,1fr)}}
 .tbl{border:1px solid var(--border);border-radius:var(--radius-2xl);overflow:auto}
-@container (max-width:680px){.side{display:none}.app{flex-direction:column}.content{padding:14px}}
+@container (max-width:680px){.side{width:auto;flex-direction:row;align-items:center;gap:8px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}.side>b{padding:0 6px 0 4px;white-space:nowrap}.side .nav{display:flex!important;gap:4px}.side .nav a{flex:none;white-space:nowrap}.app{flex-direction:column}.content{padding:14px}.tbl th,.tbl td{white-space:nowrap}.tr-x span:first-child:nth-last-child(12)~span:nth-child(even){visibility:hidden}}#appRoot .badge{white-space:nowrap}@media(max-width:600px){.top .chips.dev,.top #status{display:none}}
 /* tab chính */
 .view{display:none}.view.on{display:block}
 .gal{padding:24px;display:grid;gap:22px;max-width:1000px;margin:0 auto}.gal section{display:grid;gap:10px}.gal h3{font:700 15px var(--font-sans)}.gal .r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -1773,7 +1773,7 @@ function tokHTML(){const keys=[['Background','--background'],['Layer 01','--laye
  const cs=getComputedStyle($('.stage'));
  return `<section><h3>${TL('Brand ('+st.brand+') and neutral ('+st.neutral+') scales','Thang màu thương hiệu ('+st.brand+') và trung tính ('+st.neutral+')')}</h3><div class="strip">${steps(st.brand)}</div><div class="strip">${steps(st.neutral)}</div></section><section><h3>${TL('Colors by role (semantic)','Màu theo công dụng (Semantic)')} — ${SDx(st.mode)}</h3><div class="tk">${keys.map(([n,v])=>`<div><i style="background:var(${v})"></i><span><b>${n}</b><br>${v}<br><span class="muted">${cs.getPropertyValue(v).trim()||''}</span></span></div>`).join('')}</div></section>`}
 function buildCSS(){const v=themeVars();return `/* Theme: ${DATA[st.d].name} — ${st.mode} */\n:root {\n${Object.entries(v).map(([k,x])=>`  ${k}: ${x};`).join('\n')}\n}\n/* ${TL('Dark mode: add the "dark" class to <html>','Chế độ tối: thêm class "dark" vào <html>')} */\n`+(STYLES[st.style]?`/* ${TL('shadcn style: add the class "'+STYLES[st.style]+'" to <html>. Its CSS ships in components.css; also load the Geist font.','Kiểu shadcn: thêm class "'+STYLES[st.style]+'" vào <html>. CSS kiểu này có sẵn trong components.css; nạp thêm phông Geist nếu dùng.')} */`+String.fromCharCode(10):'')}
-function fitRows(){document.querySelectorAll('#appRoot .ov-cols').forEach(w=>{const A=w.children[0],B=w.children[1];const cards=[...A.children,...B.children];const fl=w.querySelector('[data-fit]');
+function fitRows(){{const sd=document.querySelector('#appRoot .side'),on=sd&&sd.querySelector('.nav a.on,.nav [aria-current]');if(sd&&on&&sd.scrollWidth>sd.clientWidth)sd.scrollLeft=Math.max(0,on.offsetLeft-sd.offsetLeft-(sd.clientWidth-on.offsetWidth)/2)}document.querySelectorAll('#appRoot .ov-cols').forEach(w=>{const A=w.children[0],B=w.children[1];const cards=[...A.children,...B.children];const fl=w.querySelector('[data-fit]');
  if(!w.getBoundingClientRect().width)return;const two=getComputedStyle(w).gridTemplateColumns.split(' ').length===2;
  if(!two){cards.forEach(c=>A.appendChild(c));if(fl)while(fl.children.length>6)fl.removeChild(fl.lastElementChild);return}
  w.style.alignItems='start';const H=el=>el.getBoundingClientRect().height;
