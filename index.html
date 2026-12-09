@@ -1,5 +1,16 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Components, blocks and charts built from the 1,007 design variables of the F2 Design System. Plain HTML and CSS, light and dark, English and Vietnamese.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="F2 UI — From Figma variables to a working interface">
+<meta property="og:description" content="Components, blocks and charts built from the 1,007 design variables of the F2 Design System. Plain HTML and CSS, light and dark, English and Vietnamese.">
+<meta property="og:url" content="https://hda656.github.io/f2-ui/">
+<meta property="og:image" content="https://hda656.github.io/f2-ui/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+
 <title>F2 UI — Tài liệu</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d74ce%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EF2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2446,6 +2457,7 @@ const applyStyle=()=>{const v=getStyle();root.classList.toggle('style-shadcn',!!
 const syncTheme=()=>{const d=root.classList.contains('dark');$('#themeBtn').setAttribute('aria-pressed',d)};syncTheme();
 $('#themeBtn').onclick=()=>{setTheme(!root.classList.contains('dark'));syncTheme();trailUpdate();if(['token'].includes(CUR))route()};
 if(/Mac|iPhone|iPad/.test(navigator.platform))$('#kbd').textContent='⌘K';
+addEventListener('keydown',e=>{if(e.key==='Escape'){const sd=$('#side');if(sd&&sd.classList.contains('open')){sd.classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');$('#menuBtn').focus()}}});
 $('#menuBtn').onclick=()=>{if(!$('#side')){$('#app').insertAdjacentHTML('beforeend',sideNav('','home-side'));i18n()}const s=$('#side');const o=s.classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)};
 $('#langBtn').onclick=()=>{LANG=LANG==='vi'?'en':'vi';try{localStorage.setItem('f2-lang',LANG)}catch(e){}langChrome();applyStyle();route();$('#langBtn').focus()};langChrome();
 addEventListener('hashchange',route);route();

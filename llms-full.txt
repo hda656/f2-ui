@@ -1,4 +1,4 @@
-# F2 UI — tài liệu đầy đủ
+# F2 UI — full documentation
 
 # Introduction
 

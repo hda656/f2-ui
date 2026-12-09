@@ -1,6 +1,6 @@
 # F2 UI
 
-> Bộ giao diện dựng trên F2 Design System: token đọc từ bảng biến Figma (sáng/tối), CSS thành phần, f2-ui.js, f2-charts.js. Không cần build.
+> UI kit built on the F2 Design System: tokens read from the Figma variable table (light and dark), component CSS, f2-ui.js and f2-charts.js. No build step.
 
 ## Get started
 
