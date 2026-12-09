@@ -1561,7 +1561,7 @@ html:not(.dark) :is(.hdr,.panel,.top){--background:#fff;--card:#fff;--border:var
 <a class="skip" href="#panel">Bỏ qua tới nội dung</a>
 <header class="hdr">
  <a class="logo" href="index.html#home"><i>F2</i>F2 UI</a>
- <nav class="topnav" aria-label="Điều hướng chính"><a href="index.html#docs-gioi-thieu">Tài liệu</a><a href="index.html#docs-button">Thành phần</a><a href="index.html#docs-khoi-mau">Blocks</a><a href="index.html#docs-bieu-do">Biểu đồ</a><a href="index.html#docs-danh-muc">Danh mục</a><a href="index.html#docs-token">Màu sắc</a><a href="showcase.html" class="on" aria-current="page">Tạo theme</a></nav>
+ <nav class="topnav" aria-label="Điều hướng chính"><a href="index.html#home">Trang chủ</a><a href="index.html#docs-gioi-thieu">Tài liệu</a><a href="index.html#docs-button">Thành phần</a><a href="index.html#docs-khoi-mau">Blocks</a><a href="index.html#docs-bieu-do">Biểu đồ</a><a href="index.html#docs-danh-muc">Danh mục</a><a href="index.html#docs-token">Màu sắc</a><a href="showcase.html" class="on" aria-current="page">Tạo theme</a></nav>
  <button class="btn ghost sm" id="langBtn" type="button" style="margin-left:auto"></button>
 </header>
 <div class="shell">
@@ -1845,6 +1845,6 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 $('#shuf').onclick=()=>{const R={style:Object.keys(STYLES),brand:BR,neutral:NE,chart:Object.keys(CHARTS),radius:Object.keys(RADII),density:Object.keys(DENS),font:Object.keys(FONTS),heading:Object.keys(HEADS),menu:Object.keys(MENUS),accent:Object.keys(ACCENTS),layout:Object.keys(LAYOUTS),dview:Object.keys(DVIEWS)};Object.entries(R).forEach(([k,L])=>{if(!LOCK.has(k))st[k]=pick(L)});apply()};
 {const o=decodeP(location.hash);if(o)Object.assign(st,o)}
 apply();
-(function(){var M={'Tài liệu':'Docs','Thành phần':'Components','Biểu đồ':'Charts','Danh mục':'Directory','Màu sắc':'Colors','Tạo theme':'Create'};if(SLANG!=='vi')[].forEach.call(document.querySelectorAll('.topnav a'),function(a){if(M[a.textContent])a.textContent=M[a.textContent]});root.lang=SLANG;document.title=TL('Create theme — F2 UI','Tạo theme — F2 UI');var b=$('#langBtn');b.textContent=SLANG==='vi'?'VI':'EN';b.setAttribute('aria-label',TL('Language: English. Switch to Vietnamese','Ngôn ngữ: Tiếng Việt. Chuyển sang tiếng Anh'));b.onclick=function(){try{localStorage.setItem('f2-lang',SLANG==='vi'?'en':'vi')}catch(e){}location.reload()};trSC()})();
+(function(){var M={'Trang chủ':'Home','Tài liệu':'Docs','Thành phần':'Components','Biểu đồ':'Charts','Danh mục':'Directory','Màu sắc':'Colors','Tạo theme':'Create'};if(SLANG!=='vi')[].forEach.call(document.querySelectorAll('.topnav a'),function(a){if(M[a.textContent])a.textContent=M[a.textContent]});root.lang=SLANG;document.title=TL('Create theme — F2 UI','Tạo theme — F2 UI');var b=$('#langBtn');b.textContent=SLANG==='vi'?'VI':'EN';b.setAttribute('aria-label',TL('Language: English. Switch to Vietnamese','Ngôn ngữ: Tiếng Việt. Chuyển sang tiếng Anh'));b.onclick=function(){try{localStorage.setItem('f2-lang',SLANG==='vi'?'en':'vi')}catch(e){}location.reload()};trSC()})();
 </script><script>(function(){var n=document.querySelector(".hdr .topnav"),a=n&&n.querySelector(".on");if(n&&a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2})()</script>
 </body></html>
