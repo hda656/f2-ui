@@ -1546,7 +1546,7 @@ dialog.pal{border:1px solid var(--border);border-radius:var(--radius-2xl);backgr
 .mz .f2c-table,.mz .f2c-legend{display:none}
 @media(max-width:1240px){.mz-grid{grid-template-columns:repeat(3,280px)}.mz-col:first-child,.mz-col:last-child{display:none}}
 @media(max-width:640px){.mz-sec{width:auto;margin:16px 0;max-height:1500px;-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent);mask-image:linear-gradient(to bottom,#000 88%,transparent)}.mz-grid{grid-template-columns:minmax(0,1fr)}.mz-col:nth-child(n+3){display:none}}
-.langb{width:auto;min-width:32px;padding:0 8px;font:600 12px var(--mono)}#styleBtn{font:600 13px var(--font-sans)}
+.langb{width:auto;min-width:32px;padding:0 8px;font:600 12px var(--mono)}
 .mz-sent{display:none}.mz-done .mz-sent{display:inline}.mz-done .mz-go{display:none}
 .mz{transition:border-color .15s,box-shadow .15s}.mz:hover{border-color:var(--border-strong-01)}
 .mz-pos{font-weight:600}
@@ -1576,9 +1576,8 @@ dialog.pal{border:1px solid var(--border);border-radius:var(--radius-2xl);backgr
 @media(prefers-reduced-motion:no-preference){.bk-frame{transition:max-width .25s cubic-bezier(.25,1,.5,1)}}
 @media(max-width:820px){.bk-code{grid-template-columns:1fr}.bk-tree{display:none}.bk-bar .wseg{display:none}}
 
-.logo{white-space:nowrap;min-height:24px;min-width:24px}#styleBtn{white-space:nowrap}.ttl h1{min-width:0}.ttl .acts{flex:none}.ttl .acts .btn{white-space:nowrap}
-@media(max-width:640px){.hdr{gap:8px;padding:0 12px}#styleBtn{padding:0 8px}.api-scroll>table.api{min-width:540px}}
-@media(max-width:420px){.logo-t{display:none}}
+.logo{white-space:nowrap;min-height:24px;min-width:24px}.ttl h1{min-width:0}.ttl .acts{flex:none}.ttl .acts .btn{white-space:nowrap}
+@media(max-width:640px){.hdr{gap:8px;padding:0 12px}.api-scroll>table.api{min-width:540px}}
 </style></head><body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="hdr">
@@ -1587,7 +1586,6 @@ dialog.pal{border:1px solid var(--border);border-radius:var(--radius-2xl);backgr
  <nav class="topnav" id="topnav" aria-label="Điều hướng chính"><a href="#docs-gioi-thieu">Tài liệu</a><a href="#docs-button">Thành phần</a><a href="#docs-khoi-mau">Blocks</a><a href="#docs-bieu-do">Biểu đồ</a><a href="#docs-danh-muc">Danh mục</a><a href="#docs-token">Màu sắc</a><a href="showcase.html">Tạo theme</a></nav>
  <span class="sp"></span>
  <button class="search" id="searchBtn" aria-label="Tìm tài liệu" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Tìm tài liệu…</span><kbd id="kbd">Ctrl K</kbd></button>
- <button class="ib langb" id="styleBtn" type="button" aria-pressed="false">F2</button>
  <button class="ib langb" id="langBtn" type="button">EN</button>
  <button class="ib" id="themeBtn" aria-label="Chế độ tối" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </header>
@@ -2433,7 +2431,7 @@ setTheme((()=>{try{const s=localStorage.getItem('f2doc');if(s)return s==='d'}cat
 /* Kiểu shadcn: lưu ở localStorage['f2-style'] ('' | 'shadcn' | 'shadcn-brand'), dùng chung với trang Tạo theme và khung xem Blocks */
 const getStyle=()=>{try{return localStorage.getItem('f2-style')||''}catch(_){return ''}};
 const applyStyle=()=>{const v=getStyle();root.classList.toggle('style-shadcn',!!v);root.classList.toggle('brand-primary',v==='shadcn-brand');const b=$('#styleBtn');if(b){b.textContent=v==='shadcn-brand'?TT('Minimal + brand','Tối giản có màu'):v?TT('Minimal','Tối giản'):TT('Default','Mặc định');b.setAttribute('aria-pressed',!!v);b.setAttribute('aria-label',TT('Interface style','Kiểu giao diện'));b.title=TT('Switch between Default (F2, from Figma) and Minimal (shadcn-like)','Đổi giữa Mặc định (F2, theo Figma) và Tối giản (giống shadcn)')}};applyStyle();
-$('#styleBtn').onclick=()=>{try{localStorage.setItem('f2-style',getStyle()?'':'shadcn')}catch(_){}applyStyle();if(['token'].includes(CUR))route()};
+
 const syncTheme=()=>{const d=root.classList.contains('dark');$('#themeBtn').setAttribute('aria-pressed',d)};syncTheme();
 $('#themeBtn').onclick=()=>{setTheme(!root.classList.contains('dark'));syncTheme();trailUpdate();if(['token'].includes(CUR))route()};
 if(/Mac|iPhone|iPad/.test(navigator.platform))$('#kbd').textContent='⌘K';
